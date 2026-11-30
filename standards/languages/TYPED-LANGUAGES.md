@@ -1,9 +1,9 @@
 ---
 title: Typed Languages
-version: "1.0"
+version: "1.1"
 scope: "Shared type-system discipline for typed languages (TypeScript, Java, ...)"
 consult_when: "When designing a type, reviewing a function signature, or reaching for a boolean flag, an `any`/`Object` escape hatch, or a 'should never happen' throw — or when the review question 'can this combination actually happen?' comes up."
-last_reviewed: 2026-10-08
+last_reviewed: 2026-11-30
 ---
 
 # Typed Languages
@@ -23,6 +23,7 @@ Every rule carries its why — read it, don't skim past it. The point is that yo
 - **5. Exhaustive matching** — the compiler finds the unhandled variant
 - **6. Parse at the boundary** — validate once at the edge, trust inside
 - **7. Don't lie to the compiler** — no casts that bypass the checker
+- **8. State absence explicitly in construction inputs** — required key typed `| undefined`, not an optional key
 
 ## 1. Sum types over boolean bags
 
@@ -169,3 +170,18 @@ const config: Config = ConfigSchema.parse(JSON.parse(raw));
 
 - Why: every bypass teaches the checker to stop checking at exactly the line where the data is least trustworthy — the lies compound, and the first runtime crash lands far from the cast that caused it.
 - Boundary: a cast *after* validation is not a lie — it's the checker catching up to a fact you proved. The rule targets casts that substitute for proof, not casts that follow it.
+
+## 8. State absence explicitly in construction inputs
+
+**In construction-input types, a value that may legitimately be absent is a required key typed `| undefined`, not an optional key.** Every construction site then states the absence explicitly instead of silently omitting the key — an omitted field is a compile error, so a new field can never be silently skipped by an existing caller.
+
+```typescript
+// Bad: omission is silent — a new field is never noticed by existing callers
+readonly withCheck?: string;
+
+// Good: absence is stated at every construction site
+readonly withCheck: string | undefined;
+```
+
+- Why: an optional key conflates "absent on purpose" with "forgotten". When a new field is added, every existing caller should be forced to decide what it means for them — the required key makes that decision a compile error instead of a silent default.
+- Boundary: user-facing authoring options and machine-rendered literals, where omission is the natural spelling, keep optional keys — the rule governs internal inputs (IR node inputs, producer-to-builder handoff types, entity constructor inputs), not the shapes users write. Do not restate the convention in a doc comment on each type; the declaration already says it. (prisma/orm `.agents/rules/required-key-undefined-fields.mdc:9`)

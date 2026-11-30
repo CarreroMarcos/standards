@@ -137,6 +137,11 @@ N+1 is the classic agent blind spot: a loop that touches a relationship fires on
 
 Write queries the index can answer: filter on indexed columns, and check the query plan before assuming the ORM generated a sane one. The ORM is a query builder, not a guarantee.
 
+**Quote or escape an identifier once, at the emission boundary — never earlier.** Carry identifiers unquoted through the builder and quote them exactly where the SQL is emitted. Quoting early means the emitter quotes again, and the identifier comes out double-quoted.
+- Why: quoting is a rendering decision, and rendering happens once. Every earlier quote is a second rendering waiting to happen — and the failure mode is silent: the query runs against a wrongly-named object instead of failing.
+- Bad: a function quotes the alias to `"posts"`, then the renderer quotes it again to `"""posts"""`. Good: the alias travels as `posts` and is quoted once, at the `AS` clause that emits it.
+- Boundary: aliasing is separate from quoting — when a table and a column share a name, give them distinct aliases (e.g. `posts_lateral` for the table, `posts` for the column) even when the quoting is right. (prisma/orm `.agents/rules/postgres-lateral-patterns.mdc:11`)
+
 **The common failure:** an agent-written loop over a queryset that looks O(n) and runs O(n) queries — correct on ten rows in dev, a page-load killer in prod.
 
 ## 6. Dependency Contracts First
@@ -239,6 +244,42 @@ Return errors in a consistent machine-readable format so clients can distinguish
 
 **Fixtures are a legitimate first deliverable.** When a contract is agreed but implementation is blocked, contract-valid static fixtures can unblock downstream consumers without pretending the service exists. Prefer this to building an integration against unconfirmed assumptions.
 
+### Schema migrations are edges between contract states
+
+**A schema migration is an edge between two contract states — verify the database is at the edge's start before applying, and verify the live schema matches the end state after.** A migration is not a script that assumes the database is where the last migration left it: the runner reads the database's marker (the storage hash of the contract it is at) and compares it against the edge's `from` hash before applying, refusing on a mismatch. After the operation loop and before writing the marker, it introspects the live schema and compares it with the end contract; on drift the marker stays at its origin.
+- Why: the marker check catches a database that drifted out of band before any write lands; the post-apply check catches an operation that claimed success and didn't deliver it. Either check alone leaves a gap the other closes.
+- Bad: apply trusts that the database is at the expected state, runs the ops, writes the new marker — and nobody learns the database had an extra table until a query fails in production. Good: marker mismatch refuses before any write; post-apply drift returns the failure with the schema issues listed and the marker unmoved.
+- Boundary: the comparison is structural (kind, table, ordered columns, foreign-key target and actions), not text the database reprints in its own form — expressions, predicates, check and policy bodies, and defaults are compared by the verification's own rules, not by string equality. (prisma/orm `docs/architecture docs/subsystems/7. Migration System.md:100`, `:506`)
+
+**Recompute the migration artifact's hash at apply time; a mismatch aborts before any write.** For every loaded migration bundle, recompute the hash from the on-disk manifest plus the operations file and compare it against the stored hash. A mismatch aborts apply with a structured error naming the offending directory, asking the developer to re-emit the package or restore from version control.
+- Why: the hash is the only thing standing between a corrupted, partially written, or hand-edited artifact and the database. Recomputing it at apply time catches all three before the runner touches anything.
+- Boundary: this gates the artifact, not the plan — it proves the package on disk is the package that was emitted, not that the plan inside it is still the right one. (prisma/orm `docs/architecture docs/subsystems/7. Migration System.md:438`)
+
+**A destructive schema change needs an explicit, named consent — the planner lists what it would lose and refuses without it.** Before anything is written or applied, the planner reports each data-loss subject (a model, a field, an enum value, a stored name) and the operation that loses it, and the run asks one question per subject. The author answers each by naming it: delete, convert, backfill, or rename. Where nobody can answer (non-interactive, or `--yes`), the command fails listing every unanswered question with the exact flags that answer it — and a flag that answers no question fails too.
+- Why: a dropped column is silent data loss if the planner treats "no longer named" as "delete". Forcing the author to name the loss turns the most dangerous step of a migration into a deliberate, reviewable statement.
+- Bad: a model renamed in the schema plans as a silent drop, and the data goes with it. Good: the planner asks about the model by name; the author answers `--rename Profile:User` or `--delete Legacy`, and the answer is recorded with the positions of the operations it consents to.
+- Boundary: renames and other widening changes ask nothing — only loss asks. A change to who can read or write a model's data asks its own question, answered by an explicit allow. (prisma/orm `docs/architecture docs/subsystems/7. Migration System.md:221`)
+
+**A rename is an operation, never a drop plus a create.** When the author states a rename, the planner renames the table or column and every object whose name derives from it — primary keys, unique constraints, foreign keys, indexes — and refuses a drop-and-create pair that is the signature of a rename. A stored-name change with the same coordinate (a model's `@@map`, a field's `@map`, an enum member's stored value) plans as a rename with no statement and no question.
+- Why: drop-plus-create is the shape of data loss wearing a rename's clothes. A planner that accepts it will delete a table's rows the moment someone renames a model in the schema.
+- Bad: `User` becomes `Account` in the schema and the plan drops `user`, creates `account`, empty. Good: the plan renames the table and its derived constraints, keeps the rows, and asks nothing — the rename is widening.
+- Boundary: a rename is made only when the old and new storage are both managed by the plan; storage that splits or merges across tables is a data migration, not a rename, and the plan asks about the data it drops. (prisma/orm `docs/architecture docs/subsystems/7. Migration System.md:141`)
+
+**Every migration operation runs the three-phase envelope: postchecks first, then prechecks, execute, postchecks again — and a postcheck may hold before the run only when the operation's full effect is already in place.** If the postcheck list is non-empty and every postcheck holds, the operation is already applied and the runner skips it; otherwise it runs the prechecks, executes, and runs the postchecks again, halting on a failed check. A postcheck that also holds for another state lets the runner skip work that was never done.
+- Why: the postcheck is what makes a re-run after a crash safe — each operation decides for itself whether it already happened. A loose postcheck turns that safety into a silent skip of work nobody did.
+- Bad: a postcheck "the column has a default" that also holds for the old default, so the runner skips a default change that never happened. Good: postchecks compare structure from the catalog; where the full effect can't be checked, the operation carries a weaker postcheck and the post-apply schema verification catches the difference.
+- Boundary: an empty postcheck list never skips — an operation with nothing to check always runs. (prisma/orm `docs/architecture docs/subsystems/7. Migration System.md:432`, `:496`)
+
+**Target-specific storage behavior lives in the target's adapter, never as fields on the shared schema.** Contract-defined storage types are handled by codec owners (adapter/extension) through their own hooks for planning, verification, and introspection — not by adding enum-specific or target-specific fields to the shared schema IR.
+- Why: the shared schema is the one artifact every target reads. One target's field on it is a leak every other target must ignore, and the next target's field is a second leak — the schema stops being shared the moment it carries target knowledge.
+- Bad: adding a `vectorDimensions` field to the shared schema IR so the Postgres codec can read it. Good: the codec owns the storage type via `storage.types` and a column `typeRef`, and implements the behavior in its own hooks.
+- Boundary: a missing type parameter is never a successful match when the contract declares it — treat it as a mismatch, not a default. (prisma/orm `.agents/rules/storage-type-hooks.mdc:9`)
+
+**Design a new capability against the most constrained authoring surface first; the expressive surface mirrors or extends it.** When a capability exists in two authoring surfaces — a declarative schema language and a programmatic builder, a config file and a code API — the constrained one is where the difficult limitations bite: a static parser constrains the grammar, and new design pressure surfaces there first. Lead design docs with the constrained surface's example; use the expressive surface only for what the constrained one cannot say.
+- Why: a design that only shows the expressive surface never meets the harder problem — the capability that looks trivial in code and is inexpressible in the schema language ships broken for every user of the constrained surface.
+- Bad: a design doc that only shows the builder API, hiding that the schema language can't express the new constraint. Good: the doc leads with the schema-language example, and the builder example appears only for the capability the schema can't express.
+- Boundary: runtime code with no form in the constrained surface stays in the expressive one — the rule covers authoring examples (contracts, models, fields, relations, policies), not runtime usage. (prisma/orm `.agents/rules/prefer-psl-in-design-docs.mdc:19`; translation: PSL → any constrained authoring surface)
+
 **The common failure:** hand-writing client types that drift from actual server behavior, with the missing field discovered in production. Keep one authoritative schema and automate alignment where practical.
 
 ## 9. Structured Exception Hierarchies
@@ -256,6 +297,21 @@ Return errors in a consistent machine-readable format so clients can distinguish
 ## 11. Typed Configuration, Validated at Startup
 
 **One typed settings object, built once at startup and passed explicitly** — never scattered untyped environment reads. Untyped config fails at 3 AM with a key error deep in a code path; a settings object fails once, at startup, with a precise error naming the variable. Secrets ride as redacted types so they never surface in logs or tracebacks. Credential mechanics: `SECRETS.md`.
+
+**A relative path in config resolves against the file that declared it, never against the working directory.** The schema resolves each path field during validation, using the declaring file's provenance — so a parent config's `./migrations` resolves under the parent even when a child config extends it. After loading, nothing re-resolves a config path: handlers read absolute values and the config's base directory, never anchor anything on `cwd`.
+- Why: the working directory is whatever directory the command happened to run from — it is not part of the config's meaning. A path that means one thing from one directory and another from the next is a config that can't be reasoned about.
+- Bad: a child config's `./migrations` resolving under the parent's directory because the process ran from there. Good: each path resolves under the file that wrote it, and the validated config carries absolute paths.
+- Boundary: the one path relative to the working directory is one typed on the command line, such as `--output-path`. (prisma/orm `.agents/rules/config-validation-and-normalization.mdc:50`)
+
+**Validation rules and constraints with exceptions live as declarative data, not hardcoded conditionals.** When a rule has exceptions — a plane boundary, a layer rule, a constraint with a carve-out — the rule and its exceptions sit in a config the generator reads, not in conditionals inside the generator.
+- Why: rules and exceptions visible in one config file are explicit, maintainable, and trackable for removal. The same exception buried in a conditional is invisible until it breaks, and removing it means editing code that also does the work.
+- Bad: a loop with an inline `if (source === 'migration' && target === 'runtime' && isCompat(...)) continue`. Good: the config names the forbidden pair and its exceptions; the generator reads them and applies them.
+- Boundary: simple, stable logic with no exceptions stays code, and logic that is inherently algorithmic (graph traversal, not rule lookup) stays code — the rule governs constraints with exceptions, not all logic. (prisma/orm `.agents/rules/declarative-config.mdc:11`)
+
+**A command fails only on config errors in sections it declared; broken unrelated sections don't block it.** Commands access config only through the sections they declare. A command fails only when a diagnostic concerns a section it declared; failures that prevent evaluation entirely (missing file, unparseable config, unmarked config) fail every command.
+- Why: a command that reads only the database section should not refuse to run because an unrelated extensions section is malformed. Failing on unrelated errors turns every config typo anywhere into a total outage.
+- Bad: `db migrate` refusing to run because the `extensions` section — which it never reads — has a bad field. Good: the command declares the sections it reads and fails only on diagnostics in those.
+- Boundary: structural problems inside an evaluated config are per-section; a config that can't be evaluated at all fails every command, since there is nothing to read. (prisma/orm `.agents/rules/config-validation-and-normalization.mdc:34`)
 
 ## 12. Trace Released Artifacts to Reviewed Source
 
