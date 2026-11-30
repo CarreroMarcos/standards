@@ -80,6 +80,16 @@ This file owns test *creation discipline*. The philosophy, procedures, and gates
 *Bad: the data module is mocked wholesale with a test-framework module mock returning canned rows — the test passes while the real query key was renamed last week. Good: the network layer is intercepted, the real request-building code runs, the real cache/invalidation paths run, and the mock response is typed against the API schema so drift fails at compile time.*
 *Boundary: the rule governs tests of code that calls an API. Purely presentational components with no fetching render and assert directly — no mock of any kind. A heavy dependency that cannot run in the test environment gets a faithful implementation at its boundary, not a module mock. (supabase/supabase `.agents/skills/studio-mock-api-tests/SKILL.md:21-22, :291, :296`)*
 
+**Never hand-author raw schema or contract data in a test — use a real emitted fixture, or generate it through the public authoring surface.** A hand-built object literal that "happens" to match the schema's shape is not a schema: it skips authoring-time validation, encodes shapes no user can reach, and silently keeps passing when the real format changes. Tests built on it assert behavior for inputs that cannot exist.
+- Why: the schema is a contract with exactly one producer — the emitter. A test that builds its own copy of the contract has two producers, and the test's copy drifts from the real one the moment the format moves.
+- Bad: spreading a fixture's internals to override a relation or a column type inline. Good: the real emitted fixture; or a runtime build from the builder DSL / schema language. If the scenario can't be authored (e.g. malformed metadata the authoring surface rejects), test the defensive guard directly with its own typed inputs.
+- Boundary: a capability override through a dedicated typed helper that swaps a whole well-typed top-level slot is fine; reaching into domain models, storage entries, or relation metadata is not. Build schema values through the factory functions, not manual literals — the factory is what guarantees every required field is present. (prisma/orm `.agents/rules/no-contract-data-patching-in-tests.mdc:11`, `.agents/rules/use-contract-ir-factories.mdc`)
+
+**A test double that cannot express a feature is not a stand-in for it — scope the test to what the double can do.** When the test database, fake, or stub lacks a capability the real system has, the test either avoids that capability or runs against the real thing. It never pretends the double can do what it can't.
+- Why: a test that selects an extension-dependent column against an in-memory database with no extensions fails for the wrong reason — or worse, passes because the double silently ignored the part it couldn't express. Either way the test proves nothing about the feature.
+- Bad: a test about ORM includes that selects an extension column, failing with `extension "vector" is not available` — the failure is about the double, not the includes. Good: the includes test leaves the extension column out; the extension behavior is tested only against a real database that has it.
+- Boundary: unit tests of the codec, registry, or manifest need no database at all — the double is for the feature under test, not for the feature it can't express. (prisma/orm `.agents/rules/test-database-limitations.mdc:11`)
+
 ## 8. Shape tests to diagnose
 
 **One logical assertion per test.** When it fails, the failure points at the broken behavior — not at a test that bundles five.
@@ -87,6 +97,11 @@ This file owns test *creation discipline*. The philosophy, procedures, and gates
 
 **Name tests for WHAT, not HOW.** `user can checkout with valid cart` survives a refactor; `calls CartService.process with mocked repo` doesn't. A good test reads like a specification.
 *Why: HOW-names couple the test to the implementation — the name breaks on every refactor even when behavior holds. The mechanical test: if the name survives a refactor unchanged, it was named right.*
+
+**Assert the whole result shape, with the projection pinned explicitly — partial matchers pass silently on wrong shapes.** Assert the entire result with a full equality check (or a snapshot), and pin the projected columns explicitly on the root and on every included relation. Order deterministically on a base-table column so the equality check on arrays is reliable.
+- Why: partial matchers pass on extra fields, a sibling-variant field that should have been dropped, or a misspelled key elsewhere — the result's shape is the contract, and a partial assertion never reads it.
+- Bad: `toMatchObject` passing while the result carries an extra field the query shouldn't have returned. Good: an explicit projection plus a full-equality assertion — complete on the projected shape, and immune to model growth, since adding a field doesn't change the pinned projection.
+- Boundary: asserting a single scalar (a count, a thrown error code, a boolean) with a scalar assertion is fine and expected. A test whose explicit purpose is verifying the default projection asserts the full default row and says so in its name. (prisma/orm `.agents/rules/sql-orm-client-whole-shape-assertions.mdc:9`)
 
 ## 9. Earn the green: red-first
 
