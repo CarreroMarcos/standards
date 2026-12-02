@@ -1,6 +1,6 @@
 ---
 title: Workflow Standard
-version: "3.10"
+version: "3.11"
 scope: The seven-phase development workflow
 consult_when: "When starting or planning a unit of work, from idea through clean commit — especially when tempted to skip straight to code ('I already know what to build')."
 last_reviewed: 2026-12-02
@@ -267,7 +267,7 @@ Deprecating a published contract: three phases — warn (name the replacement an
 
 ## Migrating a system
 
-A migration replaces one working system with another — a test runner, a framework, a data store, a service. The rules below govern the migration itself, not the systems at either end. (The in-repo case — a new internal API with no external consumers — is `CODE-QUALITY.md` §5 "Migrate callers, then delete the legacy API"; this section is for migrations where the old system keeps running.)
+A migration replaces one working system with another — a test runner, a framework, a data store, a service. The rules below govern the migration itself, not the systems at either end. (The in-repo case — a new internal API with no external consumers — is `CODE-QUALITY.md` §5 "Migrate callers, then delete the legacy API"; this section is for migrations where the old system keeps running.) Schema migrations also follow `ARCHITECTURE.md` §8 "Schema migrations are edges between contract states".
 
 **Run the old system beside the new one until each ported piece is proven — retirement is a separate, confirmed decision.** A migration is never one change: port one slice, prove it, and leave both systems green — the old one keeps everything it had, the new one passes beside it. Delete an old test, helper, or config only when the user confirms, and mark it retired then. The migration changes the harness, not the system under test: never edit app code to make a port pass — propose the app change instead.
 - Why: the old system is the only oracle for what the new one must do. Deleting it before the port is proven destroys the evidence the port is judged against — and a migration that edits the thing under test can "prove" parity by changing the answers.

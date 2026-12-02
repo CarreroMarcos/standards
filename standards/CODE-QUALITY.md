@@ -1,16 +1,19 @@
 ---
 title: Code Quality
-version: "2.14"
+version: "2.15"
 scope: "Code quality rules: comments, dead code, testing, verification"
 consult_when: "When about to write or change code and tempted to skip the small stuff — 'it's just a quick fix', 'the diff is obvious', 'tests would take longer than the change' — or when a review came back with nits to preempt."
-last_reviewed: 2026-11-23
+last_reviewed: 2026-12-02
 ---
 
 # Code Quality
 
 Operational quality rules for AI-generated code. Design principles live in
 `ENGINEERING_PRINCIPLES.md` (cited below as §N); this file holds only what an
-agent must do or report on each task.
+agent must do or report on each task. Call-site contract rules — identifier
+quoting, the typed API client, request gating, config paths and validation —
+live in `ARCHITECTURE.md` §5/§8/§11; read them before touching those call
+sites.
 
 **Core principle:** code a stranger — human or agent — can read and safely
 change. Refactorability is the bar; the rules below are how you reach it.
@@ -591,7 +594,8 @@ Performance rules mined from biomejs/biome (commit
 `d965df8d692072418b8d421f794d45d98713f0ae`). The theme across all seven: measure
 before optimizing, budget the work, and keep the slow path a deliberate choice
 rather than the default the code falls into. MEASUREMENT.md governs whether a
-number is trustworthy; this section governs what the code may do in the name of
+number is trustworthy, and setting or enforcing a performance budget routes to
+MEASUREMENT.md §10; this section governs what the code may do in the name of
 speed.
 
 **No cache, memoization, or hand-rolled fast path without benchmark evidence and a correct invalidation strategy.**

@@ -1,14 +1,16 @@
 ---
 title: Logging Standard
-version: "2.9"
+version: "2.10"
 scope: "Logging: what to log, levels, structure, retention"
 consult_when: "When adding or changing log/telemetry statements — or deciding whether a field is safe to log ('is this secret-adjacent?')."
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-02
 ---
 
 # Logging Standard
 
 **Core principle:** emit structured, queryable logs that never expose secrets.
+
+Metric/span naming, cardinality, and telemetry rules live in ARCHITECTURE.md §13 ("Telemetry naming, cardinality, and spans") — this file owns log statements.
 
 ## Sections
 
