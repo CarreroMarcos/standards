@@ -1,14 +1,14 @@
 ---
 title: Standards
-version: "2.3"
+version: "2.4"
 scope: Index and routing table for the standards library
 consult_when: "When you need to find which standard covers your current task."
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-02
 ---
 
 # Standards
 
-Route by what you are **doing**, not by what a title sounds like. Find the row whose "when" matches your current task, read that file, and skip the rest. Each file is the single source of truth for its topic — don't duplicate content across files.
+Route by what you are **doing**, not by what a title sounds like. Find the row whose "when" matches your current task, read that file, and skip the rest. Each file is the single source of truth for its topic — don't duplicate content across files. **Skills are additive:** a skill may run alongside the routed standard when its own trigger fires; the routed standard still owns the procedure.
 
 ## How to use these
 
@@ -41,7 +41,7 @@ These are best practices, not laws. Context matters — some rules don't fit cer
 
 ## Conventions
 
-- One topic per file. Files stay portable to any repo — language-specific files are welcome; coupling to a specific tool is not.
+- One topic per file. Files stay portable to any repo — language-specific files are welcome; coupling to a specific tool is not. **Choosing a tool or runner is deliberate corpus silence** — apply AGENTS.md rule 4 (name the alternatives) to the project's factors (maintenance posture, CI integration, parallelism, ecosystem) and record the decision.
 - Project conventions win: these standards are the default, not the law. When the repo you're in has an established local pattern that contradicts a rule here, follow the project and note the deviation.
 - Each file's frontmatter `consult_when` is the source of truth for its table row — this table mirrors it. Update both together.
 - To add a standard: drop in a scannable one-topic file and add one row to the table above.
