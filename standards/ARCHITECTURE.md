@@ -1,9 +1,9 @@
 ---
 title: Architecture
-version: "1.6"
+version: "1.7"
 scope: "Architecture and resilience: critical flows, state semantics, isolation, contracts, degradation"
 consult_when: "When designing a system or choosing architecture — 'we need microservices', 'just add a retry', 'which database' — or anytime the diagram is getting drawn before the failure modes."
-last_reviewed: 2026-11-27
+last_reviewed: 2026-12-02
 ---
 
 # Architecture
@@ -236,6 +236,21 @@ Return errors in a consistent machine-readable format so clients can distinguish
 - Boundary: this rule is for **internal** moves only. A **public** API surface follows the deprecation phases — shim plus warning window plus removal version (ENGINEERING_PRINCIPLES.md §6; languages/PYTHON.md §17 keeps shims for public names through the deprecation window) — not this rule. A deliberate compatibility shim with a documented removal date is the public-surface mechanism (see §16.4, "Two ways to do one task"); do not read this rule as overriding it. (supabase/supabase `apps/studio/AGENTS.md:74`)
 
 **Publish the smallest contract that satisfies known consumers.** Every optional field added "just in case" is a field someone may eventually depend on. Confirm required behavior with consumers before freezing rather than discovering omissions after implementation.
+
+**A client is a thin, faithful translator — never a second implementation of the behavior it calls.** Client SDKs and CLIs may be ergonomic, but the behavior they expose is implemented once, in the layer that owns it; the client translates calls and results, it does not re-derive semantics. The discipline follows the behavior wherever it is implemented, not the repo boundary it happens to sit in.
+- Why: two implementations of one behavior diverge silently — a fix lands in the runtime, the client's copy keeps the old semantics, and callers get different answers depending on which door they entered.
+- Bad: the SDK reimplements the server's retry and checkpoint logic locally "for convenience," and the two drift. Good: the SDK sends the call, surfaces the result, and any semantic change happens once, in the owner.
+- Boundary: client-side validation that rejects malformed input before the call, and caching with a stated invalidation rule, are translation — the rule bans redefining what the behavior *means*, not sparing a round trip. (langchain-ai/langgraph `AGENTS.md:43-47`; translation: runtime behavior → any behavior with a client surface)
+
+**A maintenance-only surface takes bug fixes, not features — new work goes to its successor.** When a package or layer is declared maintenance-only, fix defects there and build new capability in the layer that replaced it, including new examples and docs. The declaration is what makes the boundary enforceable; without it, every feature request re-litigates the sunset.
+- Why: features added to a dying surface create new dependents on exactly the thing being retired, and each one raises the eventual removal cost.
+- Bad: a new agent helper lands in the maintenance-only package because that's where the last one went. Good: the bug fix lands there; the helper is built on the successor, and the example points there too.
+- Boundary: a fix that needs a small additive change to be correct is still a fix — judge by whether new dependents are created, not by diff size. (langchain-ai/langgraph `AGENTS.md:48-50`; translation: agent-level packages → any declared maintenance-only surface)
+
+**The number of ways to do a thing only goes down.** A change never adds a second way to do what an existing path already does; removals are deliberate, additions of aliases, overloads, extra accepted types, implicit defaults, or customization hooks for convenience are not. Ergonomics alone never justify new public surface — §16.4 detects two live paths, this rule refuses to create the second one.
+- Why: every added way gains callers, and callers make it permanent; the ratchet is cheap at admission time and expensive at removal time.
+- Bad: a convenience alias and an implicit default added so one call site reads nicer. Good: the existing path used as-is, or replaced outright with callers migrated.
+- Boundary: a genuinely new capability with no existing path is not a second way — the ratchet governs duplicates, not growth. (langchain-ai/langgraph `AGENTS.md:39-42`)
 
 **Taste rules earn hard-error status; they don't start with it.** A validation rule that encodes taste ships first as evidence or a warning. Promote it to a hard error only after ruling out legitimate obstacles — shared ports, explicit routes, nested boundaries, existing examples — and naming the user harm the rule prevents. Before repairing a failed check, identify that harm and whether it is actually present; an unsuitable rule gets its scope, threshold, or severity revised, not its expected values overwritten — changing the expected value alone proves no benefit, and the original failure stays visible in the rationale (tt-a1i/archify `CONTRIBUTING.md:135`, `.agents/skills/archify-tuning/SKILL.md:22`).
 - Why: hard errors are a contract; every hard error an agent can't tell apart from a bug gets worked around instead of respected. A warning that names its harm earns its error status on evidence.
