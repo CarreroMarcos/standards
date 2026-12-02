@@ -1,9 +1,9 @@
 ---
 title: Workflow Standard
-version: "3.9"
+version: "3.10"
 scope: The seven-phase development workflow
 consult_when: "When starting or planning a unit of work, from idea through clean commit — especially when tempted to skip straight to code ('I already know what to build')."
-last_reviewed: 2026-11-20
+last_reviewed: 2026-12-02
 ---
 
 # Workflow Standard
@@ -261,9 +261,9 @@ Full review vocabulary and procedure: `CODE-REVIEW.md`.
 - Why: scratch files left behind become mystery files the next agent has to read, trust, or clean up.
 - Boundary: if the scratch earned permanence (a real helper, a regression test), promote it deliberately — don't let it drift into the tree unreviewed.
 
-Update the changelog in the same commit — Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, curated prose. Users decide whether to upgrade by reading the changelog, not the diff.
+Update the changelog in the same commit (multi-commit changes: the entry lands in the change's last commit) — Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, curated prose. Users decide whether to upgrade by reading the changelog, not the diff.
 
-Deprecating a published contract: three phases — warn (name the replacement and the removal version) → document (changelog entry in the same commit) → remove in a major version after a real warning window. Principle: `ENGINEERING_PRINCIPLES.md` §6 "Preserve Backward Compatibility".
+Deprecating a published contract: three phases — warn (name the replacement and the removal version) → document (changelog entry in the same commit; multi-commit changes: the last commit) → remove in a major version after a real warning window. Principle: `ENGINEERING_PRINCIPLES.md` §6 "Preserve Backward Compatibility".
 
 ## Migrating a system
 
@@ -274,7 +274,7 @@ A migration replaces one working system with another — a test runner, a framew
 - Bad: the old suite is deleted in the same PR that lands the port, so nothing can show the port dropped a check. Good: the port lands with the old suite still running beside it; retirement is its own confirmed step, after the port is green.
 - Boundary: a slice the new system genuinely cannot do stays in the old system on purpose — marked `stays` with its reason, not silently dropped. (e2e-inc/e2e `skills/migrate-to-e2e/SKILL.md:15-19`, `:379-381`, `:255-258`)
 
-**A port is done when it is as strict as the source — count the assertions, don't weaken them to green.** Inventory the source's assertions before porting — explicit ones plus steps that are themselves checks (a tap that fails when its target is missing) — and the port's count across its tests is at least the source's. Never weaken an assertion, widen a timeout without a reason, or drop a step to go green. A test that cannot pass honestly stays blocked, with what failed written down. A failure both systems show is an app or environment bug: report it, don't port around it. Repeat the port three times on each target the source covered; three of three, or it is not done.
+**A port is done when it is as strict as the source — count the assertions, don't weaken them to green.** Inventory the source's assertions before porting — explicit ones plus steps that are themselves checks (a tap that fails when its target is missing) — and the port's count across its tests is at least the source's. Never weaken an assertion, widen a timeout without a reason, or drop a step to go green. A test that cannot pass honestly stays blocked, with what failed written down. A failure both systems show is an app or environment bug: report it, don't port around it. Repeat the port three times on each target the source covered; three of three, or it is not done. **Coverage parity is whole-suite coverage before vs. after** — TESTING.md §12's changed-lines metric is degenerate when the diff is the tests themselves.
 - Why: a migration that quietly drops checks is a suite that got smaller and called it progress. The count is the only cheap proof that nothing was lost in translation — and a failure both systems show belongs to the app, not to either harness.
 - Bad: the port drops two assertions the source had, passes, and ships as "migrated". Good: the port's assertion count meets or beats the inventory's, three runs per target are green, and a shared failure is filed against the app.
 - Boundary: splitting one source test into several ported tests adds tests, never removes a check — the count is summed across the split tests. A source assertion that only guarded a precondition becomes the wait that closes the arrange block; it still counts, since it fails on timeout. (e2e-inc/e2e `skills/migrate-to-e2e/SKILL.md:271-282`)
@@ -286,7 +286,7 @@ A migration replaces one working system with another — a test runner, a framew
 
 **A multi-session migration keeps a progress file, updated as you go — not at the end.** What moved, what is left, and why; one row per source file with its status (`todo`, `ported`, `retired`, `blocked`, `stays`). Write the next slice into it before starting, so an interrupted session leaves a trail; update statuses as they change.
 - Why: a migration that spans sessions has no other memory. A progress file written at the end is a reconstruction; one updated as you go is the state — and the next session starts from it instead of from scratch.
-- Bad: three sessions in, nobody can say which files are ported and the `stays` list lives in someone's head. Good: the file beside the config says what moved, what is left, and what is blocked with its reason.
+- Bad: three sessions in, nobody can say which files are ported and the `stays` list lives in someone's head. Good: the progress file (`docs/plans/<plan-slug>-status.md`, or beside the runner config) says what moved, what is left, and what is blocked with its reason.
 - Boundary: a migration one session finishes doesn't earn a file — the rule starts when a second session may resume the work. (e2e-inc/e2e `skills/migrate-to-e2e/SKILL.md:185-187`, `:323-325`)
 
 This standard ends at a clean commit. What happens between push and merge — review rounds, gates, merge discipline — is the dev loop (`DEV-LOOP.md`).

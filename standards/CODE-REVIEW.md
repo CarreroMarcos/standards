@@ -1,9 +1,9 @@
 ---
 title: Code Review Standard
-version: "2.18"
+version: "2.19"
 scope: How to run code reviews, including AI-assisted review
 consult_when: "When reviewing a diff — yours, a bot's, or another agent's — especially when tempted to skim because 'the tests pass' or 'it's just a small diff'."
-last_reviewed: 2026-11-27
+last_reviewed: 2026-12-02
 ---
 
 # Code Review Standard
@@ -21,9 +21,11 @@ Scale the ceremony to the diff (§10) — a rename doesn't earn an opposition re
 - **1. Coverage** — the five required domains plus conditional ones
 - **2. Finding schema** — Domain, Severity, Location, Evidence, Basis, Impact, Recommendation, Blocking
 - **3. Basis classification** — VERIFIED / INFERRED / SPECULATIVE and what each requires
+- **3.5. The evidence ladder** — Basis as procedure: climb as far as is cheap, state where you stopped
 - **4. Blocking semantics** — what may block and what never does
 - **5. Report sections** — assembly order for the finished report
 - **6. Opposition review** — the four questions, answered explicitly
+- **6.5. Reviewer judgment** — filter findings before the report: Act On / Consider / Dismissed
 - **7. Evidence integrity** — a check that cannot fail does not count; mutation discipline
 - **8. Failure criteria** — what fails the review itself
 - **9. Remediation** — independent reviewers identify and recommend; self-review fixes its own findings
