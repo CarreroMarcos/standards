@@ -1,9 +1,9 @@
 ---
 title: Agentic Design
-version: "1.7"
+version: "1.8"
 scope: "Designing agentic systems: autonomy justification, architecture simplicity, human control, evaluation"
 consult_when: "When about to give a system model-directed autonomy — 'let's make it an agent', 'the model can decide this', 'how many agents do we need' — or when setting autonomy boundaries and evaluation."
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-02
 ---
 
 # Agentic Design
@@ -280,6 +280,16 @@ When one agent dispatches others, **the orchestrator owns verification.** A suba
 **Parallel work must be truly independent.** Fan out only over workstreams that do not write the same files, rows, or state. Shared writable state needs a claim or fencing mechanism first (ARCHITECTURE.md §4.1) — otherwise the workers belong in one session. Two agents writing the same tree without a claim is a race, not parallelism.
 
 **Log every handoff.** One line per handoff: who handed what to whom, with the artifact path. A handoff with no record is un-auditable by construction — when the merge goes wrong, the log is the only map.
+
+**Parallel implementations change together, or the debt is named in the PR.** When the same behavior lives in two implementations — two languages, two repos, two agents' trees — a behavior change lands in all of them together. When it can't, the PR states the matching change still owed, so the counterpart is a tracked handoff, not a discovery someone makes at the next divergence.
+- Why: parallel implementations drift one unmirrored fix at a time, and nothing in either tree announces the gap — the note in the PR is the only place the debt exists until it's paid.
+- Bad: the Python implementation gains a retry cap; the JS one keeps retrying, and the difference surfaces as a "platform bug" months later. Good: both land together — or the Python PR says "JS matching change owed" where a reviewer can hold it.
+- Boundary: a deliberate staged change under a versioned contract that tolerates skew is staging, not drift — the owed counterpart still gets named, with the version that closes it. (langchain-ai/langgraph `AGENTS.md:55-56`; translation: Python/JS implementations → any parallel implementations of one behavior)
+
+**A task the direction rules out gets named, not quietly implemented.** When a task asks for something the project's stated direction forbids — a feature in a maintenance-only surface, agent ergonomics in the runtime layer — say so and propose the alternative at the layer where it belongs, instead of implementing the ask as written.
+- Why: quiet compliance converts a direction decision into a fait accompli; the diff merges before anyone with the direction in mind sees that it was crossed.
+- Bad: asked for a convenience hook in the runtime, the agent adds it because the task said so. Good: "the runtime rules this out; the harness layer is where it belongs — here's that version."
+- Boundary: this fires on stated direction, not on the agent's taste — a task that merely looks suboptimal gets the simpler-approach note (CODE-QUALITY.md §6), not a refusal. (langchain-ai/langgraph `AGENTS.md:57-58`)
 
 **The common failure:** chaining agents on prose handoffs, accepting "done, all green" at face value, and discovering three stages later that stage one edited the wrong tree.
 
