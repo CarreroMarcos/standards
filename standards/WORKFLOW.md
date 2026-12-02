@@ -263,7 +263,7 @@ Full review vocabulary and procedure: `CODE-REVIEW.md`.
 
 Update the changelog in the same commit (multi-commit changes: the entry lands in the change's last commit) — Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, curated prose. Users decide whether to upgrade by reading the changelog, not the diff.
 
-Deprecating a published contract: three phases — warn (name the replacement and the removal version) → document (changelog entry in the same commit) → remove in a major version after a real warning window. Principle: `ENGINEERING_PRINCIPLES.md` §6 "Preserve Backward Compatibility".
+Deprecating a published contract: three phases — warn (name the replacement and the removal version) → document (changelog entry in the same commit; multi-commit changes: the last commit) → remove in a major version after a real warning window. Principle: `ENGINEERING_PRINCIPLES.md` §6 "Preserve Backward Compatibility".
 
 ## Migrating a system
 
