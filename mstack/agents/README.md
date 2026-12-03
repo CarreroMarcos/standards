@@ -10,7 +10,7 @@ Chief and roles are mstack machinery, not a second system beside it. The chief e
 
 ## Status
 
-Design in progress. Picked Dec 2, 2026: chief plus distilled roles, reuse mstack. Role files drafted and followable-docs audit fixes applied Dec 2, 2026; draft, not harness-enforced. Manifest, sync generator, and eval not yet built.
+Design in progress. Picked Dec 2, 2026: chief plus distilled roles, reuse mstack. Role files drafted and followable-docs audit fixes applied Dec 2, 2026; draft, not harness-enforced. **Until harness enforcement exists, compliance is observed, not enforced:** the chief verifies lane file lists post-hoc, and an auditor approve carries that evidence caveat. Manifest, sync generator, and eval not yet built.
 
 ## Files
 

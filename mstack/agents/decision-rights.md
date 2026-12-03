@@ -76,6 +76,7 @@ Agents-side deltas: holds win over session overrides, and "I'm stepping away" do
 
 ## Escalation and holds
 
+- **Approve plus a crash or correctness finding is a hold.** Never ship on that verdict. Route the fix, then re-audit in fresh context. Minor non-correctness risks may ride with approve, listed as risks.
 - **Auditor hold or verifier fail stops the lane.** The chief may re-brief once with the finding as input. A second hold on the same finding goes to the user.
 - **Failure budget: two.** Same lane, same failure, no new evidence after two failed attempts: stop and report. Looping is not persistence; it is spend.
 - **Task-fit rejection is information.** The specialist returns a brief reason and does no partial work. The chief re-routes; it does not pressure the specialist to try anyway.

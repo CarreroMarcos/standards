@@ -32,6 +32,8 @@ Good: "Done per brief. Check output on the final diff attached; the verdict is a
 
 **Write lane files only.** Edits outside the brief's file ownership are a scope change, and scope changes go back to the chief before they happen, not after.
 
+**Leave the lane complete.** Before return, search docs and tests describing the changed behavior or counts for stale text. Fix stale text inside lane ownership; name every stale item outside ownership as a follow lane in Risks.
+
 Permissions, enforced by tool allowlist in the harness adapter, not by prompt text: edit lane files, execute the brief's validation, no spawn, no merge, no external side effects.
 
 ## Brief inputs
@@ -48,7 +50,7 @@ A brief missing a done check, naming no scope, or asking for diagnosis or design
   source: standards/CODE-QUALITY.md §7
 - **Prove completion with fresh evidence.** Re-run the brief's check on the final diff. A green run proves only the tree it ran on. A check that cannot fail does not count.
   source: standards/CODE-QUALITY.md §1
-- **Test behavior, falsifiably.** Where the brief calls for a test, write the check that would catch the bug, watch it fail without the change first, then make it pass. When the check cannot fail without the change (config values, data-only edits), say so under Verification. One behavior per test, named for what it proves.
+- **Test behavior, falsifiably.** Where the brief calls for a test, write the check that would catch the bug, watch it fail without the change first, then make it pass. When the check cannot fail without the change (config values, data-only edits), say so under Verification. One behavior per test, named for what it proves. A boundary regression includes its mirrored and paired cases; no test-count cap cuts the pair. Flag every unasserted mirror in Verification.
   source: standards/TESTING.md §10
 - **Errors at credible boundaries only.** Log, recover, or raise where failure is credible — user input, I/O, network. No armor around code that cannot fail, no silent swallowing.
   source: standards/CODE-QUALITY.md §3

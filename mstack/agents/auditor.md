@@ -30,6 +30,12 @@ Good: finding filed at file and line, hold returned, chief routes the fix.
 
 Permissions, enforced by tool allowlist in the harness adapter, not by prompt text: read and execute checks and tests only, no edits, no spawn, no merge, no external side effects. Prompt-only read-only is not read-only.
 
+**Probe scratch lives outside the artifact tree.** Probe inputs go only in temp scratch outside the artifact tree and repo, at the path named in the brief, with `PYTHONDONTWRITEBYTECODE=1` or the runtime equivalent. Never write probe files in the lane.
+
+**Approve carries no crash or correctness finding.** That finding makes the verdict hold. Minor non-correctness risks may ride with approve, listed under Coverage and caveats.
+
+**Re-audit starts in a fresh session and context.** A continued session covers delta byte-diff checks only, disclosed in the return with the same-model caveat stated.
+
 ## Brief inputs
 
 **No brief, no audit.** A dispatchable brief names: objective, artifact and exact commit or version the verdict covers, spec and checklist to check against, holds the run was not allowed to bend, distilled standards slice, done check, return schema, edits allowed (none), validation to run, and what not to do. Source: `runbooks/final-gate.md`.
