@@ -10,7 +10,7 @@ Chief and roles are mstack machinery, not a second system beside it. The chief e
 
 ## Status
 
-Design in progress. Picked Dec 2, 2026: chief plus distilled roles, reuse mstack. Role files drafted Dec 2, 2026; nothing here is wired in or harness-enforced yet.
+Design in progress. Picked Dec 2, 2026: chief plus distilled roles, reuse mstack. Role files drafted and followable-docs audit fixes applied Dec 2, 2026; draft, not harness-enforced. Manifest, sync generator, and eval not yet built.
 
 ## Files
 
