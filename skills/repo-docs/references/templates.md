@@ -9,7 +9,7 @@ Standard, host-agnostic templates for software repository docs, optimized for en
 **Include & why:** 1-sentence value prop at top (satisfies 30-second rule for humans; anchors domain terms for agents), copy-pasteable quickstart with language-tagged fences (deterministic bootstrap), and a documentation map routing agents to `AGENTS.md` and humans to `docs/`.
 **Leave out:** Directory trees (rot fast; agents run `ls`), API flag tables (move to `docs/`), coding style rules (belong in `AGENTS.md`/linters), badge walls, and contributor grids.
 
-```markdown
+````markdown
 # <Project Name>
 
 <One sentence: what this does and for whom.>
@@ -33,7 +33,7 @@ Standard, host-agnostic templates for software repository docs, optimized for en
 
 ## License
 <License name> — see [LICENSE](./LICENSE).
-```
+````
 
 ---
 
@@ -42,7 +42,7 @@ Standard, host-agnostic templates for software repository docs, optimized for en
 **Include & why:** Exact commands at the top (primacy bias; prevents slow full-suite runs or guessed flags), non-obvious stack traps, conditional pointers (progressive disclosure), and inline 1-line safety guardrails (survives `/compact`, prevents retrieval failure). Nested files carry **deltas only** to avoid duplicating root rules under cumulative byte caps. Length budgets: `followable-docs` skill, `references/architecture.md`.
 **Leave out:** Generic platitudes ("write clean code"), file trees, rules enforced by formatters/linters, and pasted code examples.
 
-```markdown
+````markdown
 # AGENTS.md
 
 ## Commands
@@ -64,10 +64,10 @@ Standard, host-agnostic templates for software repository docs, optimized for en
 
 ## Before Reporting Done
 - Run `<lint + test command>` on the final diff and report executed results.
-```
+````
 
 **Nested `<pkg>/AGENTS.md` delta header:**
-```markdown
+````markdown
 # <Package> AGENTS.md
 > Scope: `packages/<name>`. Inherits root `/AGENTS.md`; lists local overrides and deltas only.
 
@@ -76,7 +76,7 @@ Standard, host-agnostic templates for software repository docs, optimized for en
 
 ## Local Invariants & Boundaries
 - <Package-specific rule or generated path not applicable repo-wide>
-```
+````
 
 ---
 
@@ -85,7 +85,7 @@ Standard, host-agnostic templates for software repository docs, optimized for en
 **Include & why:** Plain-text Mermaid diagram (diffable in PRs, readable by agents), coarse module map using stable directory/symbol names (matklad anti-rot rule), and **explicit negative invariants** ("X never imports Y" — absences cannot be inferred by grepping code). Update in the same PR that changes a boundary.
 **Leave out:** File-by-file inventories, line numbers, external wiki links (Notion/Jira), binary-only diagrams, and endpoint sequence diagrams.
 
-```markdown
+````markdown
 # Architecture
 
 <One paragraph: system purpose, runtime shape, primary constraints.>
@@ -109,7 +109,7 @@ flowchart LR
 
 ## Decided vs. Rejected
 - **<Choice>** (see `docs/adr/0001-<slug>.md`) — rejected <alternative> because <constraint>.
-```
+````
 
 ---
 
@@ -118,15 +118,15 @@ flowchart LR
 **Include & why:** `CONTRIBUTING.md` gives one deterministic local preflight command + explicit AI-scope/disclosure expectations (stops drive-by refactors). `SECURITY.md` routes vulnerabilities to a private security channel (security email or your git host's private advisory intake) and sets contributor/agent security guardrails (no mock secrets, sandbox untrusted tools).
 **Leave out:** Duplicated setup steps from `README.md`, Git-fork tutorials, full Code of Conduct text (link instead), and inline 50-line PGP ASCII blocks.
 
-```markdown
+````markdown
 # Contributing
 
 - **AI-assisted / agent PRs:** Read [AGENTS.md](./AGENTS.md) and [ARCHITECTURE.md](./ARCHITECTURE.md) first. Keep diffs scoped to the request; disclose AI assistance and verification run.
 - **Preflight check:** Run `<single CI-equivalent command, e.g., pnpm check>` before opening a PR.
 - **PR bar:** Atomic diff, tests for behavioral changes, docs updated in the same PR when commands or boundaries change.
-```
+````
 
-```markdown
+````markdown
 # Security Policy
 
 ## Supported Versions
@@ -141,7 +141,7 @@ flowchart LR
 ## Contributor & Agent Guardrails
 - Never commit secrets, tokens, or live credentials (even in tests).
 - Run untrusted code, fixtures, or external tools inside a sandbox.
-```
+````
 
 ---
 
@@ -150,7 +150,7 @@ flowchart LR
 **Include & why:** Relative links (CI-verifiable) + a **"When to Read (Trigger)"** column so agents load only task-relevant docs without guessing paths or scanning the whole tree.
 **Leave out:** Duplicated rules from `AGENTS.md`, auto-dumped directory trees, and "TBD" placeholders.
 
-```markdown
+````markdown
 # Documentation Index
 
 Authoritative map of repo docs. Read matching entries before modifying related code. Root agent rules live in [../AGENTS.md](../AGENTS.md).
@@ -164,7 +164,7 @@ Authoritative map of repo docs. Read matching entries before modifying related c
 ## Maintenance
 - Update this index in the same PR when adding, renaming, or archiving a doc.
 - Archive completed plans and superseded RFCs under `archive/`.
-```
+````
 
 ---
 
@@ -173,7 +173,7 @@ Authoritative map of repo docs. Read matching entries before modifying related c
 **Include & why:** Machine-parseable YAML `status` (stops agents from enforcing `rejected` or `superseded` ADRs), **Decision Drivers** (tells agents which constraints are non-negotiable), **Considered Options** (stops re-proposing rejected ideas), and **Consequences + Confirmation** (documents accepted trade-offs and verification checks). Never edit accepted ADRs to reverse them — write a new ADR and mark the old one `superseded by [NNNN]`.
 **Leave out:** Implementation checklists (`docs/plans/`), full API specs (`docs/design/`), and meeting transcripts.
 
-```markdown
+````markdown
 ---
 status: proposed # proposed | accepted | rejected | deprecated | superseded by [NNNN](NNNN-slug.md)
 date: YYYY-MM-DD
@@ -202,7 +202,7 @@ Chosen option: **<Option 1>**, because <mechanistic tie to decision drivers>.
 
 ### Confirmation
 <How compliance is verified: test, lint rule, or review gate.>
-```
+````
 
 ---
 
@@ -211,7 +211,7 @@ Chosen option: **<Option 1>**, because <mechanistic tie to decision drivers>.
 **Include & why:** **Explicit Non-Goals** (highest-leverage scope guardrail for agents), concrete module paths/contracts + text/Mermaid flow, **Alternatives & Trade-offs**, **Security/Failure Modes**, **Rollout/Rollback**, and **Verification Plan**. Resolve all Open Questions before marking `approved`.
 **Leave out:** Line-by-line code dumps, daily status logs, vague questions ("Thoughts?"), and binary-only diagrams.
 
-```markdown
+````markdown
 ---
 status: draft # draft | in-review | approved | implemented | abandoned
 date: YYYY-MM-DD
@@ -246,7 +246,7 @@ related: [<ADR or issue link>]
 
 ## 8. Open Questions
 - <Concrete choice + trade-offs; clear before `approved`.>
-```
+````
 
 ---
 
@@ -255,7 +255,7 @@ related: [<ADR or issue link>]
 **Include & why:** Exact alert names/error signatures (deterministic triage match), **read-only diagnostics separated from mutating mitigations** (safe for autonomous agent diagnostics while gating destructive ops on human approval), explicit "recent deploy → rollback" branch, and measurable **Recovery Criteria** + `last_verified` date.
 **Leave out:** Architecture essays, hardcoded secrets/ephemeral pod IDs, and vague commands ("check logs").
 
-```markdown
+````markdown
 ---
 service: <service-name>
 owner: <team-or-channel>
@@ -289,7 +289,7 @@ last_verified: YYYY-MM-DD
 ## 6. Verification & Escalation
 - **Recovered when:** `<metric back to baseline for N min + synthetic check passes>`
 - **Escalate after `<N>` min:** `<role/contact>`
-```
+````
 
 ---
 
@@ -298,7 +298,7 @@ last_verified: YYYY-MM-DD
 **Include & why:** **Settled Decisions & Scope Boundaries** (prevents re-litigation across compactions/sessions), ordered steps with **per-step verifiable done commands**, a living **Surprises & Decisions** log for clean handoffs, and an explicit **Rollback & Archive Rule** (move to `docs/plans/archive/` on completion so agents never treat finished plans as active work).
 **Leave out:** Long architectural essays (ADRs/RFCs), raw terminal transcripts, and unverifiable steps ("clean up code").
 
-```markdown
+````markdown
 ---
 status: active # active | blocked | completed | abandoned
 created: YYYY-MM-DD
@@ -327,6 +327,6 @@ related: [<RFC/ADR/PR link>]
 ## Rollback & Archive Rule
 - **Rollback:** `<how to revert partial work>`
 - **On completion:** Record final verification output, move this file to `docs/plans/archive/`, and promote any lasting architectural decision to an ADR.
-```
+````
 
 **Next step:** Pick the template matching the doc you are creating or auditing, strip unused optional sections, and verify every linked path exists before merging.

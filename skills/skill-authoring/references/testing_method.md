@@ -9,7 +9,7 @@ NO SKILL WITHOUT A FAILING TEST FIRST
 ```
 
 New skills AND behavioral/trigger edits. Write the skill before testing? Delete it. Start over. Behavioral edit without testing? Same violation. Delete means delete.
-- **Exempt only when** the diff changes spelling inside one existing prose word or corrects one path string to a path that exists, with no frontmatter, identifier, command, number, added/removed word, or line changes.
+- **Exempt only when** the diff changes spelling inside one existing prose word or corrects one path string to an existing path, changing no line count and no token other than the corrected word/path — no frontmatter, identifier, command, or number changes.
 
 | TDD concept | Skill equivalent |
 |---|---|
