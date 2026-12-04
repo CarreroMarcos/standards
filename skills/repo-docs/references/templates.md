@@ -37,9 +37,9 @@ Standard, host-agnostic templates for software repository docs, optimized for en
 
 ---
 
-## 2. `AGENTS.md` (Root ≤ 150 lines) & Nested `<pkg>/AGENTS.md` (≤ 100-line Delta)
+## 2. `AGENTS.md` (Root) & Nested `<pkg>/AGENTS.md` (Delta)
 
-**Include & why:** Exact commands at the top (primacy bias; prevents slow full-suite runs or guessed flags), non-obvious stack traps, conditional pointers (progressive disclosure), and inline 1-line safety guardrails (survives `/compact`, prevents retrieval failure). Nested files carry **deltas only** to avoid duplicating root rules under cumulative byte caps.
+**Include & why:** Exact commands at the top (primacy bias; prevents slow full-suite runs or guessed flags), non-obvious stack traps, conditional pointers (progressive disclosure), and inline 1-line safety guardrails (survives `/compact`, prevents retrieval failure). Nested files carry **deltas only** to avoid duplicating root rules under cumulative byte caps. Length budgets: `followable-docs` skill, `references/architecture.md`.
 **Leave out:** Generic platitudes ("write clean code"), file trees, rules enforced by formatters/linters, and pasted code examples.
 
 ```markdown
@@ -293,7 +293,7 @@ last_verified: YYYY-MM-DD
 
 ---
 
-## 9. Active Plan (`docs/plans/active/YYYY-MM-DD-slug.md`)
+## 9. Plan (`docs/plans/YYYY-MM-topic-slug.md`)
 
 **Include & why:** **Settled Decisions & Scope Boundaries** (prevents re-litigation across compactions/sessions), ordered steps with **per-step verifiable done commands**, a living **Surprises & Decisions** log for clean handoffs, and an explicit **Rollback & Archive Rule** (move to `docs/plans/archive/` on completion so agents never treat finished plans as active work).
 **Leave out:** Long architectural essays (ADRs/RFCs), raw terminal transcripts, and unverifiable steps ("clean up code").

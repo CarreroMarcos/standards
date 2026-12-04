@@ -4,12 +4,14 @@ Detail for Steps 1–3 of `SKILL.md`. Load when scaffolding a repo's doc tree, c
 
 ## Canonical repository documentation matrix
 
+Length budgets live in the `followable-docs` skill (`references/architecture.md`); budget cells point there instead of copying values.
+
 | File / Path | Primary Audience | Purpose / Job | Budget | SSoT Role |
 |---|---|---|---|---|
 | `README.md` | Engineers | 30-second front door: what it is, why, quickstart, topology link, links to `docs/` | Short & scannable | SSoT for project identity & engineer quickstart |
-| `AGENTS.md` | AI coding agents (all tools) | Always-loaded exact build/test/lint commands, inline critical guardrails, quirks, doc pointers | **≤ 150 lines** | Universal SSoT for repo-wide agent execution rules |
+| `AGENTS.md` | AI coding agents (all tools) | Always-loaded exact build/test/lint commands, inline critical guardrails, quirks, doc pointers | `followable-docs` budget | Universal SSoT for repo-wide agent execution rules |
 | `CLAUDE.md` | Claude Code *(optional)* | Omit by default (native `AGENTS.md` fallback); if Claude-only overrides exist, import `@AGENTS.md` + delta | Thin wrapper | Adapter pointing to `AGENTS.md` (never a copy) |
-| `<pkg>/AGENTS.md` | AI agents (monorepos) | Package/service-specific commands, local stack quirks, subtree deltas | **≤ 100 lines** | Local SSoT delta for subtree (never repeats root) |
+| `<pkg>/AGENTS.md` | AI agents (monorepos) | Package/service-specific commands, local stack quirks, subtree deltas | `followable-docs` budget | Local SSoT delta for subtree (never repeats root) |
 | `ARCHITECTURE.md` | Humans + Agents (on-demand) | System topology, component boundaries, data flow (Mermaid), ADR summary — no volatile file-by-file map | Concise, high-level | SSoT for system design & invariants |
 | `CONTRIBUTING.md` | Engineers + Agents (on-demand) | Branching, PR/MR review workflow, preflight checks, governance | Concise | SSoT for contribution & review process |
 | `SECURITY.md` | Humans + Security agents | Vulnerability reporting policy, supported versions | ~1 page | SSoT for security disclosure policy |
@@ -19,7 +21,7 @@ Detail for Steps 1–3 of `SKILL.md`. Load when scaffolding a repo's doc tree, c
 | `docs/design/` or `docs/rfcs/` | Humans (+ Agents drafting) | Pre-implementation proposals and trade-off analyses; archive once shipped/superseded | Scoped per RFC | SSoT for in-flight design proposals |
 | `docs/runbooks/` | Humans + Ops agents | Step-by-step deploy, failover, incident, and recovery checklists | Actionable checklists | SSoT for operational procedures |
 | `docs/plans/` | Humans + Agents | Active multi-step rollout/migration plans; archive when done | Active only | Temporary execution plans |
-| `.agents/skills/<name>/SKILL.md` | AI coding agents | Reusable multi-step procedures loaded on demand via YAML frontmatter | ≤ 500 words + `references/` | SSoT for conditional task workflows |
+| `.agents/skills/<name>/SKILL.md` | AI coding agents | Reusable multi-step procedures loaded on demand via YAML frontmatter | `followable-docs` budget + `references/` | SSoT for conditional task workflows |
 | `llms.txt` *(docs site root)* | External AI crawlers/chatbots | Curated 10–50 link map of public `.md` docs at `https://site/llms.txt` | Concise index | External web-doc index (not a repo `AGENTS.md` substitute) |
 
 ## Hybrid SSoT between human docs and agent docs
@@ -36,7 +38,7 @@ Detail for Steps 1–3 of `SKILL.md`. Load when scaffolding a repo's doc tree, c
 ```text
 repo-root/
 ├── README.md                              # Human front door
-├── AGENTS.md                              # Lean agent router (≤ 150 lines)
+├── AGENTS.md                              # Lean agent router (`followable-docs` budget)
 ├── CLAUDE.md                              # Optional 1-line adapter: `@AGENTS.md`
 ├── ARCHITECTURE.md                        # System topology & invariants (or in docs/)
 ├── CONTRIBUTING.md                        # PR & contribution workflow
@@ -49,7 +51,7 @@ repo-root/
 │   ├── design/                            # (or docs/rfcs/) 2026-06-event-pipeline.md + archive/
 │   ├── runbooks/                          # deployment.md, database-failover.md
 │   └── plans/                             # 2026-11-v2-migration-plan.md + archive/
-└── packages/                              # Monorepo localized deltas (≤ 100 lines each)
+└── packages/                              # Monorepo localized deltas (`followable-docs` budget)
     ├── api/AGENTS.md
     └── ui/AGENTS.md
 ```
