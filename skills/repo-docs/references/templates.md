@@ -1,6 +1,6 @@
-# Dual-Audience Document Templates (Humans + Agents)
+# Dual-Audience Document Templates (Engineers + Agents)
 
-Standard templates for canonical GitHub repository docs, optimized for both human teammates and Dec 2026 frontier coding agents (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon). Load on demand when creating or standardizing a specific doc.
+Standard, host-agnostic templates for software repository docs, optimized for engineers and Dec 2026 frontier coding agents (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon). Load on demand when creating or standardizing a specific doc.
 
 ---
 
@@ -115,7 +115,7 @@ flowchart LR
 
 ## 4. `CONTRIBUTING.md` & `SECURITY.md`
 
-**Include & why:** `CONTRIBUTING.md` gives one deterministic local preflight command + explicit AI-scope/disclosure expectations (stops drive-by refactors). `SECURITY.md` routes vulnerabilities to GitHub Private Vulnerability Reporting (PVR) + email fallback and sets contributor/agent security guardrails (no mock secrets, sandbox untrusted tools).
+**Include & why:** `CONTRIBUTING.md` gives one deterministic local preflight command + explicit AI-scope/disclosure expectations (stops drive-by refactors). `SECURITY.md` routes vulnerabilities to a private security channel (security email or your git host's private advisory intake) and sets contributor/agent security guardrails (no mock secrets, sandbox untrusted tools).
 **Leave out:** Duplicated setup steps from `README.md`, Git-fork tutorials, full Code of Conduct text (link instead), and inline 50-line PGP ASCII blocks.
 
 ```markdown
@@ -136,7 +136,7 @@ flowchart LR
 | Older releases | No |
 
 ## Reporting a Vulnerability
-**Do not open a public issue or PR.** Report privately via [GitHub Private Vulnerability Reporting](../../security/advisories/new) (fallback: `<security@domain>`). Include affected version, minimal reproduction, and impact. Target acknowledgement: `<48–72h>`.
+**Do not open a public issue or PR/MR.** Report privately via `<security@domain>` (or your git host's private security advisory channel). Include affected version, minimal reproduction, and impact. Target acknowledgement: `<48–72h>`.
 
 ## Contributor & Agent Guardrails
 - Never commit secrets, tokens, or live credentials (even in tests).

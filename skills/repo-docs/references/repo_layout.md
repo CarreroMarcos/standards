@@ -6,12 +6,12 @@ Detail for Steps 1–3 of `SKILL.md`. Load when scaffolding a repo's doc tree, c
 
 | File / Path | Primary Audience | Purpose / Job | Budget | SSoT Role |
 |---|---|---|---|---|
-| `README.md` | Humans (devs, users, PMs) | 30-second front door: what it is, why, quickstart, visuals, links to `docs/` | Short & scannable | SSoT for project identity & human quickstart |
+| `README.md` | Engineers | 30-second front door: what it is, why, quickstart, topology link, links to `docs/` | Short & scannable | SSoT for project identity & engineer quickstart |
 | `AGENTS.md` | AI coding agents (all tools) | Always-loaded exact build/test/lint commands, inline critical guardrails, quirks, doc pointers | **≤ 150 lines** | Universal SSoT for repo-wide agent execution rules |
 | `CLAUDE.md` | Claude Code *(optional)* | Omit by default (native `AGENTS.md` fallback); if Claude-only overrides exist, import `@AGENTS.md` + delta | Thin wrapper | Adapter pointing to `AGENTS.md` (never a copy) |
 | `<pkg>/AGENTS.md` | AI agents (monorepos) | Package/service-specific commands, local stack quirks, subtree deltas | **≤ 100 lines** | Local SSoT delta for subtree (never repeats root) |
 | `ARCHITECTURE.md` | Humans + Agents (on-demand) | System topology, component boundaries, data flow (Mermaid), ADR summary — no volatile file-by-file map | Concise, high-level | SSoT for system design & invariants |
-| `CONTRIBUTING.md` | Humans + Agents (on-demand) | Branching, PR/review workflow, governance, issue templates | Concise | SSoT for contribution & PR process |
+| `CONTRIBUTING.md` | Engineers + Agents (on-demand) | Branching, PR/MR review workflow, preflight checks, governance | Concise | SSoT for contribution & review process |
 | `SECURITY.md` | Humans + Security agents | Vulnerability reporting policy, supported versions | ~1 page | SSoT for security disclosure policy |
 | `CHANGELOG.md` | Humans + Agents (on-demand) | Chronological release notes, breaking changes, deprecations | Append-only | SSoT for version history |
 | `docs/README.md` | Humans + Agents | Subfolder index: relative paths + 1-line factual purpose per doc | Short index | Navigation map (eliminates blind directory scans) |

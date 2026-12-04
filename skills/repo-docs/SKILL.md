@@ -1,6 +1,6 @@
 ---
 name: repo-docs
-description: "Use when setting up, auditing, splitting, or naming GitHub repository docs for both humans and AI agents (README.md, ARCHITECTURE.md, CONTRIBUTING.md, ADRs, RFCs, runbooks, AGENTS.md) when docs are hard to find, duplicated between human and agent files, or inconsistently named."
+description: "Use when setting up, auditing, splitting, or naming repository docs for software engineers and AI coding agents (README.md, ARCHITECTURE.md, CONTRIBUTING.md, ADRs, RFCs, runbooks, AGENTS.md) when docs are hard to find, duplicated between engineer and agent files, or inconsistently named."
 ---
 
 # Repo Docs
@@ -9,7 +9,7 @@ description: "Use when setting up, auditing, splitting, or naming GitHub reposit
 
 ## Purpose
 
-Design, organize, name, and audit dual-audience GitHub repo docs (teammates + Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon) using Hybrid SSoT and progressive disclosure.
+Design, organize, name, and audit host-agnostic repo docs for engineers and coding agents (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon) using Hybrid SSoT and progressive disclosure.
 
 ## Workflow
 
@@ -62,4 +62,4 @@ docs/auth-flow.md, docs/plans/2026-06-06-auth-refactor.md, docs/runbooks/deploy.
 2. **Harden agent prose separately.** For rule wording, hedges, and rationalizations, use `followable-docs`.
 3. **Never hide truth in images.** Pair diagrams with Mermaid or text tables for `grep` and agents.
 
-**Start now:** Inspect repo root and `docs/` (`ls`), map duplicates, and list renames, splits, or missing canonical docs (`references/templates.md`) before creating files.
+**Start now:** Inspect root and `docs/` (`ls`), map duplicates, and list renames, splits, or missing docs (`references/templates.md`) before writing.
