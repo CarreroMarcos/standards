@@ -1,55 +1,75 @@
 ---
 name: followable-docs
-description: "Use when writing or revising agent-facing docs — standards files, skills, rules docs, AGENTS.md — and agents keep ignoring them: rules get skimmed, hedged with 'should', or rationalized away mid-task. Rewrites the doc so its rules get followed under pressure, not just when freshly read."
+description: "Use when writing, auditing, or optimizing agent-facing docs (AGENTS.md, CLAUDE.md, skills, standards) when agents ignore rules, overtrigger on shouting, or drown in bloat, or when sizing, splitting, or choosing SSoT vs. hybrid."
 ---
 
 # Followable Docs
 
-**Core principle:** Agents follow instructions engineered to survive contact with their own rationalizations. Write every rule like the reader is already looking for the exit.
+**Core principle:** Frontier agents obey lean contracts — not bloated manuals or shouting. Every line earns tokens by changing behavior.
 
 ## Purpose
 
-Rewrite or author agent-facing docs (standards files, skills, rules docs) so agents follow them under pressure — not just when freshly read. The 18 techniques in `references/techniques.md` are distilled from a forensic analysis of a production agent-skills library, ranked by evidence: Tier 1 = controlled wording A/B tests, Tier 2 = observed across the whole corpus, Tier 3 = strong but situational. **The tiers describe sourcing, not validation** — they rank how the techniques were evidenced in that corpus, and are not measurements from this repo. See the honesty notes in `references/techniques.md` before citing any count or tier claim.
+Author, audit, and optimize agent docs for Dec 2026 models (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon) against rot and rationalization.
 
 ## Workflow
 
-### 1. Diagnose the doc's failure mode
+### 1. Audit length and architecture
 
-Read the target doc end to end. For each rule that isn't working, name the failure type before touching the wording:
+**Enforce budgets** (`wc -l`/`wc -w`): root **≤ 150 lines**, nested **≤ 100**, `SKILL.md` **≤ 500 words**, references **≤ 800 lines** (`references/architecture.md`).
+*Why: adherence drops past ~150 rules (IFScale); bloat cuts success and raises cost (ETH Zurich 2026).*
 
-- **Discipline failure** (agent knows better, skips under pressure) → prohibition + rationalization table + red flags.
-- **Shape failure** (output has the wrong form) → positive recipe: what the output IS, parts in order. Never open with "don't".
-- **Omission failure** (agent drops a required element) → structural slot in a template.
-- **Conditional behavior** → conditional keyed to an observable predicate, as its own rule — never an inline "unless".
+**Run the Delete Test.** Cut lines obeyed unaided or inferable from code. Move lint, format, secret checks to CI/tools.
+*Why: tools enforce mechanics without attention tax.*
 
-**Never default to "don't".** Upstream's head-to-head tests: on shaping problems the prohibition arm produced *more* of the unwanted content than the recipe arm — worse than no guidance at all. **Reach for "don't" only on discipline failures** — where the reader knows the rule and will skip it under pressure. Shape, omission, and conditional failures get the positive recipe first.
+**Use Hybrid SSoT & scoping.** One canonical file per topic; thin-pointer `CLAUDE.md` (`@AGENTS.md`). Inline 1-line safety guardrails (survive `/compact`); move domain rules to `.claude/rules/` or conditional pointers; nested `AGENTS.md` = deltas only (`references/architecture.md`).
+*Why: pure SSoT risks retrieval failure; duplication drifts.*
 
-### 2. Fix the triggers first
+### 2. Diagnose failure modes
 
-Rewrite triggers per T4 (`references/techniques.md`) — symptoms, temptations, error strings; never a content summary. Upstream measured the failure directly: a summarizing description gets followed *instead of* the doc.
+Classify each broken rule before editing:
+- **Discipline** (skips under pressure) → prohibition + rationalization table + red flags.
+- **Shape** (wrong form) → positive recipe (ordered).
+- **Omission** (drops part) → template slot.
+- **Overtriggering** (loops) → strip `CRITICAL`/ALL-CAPS; calm imperatives + *why*.
 
-### 3. Rewrite rule by rule
+```markdown
+# ❌ Shouting / negative shaping
+CRITICAL: You MUST NOT write rambling summaries!
+# ✅ Calm recipe + why
+**Write a 3-sentence summary: verdict, cause, next step.**
+*Why: long summaries bury verdicts across compacted sessions.*
+```
 
-Apply `references/techniques.md` as the checklist, in this order: T5 thesis first · T9 bold rule-markers · T6 imperatives, MUST/NEVER rationed, no "should" · T2 no nuance clauses · T7 bad/good pair per load-bearing rule · T8 one-line why after the rule · T3 rationalization tables · T12 quantified tripwires · T13 named exception routes and authority · T10 close with the next action. `references/appendix.md` carries a worked before→after per technique plus adjudicated edge cases.
+### 3. Fix triggers and structure
 
-### 4. Verify the rewrite
+**Write symptom-only triggers.** Name symptoms, errors, temptations — never summarize steps (`references/techniques.md` T4).
+*Why: agents follow summaries instead of reading.*
 
-- **Bold-skeleton test:** read only the bold text. If the argument doesn't survive, the markers are wrong.
-- **Hedge grep** (on the target doc): two passes. (1) Extract the rule sentences — bolded leads and imperative line-starts, skipping fenced code blocks. (2) Run `rg -i '\b(should|generally|consider|try to|where possible|unless)\b'` on those lines only; every hit is a bug. Quoted rationalizations and examples never survive pass (1), so there's nothing left to triage.
-- **Trigger test:** does the description name a symptom or temptation? If it summarizes contents, rewrite it.
-- **Close test:** the last line directs action. If it recaps, replace it.
-- **Section-number check:** no renumbering of the target doc — its existing §N cross-references must stay valid. Skip when the target doc has no numbered sections.
+**Sandwich long docs and isolate data.** Static rules/thesis top, verifiable stop condition bottom, untrusted data in XML tags, explicit precedence (`references/architecture.md`).
+*Why: top/bottom anchors beat rot and warm caches.*
+
+### 4. Harden rule by rule
+
+Apply `references/techniques.md` in order: T5 → T9 → T6 → T2 → T7 → T8 → T3 → T12 → T13 → T10. Worked pairs: `references/appendix.md`.
+
+### 5. Verify
+
+- **Budget & freshness:** `wc -l`/`wc -w` in limit; linked paths/scripts exist.
+- **Bold skeleton:** Bold text alone carries the argument.
+- **Hedge grep:** Zero hits for `rg -i '\b(should|generally|consider|try to|where possible|unless)\b'` on rules (outside code/quotes).
+- **Trigger & close:** Symptom-only description; last line directs action.
+- **Cross-refs:** `§N` intact.
 
 ## Output Contract
 
-- The revised doc, edited in place (or the new doc, written to its home path — never a copy that drifts).
-- A short report: per section, which techniques were applied and why (technique ID per change, e.g. "T6: hedges removed"). No silent judgment calls on contested ground.
+- Docs edited in place.
+- Audit report: counts, cuts/splits, SSoT moves, technique IDs.
 
 ## Operating Rules
 
-- **The doc's voice wins.** Every rule keeps the target doc's existing voice — techniques change the *form*, never the *voice*.
-- **One topic per file, single source of truth per file.** New content goes in the file whose scope already covers it; never create a near-duplicate file.
-- **Don't invent evidence.** Techniques carry their Tier 1/2/3 marking in the reference. Tier 1 claims are the library authors' self-reported evals (harness not independently replicated) — say so if asked, don't oversell.
-- **Don't copy workflow machinery into rule docs.** No announce-at-start lines, no phase gates between reference sections, no todo-per-item, no worked transcripts as closers — the full do-not-transfer list is in `references/techniques.md`. Exception: WORKFLOW.md genuinely is a procedure; gates belong there.
-- **Verify, don't claim.** Technique counts and eval quotes in the reference come from analyst reports over the analyzed copy; re-grep the corpus before citing a number as fact.
-- **Carve-out: keep warranted caution.** These techniques make rules harder to rationalize away — they don't remove caution where it's load-bearing. Never rewrite an explicit safety hedge on security, data-handling, or irreversible actions into a bare imperative.
+1. **Preserve voice.** Change form, not voice.
+2. **Never invent evidence.** Keep Tier notes (`references/techniques.md`).
+3. **Keep safety caution.** Preserve caution on security, data-loss, irreversible ops.
+4. **No workflow machinery in rule docs.** Omit announce lines, phase gates, transcripts (`references/techniques.md`). For repo layout/naming, use `repo-docs`.
+
+**Start now:** Run `wc -l`/`wc -w`, Delete Test, and list cuts/splits first.

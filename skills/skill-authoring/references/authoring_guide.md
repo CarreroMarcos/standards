@@ -9,7 +9,7 @@ Detail for the Draft and Deploy steps. Adapted from the Hatch `skill-creator` sk
 | Hatch workspace | `kebab-case` | `kebab-case` |
 | agentskills.io (Claude etc.) | `kebab-case` | hyphenated, letters/numbers/hyphens only |
 
-Keep names short, concrete, capability-based, not mechanism-based: `skill-authoring`, not `skill-stuff`. Namespace by provider or domain when it sharpens the trigger (`google-calendar`).
+Keep names short, concrete, and capability-based (`references/discovery_guide.md`). Namespace by provider or domain when it sharpens the trigger (`google-calendar`).
 *Why: the name is half the trigger — a vague name never gets loaded.*
 
 ## Resource split
@@ -90,9 +90,9 @@ authors often struggle. When writing a description, prefer triggers...
 Agents follow a summarizing description instead of reading the body.
 ```
 
-### Imperatives, no hedges
+### Calm imperatives, no hedges
 
-Rule sentences are bare second-person imperatives. Ration MUST/NEVER for the non-negotiables. A hedge word in a rule sentence is a bug: `should`, `generally`, `consider`, `try to`, `where possible`, `unless`. Quoted examples and rationalizations don't count — only rule sentences.
+Rule sentences are calm second-person imperatives. Ration MUST/NEVER strictly to non-negotiables; strip stacked `CRITICAL`/ALL-CAPS — modern frontier models take alarmist formatting literally and overtrigger or loop. A hedge word in a rule sentence is a bug: `should`, `generally`, `consider`, `try to`, `where possible`, `unless`. Quoted examples and rationalizations don't count — only rule sentences.
 
 ```markdown
 # ❌ Hedged — the agent decides whether to comply
@@ -155,6 +155,7 @@ The last line of the skill directs action, never summarizes. A recap at the end 
 - Shape failure (output has the wrong form) → positive recipe: what the output *is*, parts in order. Never open with "don't" — on shaping problems, prohibitions produce more of the unwanted content than recipes.
 - Discipline failure (agent knows the rule, skips it under pressure) → prohibition + rationalization table + red flags.
 - Omission failure (agent drops a required element) → structural slot in a template.
+- Overtriggering (agent loops or over-explores) → strip `CRITICAL`/ALL-CAPS; rewrite as a calm imperative + mechanistic *why*.
 
 ## Connector credentials
 
@@ -179,8 +180,10 @@ Long endpoint catalogs, full schema dumps, repeated auth snippets, tutorials, ba
 - Commands, paths, and auth flows real for this runtime — nothing invented?
 - Auth has its own section, not buried in operating rules?
 - Helpers own their mechanics — no duplicated protocol in prose?
-- Always-load flag (`includeInPrompt` in frontmatter `metadata`, or your runtime's equivalent) unset unless the skill must load into every conversation?
+- Always-load flag (`includeInPrompt` in frontmatter `metadata`, or your runtime's equivalent) unset by default? Exception: set it only when the skill must load into every conversation.
 - `wc -w SKILL.md` within budget (≤ 500)?
 - Wording: hedge grep on the draft's rule sentences — `should|generally|consider|try to|where possible|unless` in a rule sentence is a bug. Procedure: skip fenced blocks and quoted terms; grep bold leads and imperative line-starts only.
 - Wording: bold-skeleton test — read only the bold text; if the argument doesn't survive, the markers are wrong?
 - Wording: close test — the last line directs action, not summary?
+
+**Next step:** Fix any failed gate item above, re-run `wc -w` and hedge grep on the final diff, then merge.

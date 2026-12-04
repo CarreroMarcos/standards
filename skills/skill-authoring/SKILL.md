@@ -1,79 +1,69 @@
 ---
 name: "skill-authoring"
-description: "Use when creating or editing a workspace skill — to produce one that is easy to trigger, cheap to load, and verified to work."
+description: "Use when creating or editing a workspace skill — or when a skill isn't triggering, SKILL.md is bloated past 500 words, or you're tempted to ship an untested edit."
 ---
 
 # Skill Authoring
 
+**Core principle:** An untested skill is a rumor. Ship smallest triggering core that loads cheaply and passes a failing test first.
+
 ## Purpose
 
-Write skills that are easy to trigger, cheap to load, and proven to work — verified against agent behavior, not just inspected.
-*Why: an untested skill is a rumor. The check is the proof.*
+Create/edit self-contained, symptom-triggered skills under budget that survive rationalizations.
 
 ## Workflow
 
 ### 1. Scope: one skill, one job
 
-One skill = one coherent job — split unrelated jobs. Name it capability-based, not mechanism-based: `skill-authoring`, not `skill-stuff`.
-*Why: the description is the trigger surface — a vague name never gets loaded.* → `references/discovery_guide.md`
+**Assign one job per skill** — split unrelated jobs. Name by capability, not mechanism (`skill-authoring`, not `skill-stuff`). Naming: `references/authoring_guide.md`; discovery: `references/discovery_guide.md`.
+*Why: vague or multi-job names dilute triggers.*
 
 ### 2. Draft: the smallest core that teaches
 
-Use your kind's body template (`references/authoring_guide.md`).
+**Use your kind's template** (`references/authoring_guide.md`). Keep `SKILL.md` **≤ 500 words** (`wc -w`); move detail to `references/`, outputs to `assets/`, protocol/parsing to `bin/`. Link references by name; never force-load.
+*Why: loads every trigger; extra tokens compete with task.*
 
-**Description = triggers + capability-as-outcome. Never summarize the steps** — agents follow the description instead of reading the body.
+**Write trigger-only descriptions** (symptoms + capability-as-outcome). Never summarize steps.
 
 ```yaml
 description: "Use when executing plans - dispatches subagents, code review between tasks" # ❌
-# ✅ Triggers only
-description: "Use when executing implementation plans with independent tasks"
+description: "Use when executing implementation plans with independent tasks" # ✅
 ```
 
-*Why: measured failure — the ❌ version made an agent run one review where the skill required two.*
+*Why: agents followed ❌ summary, ran one review where two required.*
 
-Operational core only in `SKILL.md`; the rest → `references/`, `assets/`, `bin/`.
-
-Per paragraph, ask: would the agent get this wrong without this instruction? If no, cut it.
+**Delete Test:** cut paragraphs agents obey unprompted.
 
 ### 3. Verify: RED-GREEN-REFACTOR
 
-**Iron Law: no skill ships without a failing test first — no edit either.** Untested edit? Delete it.
+**Iron Law: no skill or behavioral/trigger edit ships without a failing test first.** Untested? Delete it.
+- **Exempt:** one-word spelling / one-path correction only — exact predicate in `references/testing_method.md`; any non-exempt change voids it.
 
-Micro-test wording first: fresh-context sample, no-guidance control, 5+ reps, read every match. Control doesn't fail? Nothing to fix — stop.
-*Why: full scenario runs are slow and expensive; wording tests are the cheap gate.*
-
-Discipline-enforcing skills get pressure scenarios (3+ combined pressures). Probe discovery (3–5 trigger probes) and neighbors for interference. → `references/testing_method.md`
+**Micro-test wording first:** fresh-context sample, no-guidance control, 5+ reps, read every match. Control passes? Stop. Discipline skills: pressure scenarios (3+ pressures), 3–5 trigger probes, neighbor checks (`references/testing_method.md`). Log tokens; drop a tier when testing costs exceed lifetime use.
 
 ### 4. Harden the wording
 
-Apply this checklist to the draft's rule sentences:
-- **Imperatives, no hedges.** Ration MUST/NEVER; no "should", "consider", "try to", "where possible", "generally", "unless" in rule sentences.
-- **Bold marks the rule.** Plain text is explanation.
-- **Bad/good pair on load-bearing rules.** Realistic, adjacent to the rule.
-- **One-line why after each rule** — mechanistic.
-- **Close with the next action**, never a summary.
-Match form to failure: wrong shape → positive recipe; skipped under pressure → prohibition + rationalization table + red flags.
-*Why: measured — prohibitions produced more unwanted content than recipes, and trended worse than no guidance.* → `references/authoring_guide.md`
+**Apply the wording checklist** (`references/authoring_guide.md`):
+- **Calm imperatives, zero hedges.** Ration MUST/NEVER; strip stacked `CRITICAL`/ALL-CAPS (frontier models overtrigger). Zero `should`, `generally`, `consider`, `try to`, `where possible`, `unless` in rules.
+- **Bold marks the rule;** plain text explains.
+- **Realistic bad/good pair** beside load-bearing rules.
+- **One-line mechanistic why** after each rule.
+- **Match form to failure:** shape → recipe; discipline → prohibition + rationalization table + red flags; overtriggering → calm imperative + *why*.
+- **Close with next action,** never a summary.
 
 ### 5. Deploy
 
-Deploy checklist (`references/authoring_guide.md`); untested edits never go to main.
+**Pass the deploy gate** (`references/authoring_guide.md`); untested behavioral edits never go to main.
 
-## Token budget
+## Output Contract
 
-≤ 500 words — verify with `wc -w`. Detail lives in `references/`, loaded on demand.
-*Why: this file loads on every trigger — every token competes with the conversation.*
+- Self-contained directory (`SKILL.md` ≤ 500 words; needed `references/`, `assets/`, `bin/`).
+- Verification log: `wc -w`, hedge grep, trigger/test pass-fail, token tally.
 
-Never force-load a reference — link it by name.
+## Operating Rules
 
-Log verification tokens per skill (`references/testing_method.md`). Verification costlier than lifetime use = overkill — drop a tier.
+1. **Preserve runtime mechanics.** Keep commands, paths, auth real; never invent binaries/endpoints.
+2. **Scaffold connector auth.** Generate Tooling/Auth from runtime scaffold; never hand-write it.
+3. **Compile Python helpers.** Run `python3 -m py_compile` on `bin/*.py` before reporting success.
 
-## Target runtime
-
-Targets workspace skills — naming table in `references/authoring_guide.md`.
-
-## Operating rules
-
-1. Preserve working commands, paths, auth flows — never invent binaries or endpoints.
-2. Connector skills: generate Tooling/Auth from your runtime's skill scaffold — don't hand-write what the helper owns.
-3. Python helpers in `bin/`: `python3 -m py_compile` them before reporting success.
+**Start now:** Name the job, run fresh-context RED baseline, draft `SKILL.md` after watching it fail.

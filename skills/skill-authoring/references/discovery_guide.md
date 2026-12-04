@@ -15,7 +15,7 @@ description: "Use when executing implementation plans with independent tasks in 
 
 *Why: measured — the ❌ version made an agent run one review where the skill's flowchart required two. A description that summarizes the workflow becomes a shortcut the body can't compete with.*
 
-Rules: start with "Use when…", third person, concrete symptoms over abstractions ("race conditions, inconsistent pass/fail" — not "async testing"), technology-agnostic unless the skill itself is technology-specific. Under ~500 characters.
+Rules: start with "Use when…", third person, concrete symptoms over abstractions ("race conditions, inconsistent pass/fail" — not "async testing"), technology-agnostic by default. Exception: name a specific technology when the skill itself targets that technology. Under ~500 characters.
 
 ## Keyword coverage
 
@@ -43,3 +43,5 @@ Techniques: move flag-level detail to tool `--help`; cross-reference instead of 
 
 Reference other skills by name with an explicit requirement marker: `**REQUIRED BACKGROUND:** you must understand <skill-name>`. Never a bare path (unclear whether it's required), never a force-load import (burns context before it's needed).
 *Why: the reader decides what to load and when. Your links are suggestions with a priority label, not a preload list.*
+
+**Next step:** Probe the drafted description with 3–5 fresh-context trigger tests (`references/testing_method.md`) before finalizing the body.
