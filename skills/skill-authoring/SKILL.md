@@ -37,7 +37,7 @@ description: "Use when executing implementation plans with independent tasks" # 
 ### 3. Verify: RED-GREEN-REFACTOR
 
 **Iron Law: no skill or behavioral/trigger edit ships without a failing test first.** Untested? Delete it.
-- **Exempt only when** the diff changes spelling inside one existing prose word or corrects one path string to an existing path, changing no line count and no token other than the corrected word/path — no frontmatter, identifier, command, or number changes. Any diff containing a non-exempt change voids the exemption for the whole diff; test-first applies.
+- **Exempt:** one-word spelling / one-path correction only — exact predicate in `references/testing_method.md`; any non-exempt change voids it.
 
 **Micro-test wording first:** fresh-context sample, no-guidance control, 5+ reps, read every match. Control passes? Stop. Discipline skills: pressure scenarios (3+ pressures), 3–5 trigger probes, neighbor checks (`references/testing_method.md`). Log tokens; drop a tier when testing costs exceed lifetime use.
 
