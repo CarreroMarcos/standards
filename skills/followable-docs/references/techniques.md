@@ -4,7 +4,9 @@ Distilled from a forensic analysis of a production agent-skills library (14 skil
 
 **Evidence tiers:** Tier 1 = controlled wording A/B tests (the library authors' self-reported evals — not independently replicated). Tier 2 = observed across the whole corpus. Tier 3 = strong but situational. Technique counts are analyst measurements — re-grep before citing as fact. Full honesty notes at the end of this file.
 
-**Ordering coupling:** `SKILL.md` §3 applies these techniques in a fixed sequence (T5 → T9 → T6 → T2 → T7 → T8 → T3 → T12 → T13 → T10). If you renumber, reorder, or remove techniques here, update that list in the same change.
+**Ordering coupling:** `SKILL.md` Step 4 applies these techniques in a fixed sequence (T5 → T9 → T6 → T2 → T7 → T8 → T3 → T12 → T13 → T10). If you renumber, reorder, or remove techniques here, update that list in the same change.
+
+**Dec 2026 frontier calibration:** Frontier models (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon) take aggressive formatting literally and overtrigger on stacked `CRITICAL`/`MUST`/ALL-CAPS. Apply T6 and T17 with restraint: prefer calm imperatives + mechanistic *why* (T8), move mechanical checks to linters/hooks, and isolate untrusted data in XML tags (`references/architecture.md`).
 
 ---
 
@@ -56,9 +58,9 @@ Distilled from a forensic analysis of a production agent-skills library (14 skil
 
 **Replaces:** Scope statements and history the reader wades through to find the point.
 
-### T6. Bare second-person imperatives; ration MUST/NEVER; delete "should" (Tier 2)
+### T6. Calm second-person imperatives; ration MUST/NEVER; delete "should" (Tier 2)
 
-**Do:** Default mood imperative, subjectless where it reads as law. MUST only for genuine gates, NEVER only for identity-level violations — force comes from scarcity (3 MUSTs in 3,765 words at time of writing; re-grep before citing). Never "should" in a rule; it survives only inside quoted rationalizations you're about to kill. Hedges at ~zero; replace uncertainty with a decision procedure.
+**Do:** Default mood imperative, subjectless where it reads as law. Ration MUST/NEVER strictly to genuine gates and identity-level violations — frontier models overtrigger and loop on stacked `CRITICAL`/`MUST`/ALL-CAPS (3 MUSTs in 3,765 words at time of writing; re-grep before citing). Never "should" in a rule; it survives only inside quoted rationalizations you're about to kill. Hedges at ~zero; replace uncertainty with a decision procedure.
 
 **Evidence:** 0–3 hedges per file measured across 12 files. Ladder: Iron Law > NEVER > don't > (never "avoid" — 0×).
 
@@ -148,7 +150,7 @@ Distilled from a forensic analysis of a production agent-skills library (14 skil
 
 ### T17. Iron Law block for the single non-negotiable (Tier 3)
 
-**Do:** ALL-CAPS fenced block + one brutal gloss, restated verbatim at the close. For the ONE rule the document exists to enforce.
+**Do:** At most ONE ALL-CAPS fenced block + one brutal gloss, restated verbatim at the close — only for the single rule the document exists to enforce. Never stack multiple ALL-CAPS blocks; frontier models overtrigger on alarmist formatting.
 
 **Example:** `NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST` / "Write code before the test? Delete it. Start over."
 

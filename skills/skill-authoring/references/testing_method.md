@@ -8,7 +8,8 @@ Detail for the Verify and Harden steps. Skill creation is TDD applied to process
 NO SKILL WITHOUT A FAILING TEST FIRST
 ```
 
-New skills AND edits. Write the skill before testing? Delete it. Start over. Edit without testing? Same violation. Delete means delete.
+New skills AND behavioral/trigger edits. Write the skill before testing? Delete it. Start over. Behavioral edit without testing? Same violation. Delete means delete.
+- **Exception:** Pure typo or broken-path fixes with zero behavioral or trigger change are exempt.
 
 | TDD concept | Skill equivalent |
 |---|---|
@@ -81,13 +82,9 @@ Classify the baseline failure before writing guidance. The wrong form measurably
 | Output has the wrong shape | Positive recipe: state what the output IS, in order | Prohibition list |
 | Omits a required element | Structural: REQUIRED slot in the template | Prose reminders near the template |
 | Behavior depends on a condition | Conditional on an observable predicate | Unconditional rule + exemption clauses |
+| Overtriggers or loops on minor rules | Calm imperative + mechanistic *why* | Stacked `CRITICAL`/ALL-CAPS shouting |
 
-*Why: superpowers' head-to-head wording tests found the prohibition arm produced clearly more of the unwanted content than the recipe arm — and trended worse than even the no-guidance control. Never reach for the prohibition by default; micro-test your own case.*
-
-Two rules for whichever form you pick:
-
-- **No nuance clauses.** "Don't X unless it matters" reopens the negotiation — appending one nuance clause degraded a winning recipe from consistent to noisy in the same tests.
-- **Exemption clauses don't scope.** "This limit doesn't apply to code blocks" still suppresses code blocks. Restructure so the rule can't reach the exempt part.
+*Why: superpowers' head-to-head wording tests found the prohibition arm produced clearly more of the unwanted content than the recipe arm — and trended worse than even the no-guidance control. Never reach for the prohibition by default; micro-test your own case. Full wording rules live in `references/authoring_guide.md`.*
 
 ## Bulletproofing (discipline skills)
 
@@ -97,7 +94,7 @@ Two rules for whichever form you pick:
 - **Red flags:** a self-check list ("Code before test", "I'll test after", "Keep as reference"…). All of them mean: stop, start over.
 - **Update the description** with violation symptoms — triggers for when you're *about* to break the rule.
 
-*Beyond discipline skills: violation symptoms belong in the description as triggers (`discovery_guide.md`) — the skill should load when the failure tempts, not just when the task names it.*
+*Beyond discipline skills: put violation symptoms in the description as triggers (`discovery_guide.md`) — load the skill when the failure tempts, not only when the task names it.*
 
 ## Verification log
 
@@ -112,4 +109,4 @@ After the agent chooses wrong WITH the skill, ask how the skill could have made 
 2. "The skill should have said X" → docs problem. Add X verbatim.
 3. "I didn't see section Y" → organization problem. Make key points prominent; principle goes early.
 
-Bulletproof = correct choice under maximum pressure, agent cites the skill, meta-test returns "the skill was clear."
+**Next step:** Re-run the failing scenario WITH the revised skill until the agent makes the right choice, cites the skill, and passes the meta-test.
