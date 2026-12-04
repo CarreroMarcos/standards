@@ -4,7 +4,7 @@ Detail for Steps 1–3 of `SKILL.md`. Load when scaffolding a repo's doc tree, c
 
 ## Canonical repository documentation matrix
 
-Length budgets live in the `followable-docs` skill (`references/architecture.md`); budget cells point there instead of copying values.
+Length budgets live in the `followable-docs` skill's architecture reference; budget cells point there instead of copying values.
 
 | File / Path | Primary Audience | Purpose / Job | Budget | SSoT Role |
 |---|---|---|---|---|

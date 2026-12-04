@@ -5,11 +5,11 @@ description: "Use when creating or editing a workspace skill — or when a skill
 
 # Skill Authoring
 
-**Core principle:** An untested skill is a rumor. Ship the smallest core that triggers, loads cheaply, and passes a failing test first.
+**Core principle:** An untested skill is a rumor. Ship smallest triggering core that loads cheaply and passes a failing test first.
 
 ## Purpose
 
-Create/edit self-contained skills that trigger on symptoms, stay under budget, survive rationalizations.
+Create/edit self-contained, symptom-triggered skills under budget that survive rationalizations.
 
 ## Workflow
 
@@ -32,12 +32,12 @@ description: "Use when executing implementation plans with independent tasks" # 
 
 *Why: agents followed ❌ summary, ran one review where two required.*
 
-**Delete Test:** cut paragraphs agents already obey unprompted.
+**Delete Test:** cut paragraphs agents obey unprompted.
 
 ### 3. Verify: RED-GREEN-REFACTOR
 
 **Iron Law: no skill or behavioral/trigger edit ships without a failing test first.** Untested? Delete it.
-- **Exempt only when** the diff changes spelling inside one existing prose word or corrects one path string to an existing path, changing no line count and no token other than the corrected word/path — no frontmatter, identifier, command, or number changes.
+- **Exempt only when** the diff changes spelling inside one existing prose word or corrects one path string to an existing path, changing no line count and no token other than the corrected word/path — no frontmatter, identifier, command, or number changes. Any diff containing a non-exempt change voids the exemption for the whole diff; test-first applies.
 
 **Micro-test wording first:** fresh-context sample, no-guidance control, 5+ reps, read every match. Control passes? Stop. Discipline skills: pressure scenarios (3+ pressures), 3–5 trigger probes, neighbor checks (`references/testing_method.md`). Log tokens; drop a tier when testing costs exceed lifetime use.
 
@@ -49,7 +49,7 @@ description: "Use when executing implementation plans with independent tasks" # 
 - **Realistic bad/good pair** beside load-bearing rules.
 - **One-line mechanistic why** after each rule.
 - **Match form to failure:** shape → recipe; discipline → prohibition + rationalization table + red flags; overtriggering → calm imperative + *why*.
-- **Close with the next action,** never a summary.
+- **Close with next action,** never a summary.
 
 ### 5. Deploy
 
@@ -62,7 +62,7 @@ description: "Use when executing implementation plans with independent tasks" # 
 
 ## Operating Rules
 
-1. **Preserve runtime mechanics.** Keep real commands, paths, auth — never invent binaries or endpoints.
+1. **Preserve runtime mechanics.** Keep commands, paths, auth real; never invent binaries/endpoints.
 2. **Scaffold connector auth.** Generate Tooling/Auth from runtime scaffold; never hand-write it.
 3. **Compile Python helpers.** Run `python3 -m py_compile` on `bin/*.py` before reporting success.
 

@@ -49,7 +49,7 @@ docs/auth-flow.md, docs/plans/2026-06-auth-refactor.md, docs/runbooks/deploy.md
 
 - **Single owner:** Zero duplicated command/rule blocks across `README.md`, `AGENTS.md`, `CLAUDE.md`.
 - **Naming & depth:** Zero spaces, vague catch-alls (`notes.md`, `misc.md`), or `docs/` depth > 3.
-- **Budgets & links:** `AGENTS.md` files meet budgets in `followable-docs` (`references/architecture.md`); linked paths exist.
+- **Budgets & links:** `AGENTS.md` files meet budgets in the `followable-docs` skill's architecture reference; linked paths exist.
 
 ## Output Contract
 

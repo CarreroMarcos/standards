@@ -39,7 +39,7 @@ Standard, host-agnostic templates for software repository docs, optimized for en
 
 ## 2. `AGENTS.md` (Root) & Nested `<pkg>/AGENTS.md` (Delta)
 
-**Include & why:** Exact commands at the top (primacy bias; prevents slow full-suite runs or guessed flags), non-obvious stack traps, conditional pointers (progressive disclosure), and inline 1-line safety guardrails (survives `/compact`, prevents retrieval failure). Nested files carry **deltas only** to avoid duplicating root rules under cumulative byte caps. Length budgets: `followable-docs` skill, `references/architecture.md`.
+**Include & why:** Exact commands at the top (primacy bias; prevents slow full-suite runs or guessed flags), non-obvious stack traps, conditional pointers (progressive disclosure), and inline 1-line safety guardrails (survives `/compact`, prevents retrieval failure). Nested files carry **deltas only** to avoid duplicating root rules under cumulative byte caps. Length budgets: the `followable-docs` skill's architecture reference.
 **Leave out:** Generic platitudes ("write clean code"), file trees, rules enforced by formatters/linters, and pasted code examples.
 
 ````markdown
@@ -206,7 +206,7 @@ Chosen option: **<Option 1>**, because <mechanistic tie to decision drivers>.
 
 ---
 
-## 7. Design Doc / RFC (`docs/design/YYYY-MM-slug.md`)
+## 7. Design Doc / RFC (`docs/design/YYYY-MM-topic-slug.md`)
 
 **Include & why:** **Explicit Non-Goals** (highest-leverage scope guardrail for agents), concrete module paths/contracts + text/Mermaid flow, **Alternatives & Trade-offs**, **Security/Failure Modes**, **Rollout/Rollback**, and **Verification Plan**. Resolve all Open Questions before marking `approved`.
 **Leave out:** Line-by-line code dumps, daily status logs, vague questions ("Thoughts?"), and binary-only diagrams.
