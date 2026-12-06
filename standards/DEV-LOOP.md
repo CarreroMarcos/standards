@@ -1,9 +1,9 @@
 ---
 title: Dev Loop — the agentic build loop, as operated
-version: "2.2"
+version: "2.3"
 scope: Runbook for the agentic build loop (PR reviewer dev loop)
 consult_when: "When running the ticket → implement → verify → review → gate → merge loop — especially when tempted to treat a bot verdict or green CI as the merge decision."
-last_reviewed: 2026-10-11
+last_reviewed: 2026-12-06
 ---
 
 # Dev Loop — the agentic build loop, as operated
@@ -25,6 +25,7 @@ main. Repo-specific names are marked; the shape is the reusable part.
 - **Platform vs. discipline** — what's repo-specific vs reusable
 - **Human-side exceptions** — verbal approval only, and what it covers
 - **Incidents that wrote the rules** — the history behind the gates
+- **Escaped bugs name their cause** — attribution lines on fix PRs, aggregated into checks
 - **Failure handling** — every failure mode hit in practice
 - **Loop Ledger** — the running record
 - **Test discipline** — what the loop demands of tests
@@ -57,7 +58,13 @@ main. Repo-specific names are marked; the shape is the reusable part.
    comment type (e.g. `pr-reviewer:ci-diagnosis`). A plan that adds a bot-authored
    comment type must name its marker; a wrong guess collides with the canonical
    machinery. Disposition every finding: fix it, or accept it as a documented
-   residual. False positives are disproven with file/byte evidence, not
+   residual. **A repair that deletes the feature is not a fix.** When a
+   finding is dispositioned "fixed", the verifier confirms the repaired code
+   still exists and still does the thing — a deleted file, a removed route,
+   a gutted test, or a weakened assertion that makes the finding disappear
+   is a failed repair, not a disposition. Check deletions in the fix diff
+   explicitly; "defect gone" and "feature gone" look identical to a checker.
+   False positives are disproven with file/byte evidence, not
    argued. The bot reads the thread before posting — a dispositioned finding
    is never re-raised (reviewer-side freeze rule). Promote repeated
    dispositions into standing rules: a false-positive class disproven twice
@@ -91,7 +98,13 @@ main. Repo-specific names are marked; the shape is the reusable part.
    verdict), then post "Oracle: APPROVE. Merged \<sha\>."
    CHANGES_REQUESTED → fix on the branch → push → the bot re-reviews on
    every push, including gate-ordered remediations → focused re-gate
-   embedding the fresh round.
+   embedding the fresh round. **A change never edits its own judge.** Gate
+   and reviewer rules (review checklists, rules files, lint/CI config the
+   gate enforces) are read from the base branch, never from the PR branch —
+   a PR that needs looser rules merges the rule change first, through its
+   own gate. The verdict binds the exact commit SHA reviewed: any push
+   after APPROVE, however small, voids the verdict and re-gates. A passing
+   review on a stale commit approves nothing.
 8. **Next.** Move to the next ticket in the JQL queue.
 
 ## Evidence-only tickets
@@ -159,6 +172,16 @@ The loop's shape generalizes beyond this repo:
   retrigger recovered it.
 - **#88** — the only merge-without-review on record (review landed 82 min
   after merge). Has not recurred.
+
+## Escaped bugs name their cause
+
+**Every escaped bug names its cause.** A fix for a bug that escaped the
+gate carries two lines: `Introduced by` (the change that caused it) and
+`Missed because` (one value from a short fixed list — `no_test`,
+`hold-out gap`, `fake diverged`, `nondeterministic`, …). No lines, no
+merge. Periodically aggregate the `Missed because` values; the largest
+class becomes a proposed gate/check change — a check, not a reminder.
+Prose lessons decay; checks don't.
 
 ## Failure handling (all hit in practice)
 
