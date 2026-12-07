@@ -158,11 +158,11 @@ Boundary: when no stamp exists, staleness is a heuristic reconstruction of what 
 **A doc paragraph must pass the admission test: what would a maintainer get wrong without it?** Most code changes need no internal doc change — agents and maintainers can read the code. Internal docs are for decisions and their reasons, constraints that span components, and traps hard to discover from the source. If reading the relevant code answers the question, leave it out. (pingdotgg/t3code `AGENTS.md:101-103`)
 *Why: every paragraph admitted without a failure it prevents is rot budget spent for nothing — it must be maintained, and it dilutes the paragraphs that prevent real mistakes.*
 *Bad:* a new architecture page restating how the queue worker polls, readable in 40 lines of source.
-*Good:* one paragraph on why polling beats push here (the relay drops idle sockets), which no amount of source-reading reveals.
+*Good:* one paragraph on why polling beats push here (say, a relay that drops idle connections), which no amount of source-reading reveals.
 Boundary: user-facing and operations docs pass a different test (§1 modes; runbooks earn lines by being followed under pressure). This gate is for internal/maintainer prose.
 
 **Do not document the implementation inventory.** No enumerating every feature, field, method, constant, timeout, or migration number, no narrating control flow, no file catalogs, no appended PR summaries. Anything that can drift will drift; types, tests, and code already record the implementation. A glossary defines shared vocabulary — it is not a feature index. (pingdotgg/t3code `AGENTS.md:104`)
-*Why: an inventory in prose is a second copy of facts the code owns, with no compiler to keep it honest. It goes stale silently and then actively misleads (§9).*
+*Why: an inventory in prose is a second copy of facts the code owns, with no compiler to keep it honest. It goes stale silently and then actively misleads (§9; the generated-doc rule above is the sanctioned alternative).*
 *Bad:* a doc listing all 14 timeout constants and their values, wrong within a month.
 *Good:* the doc states the timeout *policy* and links the module that owns the values.
 Boundary: a generated inventory (from types/schema, regenerated in CI) is not prose inventory — §8's generated-doc rule governs it. Hand-maintained is the defect.
