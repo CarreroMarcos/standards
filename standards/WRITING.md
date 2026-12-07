@@ -1,9 +1,9 @@
 ---
 title: Writing
-version: "1.3"
+version: "1.4"
 scope: "Prose the agent writes: docs, PR bodies, reports, comments"
 consult_when: "When writing anything a human reads — documentation, PR descriptions, reports, commit messages — and the draft feels like it could have come from any project."
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-07
 ---
 
 # Writing
@@ -19,7 +19,7 @@ last_reviewed: 2026-11-21
 - **5. One thought per sentence, whole sentences** — 20/25 tripwires, no over-compression
 - **6. PR bodies are under-a-minute briefings** — brief, then link the evidence
 - **7. Rules have stable numbers** — a retired rule leaves a gap
-- **8. Durable prose has a rot budget** — line numbers, generated docs, live facts, brief-vs-code authority
+- **8. Durable prose has a rot budget** — line numbers, generated docs, live facts, brief-vs-code authority, admission test, no implementation inventory
 - **9. Agent-written docs drift by default** — same-PR co-change, docs as an agent-read surface, human verifies before publish
 
 ## 1. Pick the mode before writing
@@ -154,6 +154,30 @@ Boundary: the code is authoritative about what exists, not what was intended. An
 *Why: release-number staleness forces rewrites of documents that changed in no way that matters, and teaches readers to ignore staleness flags — the flag stops meaning anything.*
 *Bad:* flagging every brief stale on a patch release and re-issuing them unchanged. *Good:* the brief carries a schema stamp; the stamp bumps only when the shape changes, so a stale flag means the shape actually moved.
 Boundary: when no stamp exists, staleness is a heuristic reconstruction of what era a file came from — say so, don't assert an era the evidence can't support.
+
+**A doc paragraph must pass the admission test: what would a maintainer get wrong without it?** Most code changes need no internal doc change — agents and maintainers can read the code. Internal docs are for decisions and their reasons, constraints that span components, and traps hard to discover from the source. If reading the relevant code answers the question, leave it out. (pingdotgg/t3code `AGENTS.md:101-103`)
+*Why: every paragraph admitted without a failure it prevents is rot budget spent for nothing — it must be maintained, and it dilutes the paragraphs that prevent real mistakes.*
+*Bad:* a new architecture page restating how the queue worker polls, readable in 40 lines of source.
+*Good:* one paragraph on why polling beats push here (the relay drops idle sockets), which no amount of source-reading reveals.
+Boundary: user-facing and operations docs pass a different test (§1 modes; runbooks earn lines by being followed under pressure). This gate is for internal/maintainer prose.
+
+**Do not document the implementation inventory.** No enumerating every feature, field, method, constant, timeout, or migration number, no narrating control flow, no file catalogs, no appended PR summaries. Anything that can drift will drift; types, tests, and code already record the implementation. A glossary defines shared vocabulary — it is not a feature index. (pingdotgg/t3code `AGENTS.md:104`)
+*Why: an inventory in prose is a second copy of facts the code owns, with no compiler to keep it honest. It goes stale silently and then actively misleads (§9).*
+*Bad:* a doc listing all 14 timeout constants and their values, wrong within a month.
+*Good:* the doc states the timeout *policy* and links the module that owns the values.
+Boundary: a generated inventory (from types/schema, regenerated in CI) is not prose inventory — §8's generated-doc rule governs it. Hand-maintained is the defect.
+
+**When a documented decision changes, rewrite or remove the text — do not append a new account.** The page carries the current decision, not its history. A new internal page likewise needs a distinct, durable reason to exist, not just a new topic. (pingdotgg/t3code `AGENTS.md:106`)
+*Why: appended accounts leave two contradictory truths on one page; the next reader (often an agent) picks one at random. History belongs to git and the PR record.*
+*Bad:* "Update: we no longer do X, see below" stacked above the original X paragraph, three times.
+*Good:* the paragraph now describes the current approach; the PR that changed it carries the why-now.
+Boundary: decision records (ADRs) are the exception by design — their history *is* the content, and superseding is recorded, not erased.
+
+**Place the reason at the scope it spans.** A local reason the code cannot show goes in a short nearby comment. Reasoning that crosses boundaries, or needs context code cannot carry, goes in an internal doc. Either way, link the relevant source instead of copying it. (pingdotgg/t3code `AGENTS.md:105`)
+*Why: a cross-boundary reason buried in one file's comment is invisible from the other side; a local quirk promoted to a doc page is a page nobody finds when it matters. Copying source into prose manufactures drift.*
+*Bad:* the retry policy explained in a comment inside one of its four callers.
+*Good:* local quirk commented at the call site; the shared policy in one doc, linked from each caller.
+Boundary: "short" binds the comment (CODE-QUALITY §4); if the local reason needs a page, it was cross-boundary all along.
 
 ## 9. Agent-written docs drift by default
 
