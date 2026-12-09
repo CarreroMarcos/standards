@@ -1,9 +1,9 @@
 ---
 title: Dev Loop — the agentic build loop, as operated
-version: "2.3"
+version: "2.4"
 scope: Runbook for the agentic build loop (PR reviewer dev loop)
 consult_when: "When running the ticket → implement → verify → review → gate → merge loop — especially when tempted to treat a bot verdict or green CI as the merge decision."
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-09
 ---
 
 # Dev Loop — the agentic build loop, as operated
@@ -131,7 +131,9 @@ The loop's shape generalizes beyond this repo:
 ## Roles
 
 - **Orchestrator.** Verifies, pushes, opens PRs, dispositions bot findings,
-  runs gates, merges. The only actor that merges.
+  runs gates, merges — only on the operator's explicit word. The operator's
+  word is the merge gate: not the click, not a bot verdict, not green CI.
+  The only actor that merges.
 - **Fixer.** Implements on a branch. Never pushes, never merges.
 - **Bot reviewer.** Adversarial reviewer, not a gate. Its findings must be
   dispositioned, not obeyed — PRs have merged with a carried MEDIUM (#115)
@@ -177,8 +179,9 @@ The loop's shape generalizes beyond this repo:
 
 **Every escaped bug names its cause.** A fix for a bug that escaped the
 gate carries two lines: `Introduced by` (the change that caused it) and
-`Missed because` (one value from a short fixed list — `no_test`,
-`hold-out gap`, `fake diverged`, `nondeterministic`, …). No lines, no
+`Missed because` (one value from this closed kebab-case list — `no-test`,
+`weak-assertion`, `hold-out-gap`, `fake-diverged`, `nondeterministic`,
+`integration-gap`, `spec-wrong`, `review-missed`). No lines, no
 merge. Periodically aggregate the `Missed because` values; the largest
 class becomes a proposed gate/check change — a check, not a reminder.
 Prose lessons decay; checks don't.

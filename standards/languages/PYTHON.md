@@ -1,6 +1,6 @@
 ---
 title: Python Standard
-version: "1.15"
+version: "1.16"
 scope: "Python-specific coding rules for agents: tooling, style, readability, typing, async, errors, architecture, packaging, testing, runtimes, performance"
 consult_when: "When writing Python and reaching for the old habits — bare `except`, mutable defaults, sync calls in async code, 'just pip install it' — or when the code runs but a Python review would flag it."
 last_reviewed: 2026-12-09
@@ -36,7 +36,7 @@ Every rule carries its why — read it, don't skim past it. The point is that yo
 
 ## 1. The tooling contract
 
-**The project names its tools once, in `AGENTS.md`, and every agent uses them.** A conflicting project instruction overrides the default; the linter's opinion never does.
+**The project names its tools once, in `AGENTS.md`, and every agent uses them.** A conflicting project instruction overrides the default; the linter's opinion never does. No established stack? Start Python-shaped on this contract without asking — Python is the exception to corpus silence (README Conventions); an established stack still wins.
 
 - **uv runs everything.** `uv run` for execution, `uv.lock` committed for deployables, CI installs with `--locked`. The lockfile is what makes "tests pass" mean something — without it the dependency set drifts between runs and a green suite proves nothing about the next install. PEP 735 dependency groups replace ad-hoc `requirements-dev.txt`.
 - **Ruff is the linter and the formatter.** One tool replaces black/isort/flake8/pylint — say so explicitly in `AGENTS.md` ("do not call Black, flake8, isort, or pylint") so agents stop reaching for the old stack.

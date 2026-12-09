@@ -1,6 +1,6 @@
 ---
 title: Code Review Standard
-version: "2.20"
+version: "2.21"
 scope: How to run code reviews, including AI-assisted review
 consult_when: "When reviewing a diff — yours, a bot's, or another agent's — especially when tempted to skim because 'the tests pass' or 'it's just a small diff'."
 last_reviewed: 2026-12-09
@@ -134,7 +134,7 @@ A `SPECULATIVE` finding is a ladder stopped at rung 2 — the trigger line is ci
 
 - Critical/High + VERIFIED or INFERRED → may be `Blocking: true`
 - Any severity + SPECULATIVE → `Blocking: false`
-- Medium/Low/Info → `Blocking: false` by default
+- Medium/Low/Info → `Blocking: false` by default. Disposition (§9): Medium enters the one fix pass; Low/Info go to the deferred ledger and never block.
 
 **Default every High finding to `Blocking: true`.** Downgrade only with specific evidence that the risk is contained — a cited test, a control that mitigates it, or a blast radius bounded in the diff — not a feeling.
 
@@ -278,10 +278,10 @@ A Testing assessment that reports "suite passes" without having established that
 
 **An *independent* reviewer identifies and recommends; it doesn't remediate unasked.** When you're reviewing your own diff, fixing your own findings is the job.
 
-**Critical and Important findings enter exactly one fix pass; Minors never do.** Minors go to the ledger as deferred — they never become rulings and never enter the fix pass. There is no second fix pass: a fix pass that isn't green at the end isn't over, and a finding you decline to fix is a recorded decision with its cost (WORKFLOW.md "Recorded decisions"), not a quiet drop.
+**Critical, High, and Medium findings enter exactly one fix pass; Low and Info never do.** A Medium is fixed before merge unless explicitly deferred with the reason recorded. Low/Info go to the ledger as deferred — they never block, never become rulings, and never enter the fix pass. There is no second fix pass: a fix pass that isn't green at the end isn't over, and a finding you decline to fix is a recorded decision with its cost (WORKFLOW.md "Recorded decisions"), not a quiet drop.
 
-- Why: every minor pulled into the fix pass is a test, a fix, and a suite run nobody asked for — the pass sprawls until the review never closes.
-- Boundary: a "Minor" that keeps reappearing across reviews is misgraded, not deferred — re-grade it by effect (§6.5) instead of carrying it forever.
+- Why: every Low/Info pulled into the fix pass is a test, a fix, and a suite run nobody asked for — the pass sprawls until the review never closes. Mediums are the opposite default: real defects at contained risk, cheapest to fix while the diff is open.
+- Boundary: a Low/Info that keeps reappearing across reviews is misgraded, not deferred — re-grade it by effect (§6.5) instead of carrying it forever.
 
 ## 10. Scale the ceremony to the diff
 

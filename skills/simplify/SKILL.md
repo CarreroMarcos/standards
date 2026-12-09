@@ -8,6 +8,8 @@ description: Use when implementation is complete and working — run a simplific
 ## Purpose
 Make working code simpler to read and review — same behavior, less machinery.
 
+Canonical copy; the `mstack/skills/simplify/` copy is a declared self-contained delta.
+
 ## Workflow
 1. **Scope.** Only code changed or touched by the current task. A broader refactor is a separate task, not a drive-by.
 2. **Name the targets.** List the concrete simplifications before touching code — what will become easier to understand (signals: `references/signals.md`). No vague "clean up."

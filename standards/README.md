@@ -1,6 +1,6 @@
 ---
 title: Standards
-version: "2.5"
+version: "2.6"
 scope: Index and routing table for the standards library
 consult_when: "When you need to find which standard covers your current task."
 last_reviewed: 2026-12-09
@@ -41,7 +41,7 @@ These are best practices, not laws. Context matters — some rules don't fit cer
 
 ## Conventions
 
-- One topic per file. Files stay portable to any repo — language-specific files are welcome; coupling to a specific tool is not. **Choosing a tool or runner is deliberate corpus silence** — apply the repo-root `AGENTS.md` rule 4 (name the alternatives) to the project's factors (maintenance posture, CI integration, parallelism, ecosystem) and record the decision.
+- One topic per file. Files stay portable to any repo — language-specific files are welcome; coupling to a specific tool is not. **Choosing a tool or runner is deliberate corpus silence** — apply the repo-root `AGENTS.md` rule 4 (name the alternatives) to the project's factors (maintenance posture, CI integration, parallelism, ecosystem) and record the decision. **Exception: Python.** A new project with no established stack starts Python-shaped per `languages/PYTHON.md` §1 without asking — no permission needed; an established stack still wins.
 - Project conventions win: these standards are the default, not the law. When the repo you're in has an established local pattern that contradicts a rule here, follow the project and note the deviation.
 - Each file's frontmatter `consult_when` is the source of truth for its table row — this table mirrors it. Update both together.
 - To add a standard: drop in a scannable one-topic file and add one row to the table above.

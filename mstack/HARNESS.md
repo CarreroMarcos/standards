@@ -37,7 +37,7 @@ live tool schemas, which are the harness surface, not the model.
 
 | Harness | Primitive |
 |---|---|
-| Muse agents | `subagent.spawn` with a self-contained brief unverified (under ruling, see §6; child agent, own context, result delivered back) |
+| Muse agents | `subagent.spawn` with a self-contained brief (child agent, own context, result delivered back) |
 | Claude Code | Task / Agent tool: `subagent_type` (`fork` forks the parent with inherited context; default `general-purpose`), `model` / `effort` overrides, `isolation` (`worktree` / `remote`). No `run_in_background` parameter on this build — children run detached by default and the parent is notified on completion; `SendMessage` by name or ID resumes a finished child with context intact; `TaskStop` cancels (first-hand 2026-10-26; https://code.claude.com/docs/en/sub-agents) |
 | OpenCode | `subagent` tool spawning one of the runtime's named agents — this runtime is opencode v2.1.4 under the oh-my-opencode-slim plugin, so vanilla's `general`/`explore` are not exposed here: `council`, `designer`, `explorer`, `fixer`, `librarian`, `observer`, `oracle` (`general` refuted first-hand 2026-10-26: "Unknown agent: general"). Optional `model`, `sessionID` (resume a previous child session), and `background` parameters; `@` mentions; child sessions with results delivered back (first-hand 2026-10-26; earlier audit 2026-10-10; official docs still name `task` + `scout`: https://opencode.ai/docs/agents/) |
 | Cursor | Agent's Task tool; custom subagents as markdown files in `.cursor/agents/` (also reads `.claude/agents/`, `.codex/agents/`) (https://cursor.com/docs/subagents) |
@@ -48,7 +48,7 @@ live tool schemas, which are the harness surface, not the model.
 
 | Harness | Primitive |
 |---|---|
-| Muse agents | `muse.exec` with `background: true`; poll with `process.poll` / `process.log` unverified (under ruling, see §6) |
+| Muse agents | `muse.exec` with `background: true`; poll with `process.poll` / `process.log` |
 | Claude Code | first-hand 2026-10-26: `Bash` with `run_in_background` detaches a command and re-invokes the agent on exit — no `&`, no polling; subagents run detached by default with automatic completion wake; `TaskStop` stops a task by ID/name. Docs: `Task run_in_background`; background sessions via `claude agents` (https://code.claude.com/docs/en/sub-agents) |
 | OpenCode | first-hand 2026-10-26 on v2.1.4: `subagent(background: true)` detached runs confirmed; the runtime tracks the child on a background job board and wakes the parent automatically on completion, result delivered — no polling. Lifecycle tools: `task_result` (retrieve a completed child's final message — verified), `task_status` (tracked state by alias; its deep status probe errors on this build, non-fatal), `task_message` (queue a non-interrupting message), `task_cancel`, `task_revive`. Earlier: confirmed 2026-10-10. Fallback unchanged: shell backgrounding (`&`, `nohup`) |
 | Cursor | Subagent foreground vs background modes; `is_background` frontmatter on custom subagents; `/in-cloud` hands work to a cloud subagent (https://cursor.com/docs/subagents) |
@@ -59,7 +59,7 @@ live tool schemas, which are the harness surface, not the model.
 
 | Harness | Primitive |
 |---|---|
-| Muse agents | Todo lists (tracked items) — unverified (under ruling, see §6) |
+| Muse agents | Todo lists (tracked items) |
 | Claude Code | TodoWrite / TodoRead tools (https://docs.claude.com/en/api/agent-sdk/todo-tracking — cited via search; not confirmed on code.claude.com this session). This build's tool registry exposes no todo tool (probed 2026-10-26) — plugin-extended build, so a this-machine observation, not a vanilla refutation; fallback unchanged: plan files in the repo |
 | OpenCode | refuted first-hand 2026-10-10 (opencode v2.0.26), re-confirmed 2026-10-26 (v2.1.4): no todo tool exists under any name. Fallback: plan state in repo files — same as Cursor |
 | Cursor | `unverified` — no official todo tool found in the docs surveyed. Fallback: plan state in repo files (e.g. `plan.md` checklists) |
@@ -70,7 +70,7 @@ live tool schemas, which are the harness surface, not the model.
 
 | Harness | Primitive |
 |---|---|
-| Muse agents | Read the `SKILL.md` and follow its instructions unverified (under ruling, see §6) |
+| Muse agents | Read the `SKILL.md` and follow its instructions |
 | Claude Code | Native `SKILL.md` + Skill tool (Skill tool confirmed first-hand 2026-10-26: skills listed in-session, invoked by name); Agent Skills open standard; `disable-model-invocation` frontmatter (https://code.claude.com/docs/en/skills) |
 | OpenCode | `skill` tool (loads a `SKILL.md` by id; confirmed first-hand 2026-10-26 on v2.1.4); native `SKILL.md` support (docs: https://opencode.ai/docs/tools/; https://opencode.ai/docs/skills/ — skills page cited via search results, not opened this session) |
 | Cursor | Agent Skills (`SKILL.md`); the official subagents doc directs single-purpose tasks to "a skill or command instead" (https://cursor.com/docs/subagents). Skill directory path `.cursor/skills/` is third-party-reported, `unverified` in official docs |
@@ -81,7 +81,7 @@ live tool schemas, which are the harness surface, not the model.
 
 | Harness | Primitive |
 |---|---|
-| Muse agents | No event system — unverified (under ruling, see §6). Fallback: heartbeat polling loop (section 2) |
+| Muse agents | No event system. Fallback: heartbeat polling loop (section 2) |
 | Claude Code | Hooks: `Stop`, `SubagentStop`, `Notification`, `SessionEnd` fire scripts on agent-loop events (https://code.claude.com/docs/en/hooks). The "no timer primitive" finding is superseded first-hand 2026-10-26: `CronCreate` / `CronList` / `CronDelete` schedule 5-field-cron or one-shot prompt wakeups (durable option survives restarts; fires when the session is idle); `Monitor` streams a background script's (or WebSocket's) stdout lines as events, ≤30 min per arm, re-armable; `Bash run_in_background` wakes the agent on command exit; `SendMessage(notify_when_idle)` is a one-shot idle notice from another session. Foreground `sleep` is blocked on this build — waiting routes through these |
 | OpenCode | Plugin hooks: `session.idle`, `session.created`, `session.deleted`, `tool.execute.before/after`, `todo.updated`, `file.watcher.updated` (https://opencode.ai/docs/plugins/). First-hand 2026-10-26: completed background subagents/tasks wake the parent automatically, no polling; `wait_for_user` pauses for external human action until the next user message; `question` tool collects structured user input mid-run. No timer/condition primitive — heartbeat fallback stands for external conditions |
 | Cursor | Hooks in `.cursor/hooks.json`: `stop` hook may return `followup_message` to re-arm the loop, bounded by `loop_limit`; also `subagentStart` / `subagentStop`, `sessionStart` / `sessionEnd` (https://cursor.com/docs/hooks). No timer primitive — heartbeat fallback |
@@ -92,7 +92,7 @@ live tool schemas, which are the harness surface, not the model.
 
 | Harness | Primitive |
 |---|---|
-| Muse agents | `git worktree` via shell; subagents share the parent checkout unverified (under ruling, see §6) |
+| Muse agents | `git worktree` via shell; subagents share the parent checkout |
 | Claude Code | First-hand 2026-10-26: `EnterWorktree` / `ExitWorktree` — session-scoped worktree under `.claude/worktrees/` on a new branch, exit `keep`/`remove` (remove refuses on uncommitted files or unmerged commits); Agent `isolation: worktree` gives a spawned child its own worktree, auto-cleaned if unchanged — confirming the doc-sourced `isolation` option. Fallback: `git worktree` via Bash (https://code.claude.com/docs/en/sub-agents) |
 | OpenCode | First-class on this runtime: `worktree_create` / `worktree_list` / `worktree_remove` (first-hand 2026-10-26 on v2.1.4; create → list → remove cycle exercised live; worktrees live under the opencode data dir at `worktree/<hash>/<name>`). Fallback: plain `git worktree` via Bash (https://opencode.ai/docs/plugins/) |
 | Cursor | First-class: "ask for isolation and each subagent runs in its own copy of the project" — an isolated git worktree with its own branch and working directory, or a cloud environment with a dedicated VM (https://cursor.com/docs/subagents) |
@@ -115,7 +115,7 @@ Per-harness `/loop` mapping:
 
 | Harness | Watcher arm | Heartbeat arm |
 |---|---|---|
-| Muse agents | none available | background exec loop unverified (under ruling, see §6) |
+| Muse agents | none available | background exec loop |
 | Claude Code | `Stop` / `Notification` hooks; `CronCreate` timers and `Monitor` event streams (first-hand 2026-10-26) | background task + sleep |
 | OpenCode | `session.idle` / `file.watcher.updated` plugin hooks; background task completion wakes the agent automatically (first-hand 2026-10-26) | shell loop |
 | Cursor | `stop` hook with `followup_message` + `loop_limit` | hook script sleeps between re-arms |
@@ -130,7 +130,7 @@ each tick is logged so a stalled loop is distinguishable from a quiet one.
 
 | Harness | Options |
 |---|---|
-| Muse agents | `git worktree` via shell unverified (under ruling, see §6). Subagents share the checkout — isolate by hand before delegating write work |
+| Muse agents | `git worktree` via shell. Subagents share the checkout — isolate by hand before delegating write work |
 | Claude Code | `EnterWorktree` / `ExitWorktree` session tools; Agent `isolation: worktree` (first-hand 2026-10-26); `git worktree` via Bash (https://code.claude.com/docs/en/sub-agents) |
 | OpenCode | first-class `worktree_create` / `worktree_list` / `worktree_remove` (first-hand 2026-10-26); `git worktree` via Bash (https://opencode.ai/docs/plugins/) |
 | Cursor | Per-subagent isolated git worktree with own branch (first-class); whole-agent isolation via worktree or cloud subagent VM (https://cursor.com/docs/subagents) |
@@ -379,13 +379,11 @@ From official docs, during this session's research:
   `ListAgents`. Not found in this build's registry: TodoWrite/TodoRead.
   Hooks remain doc-sourced — config, not observable from inside the
   session.
-- **Muse-agents first-hand cells vs this runtime (operator ruling
-  needed).** The Muse column claims first-hand `subagent.spawn`,
-  `muse.exec`, `process.poll`, and todo lists — but the 2026-10-10
-  audited surface of this runtime exposes `subagent`, `shell`, and no
-  todo tool. Either "Muse agents (this runtime)" names a different
-  runtime than the one audited, or the Muse column is stale. No Muse
-  cell rewritten pending the operator's ruling.
+- **Muse-agents cells verified first-hand 2026-12-09.** This runtime
+  exposes `subagent.spawn`, `muse.exec`, `process.poll`/`process.log`,
+  and todo lists, matching the Muse column's claims; the 2026-10-10
+  audited surface (`subagent`, `shell`, no todo tool) was an older
+  surface. Full grades stand.
 - **Antigravity runtime (confirmed first-hand 2026-10-26).** Google DeepMind / agy runtime. Native primitives verified:
   - Subagents: `invoke_subagent` (with `TypeName`, `Role`, `Prompt`, `Model`, `Workspace: 'inherit'|'branch'|'share'`), `define_subagent`, `manage_subagents` (`list`, `kill`, `kill_all`), `send_message`. Child execution runs detached with automatic reactive wakeup upon message delivery or completion.
   - Background execution: `run_command` with auto-backgrounding via `WaitMsBeforeAsync` threshold or `IsDaemon: true`; `manage_task` (`list`, `status`, `send_input`, `kill`). Completed tasks wake the agent reactively without polling.

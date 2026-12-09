@@ -5,6 +5,8 @@ description: Use when implementation is complete and working — run a simplific
 
 # Simplify
 
+Declared self-contained delta of the canonical root `skills/simplify/` copy — mstack carries its own so it never references outside itself; root wins on conflict.
+
 ## Purpose
 Make working code simpler to read and review — same behavior, less machinery.
 
