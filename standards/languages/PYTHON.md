@@ -1,6 +1,6 @@
 ---
 title: Python Standard
-version: "1.13"
+version: "1.14"
 scope: "Python-specific coding rules for agents: tooling, style, readability, typing, async, errors, architecture, packaging, testing, runtimes, performance"
 consult_when: "When writing Python and reaching for the old habits — bare `except`, mutable defaults, sync calls in async code, 'just pip install it' — or when the code runs but a Python review would flag it."
 last_reviewed: 2026-12-09
@@ -540,7 +540,7 @@ def cmd_stats(...):
 
 **One typed settings object, built once at startup, passed explicitly.** `pydantic-settings` `BaseSettings`: typed, validated, env-sourced. Scattered `os.environ[...]` reads fail at 3 AM with `KeyError` deep in a code path; a settings object fails once, at startup, with a precise validation error naming the variable. Typing documents every knob in one place. Secrets ride as `SecretStr` so they redact in logs and tracebacks.
 
-**Route every config source through one cast funnel; parse booleans from a closed literal set, never `bool(str)`.** When config is hand-parsed instead of a typed settings object, environment, file, and in-code default all return through the single cast function — no source returns its raw value — and an invalid value raises naming the key and target type. `bool("false")` is `True`, so boolean parsing accepts only a closed set (`true`/`1`/`false`/`0`, lowercased before lookup) and raises on anything else.
+**Route every config source through one cast funnel; parse booleans from a closed literal set, never `bool(str)`.** When config is hand-parsed instead of a typed settings object, environment, file, and in-code default all return through the single cast function — no source returns its raw value — and an invalid value raises naming the key and target type. `bool("false")` is `True`, so boolean parsing accepts only a closed set (`true`/`1`/`false`/`0`, lowercased before lookup) and raises on anything else; an already-bool value passes through unchanged.
 - Why: a default that bypasses casting, or a `bool("false")`, yields a silently wrong-typed or wrong-valued setting that surfaces downstream; the funnel makes every source fail identically, at read time, naming the key.
 - Bad: `debug = bool(os.environ.get("DEBUG", "false"))` — `"false"` parses to `True`. Good: one `_cast(key, value, target_type)` every source returns through, booleans via the closed mapping, failure raises `ValueError` naming key + target type.
 - Boundary: name key + target type always, but echo the raw value only for non-secret keys — secret-bearing values stay hidden (see "Hide inputs at sensitive boundaries").
