@@ -71,7 +71,7 @@ A finding with no disposition keeps the loop open. A confident-stop without evid
 
 ## Worked example — one operator's setup
 
-His review bot posts canonical comments marked `<!-- pr-reviewer:canonical:v1 -->`, `v2`, … — so `marker-prefix` is `pr-reviewer:canonical:v` for runs against that bot. His merge policy: standards-repo PRs merge on his click only; pr-reviewer code PRs merge after his adversarial Oracle gate's APPROVE plus green CI; `tf-*` deploy tags are pushed only by the human, after his explicit approval — the orchestrator never pushes them.
+His review bot posts canonical comments marked `<!-- pr-reviewer:canonical:v1 -->`, `v2`, … — so `marker-prefix` is `pr-reviewer:canonical:v` for runs against that bot. His merge policy: standards-repo PRs merge only on his explicit word; pr-reviewer code PRs merge after his adversarial Oracle gate's APPROVE plus green CI; `tf-*` deploy tags are pushed only by the human, after his explicit approval — the orchestrator never pushes them.
 
 ## Reply:
 

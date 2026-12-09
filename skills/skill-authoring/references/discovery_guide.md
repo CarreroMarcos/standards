@@ -9,7 +9,7 @@ The description answers one question: "Should I read this skill right now?" It s
 ```yaml
 # ❌ Workflow summary — the agent follows this instead of reading the body
 description: "Use when executing plans - dispatches subagent per task with code review between tasks"
-# ✅ Triggers only
+# ✅ Trigger description (symptoms + capability-as-outcome)
 description: "Use when executing implementation plans with independent tasks in the current session"
 ```
 

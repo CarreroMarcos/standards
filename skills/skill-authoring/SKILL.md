@@ -23,7 +23,7 @@ Create/edit self-contained, symptom-triggered skills under budget that survive r
 **Use your kind's template** (`references/authoring_guide.md`). Keep `SKILL.md` **≤ 500 words** (`wc -w`); move detail to `references/`, outputs to `assets/`, protocol/parsing to `bin/`. Link references by name; never force-load.
 *Why: loads every trigger; extra tokens compete with task.*
 
-**Write trigger-only descriptions** (symptoms + capability-as-outcome). Never summarize steps.
+**Write trigger descriptions** (symptoms + capability-as-outcome). Never summarize steps.
 
 ```yaml
 description: "Use when executing plans - dispatches subagents, code review between tasks" # ❌

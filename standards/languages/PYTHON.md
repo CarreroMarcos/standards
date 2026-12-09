@@ -1,6 +1,6 @@
 ---
 title: Python Standard
-version: "1.16"
+version: "1.17"
 scope: "Python-specific coding rules for agents: tooling, style, readability, typing, async, errors, architecture, packaging, testing, runtimes, performance"
 consult_when: "When writing Python and reaching for the old habits — bare `except`, mutable defaults, sync calls in async code, 'just pip install it' — or when the code runs but a Python review would flag it."
 last_reviewed: 2026-12-09
@@ -41,7 +41,7 @@ Every rule carries its why — read it, don't skim past it. The point is that yo
 - **uv runs everything.** `uv run` for execution, `uv.lock` committed for deployables, CI installs with `--locked`. The lockfile is what makes "tests pass" mean something — without it the dependency set drifts between runs and a green suite proves nothing about the next install. PEP 735 dependency groups replace ad-hoc `requirements-dev.txt`.
 - **Ruff is the linter and the formatter.** One tool replaces black/isort/flake8/pylint — say so explicitly in `AGENTS.md` ("do not call Black, flake8, isort, or pylint") so agents stop reaching for the old stack.
 - **Deliberate rule selection, never `select = ["ALL"]`.** Enable what the project means: `E,F,W` (errors), `I` (imports), `N` (naming), `UP` (pyupgrade), `B` (bugbear — catches the classic agent traps below), `C4` (comprehensions), `SIM` (simplify), `S` (bandit security), `ASYNC` (async correctness), `PT` (pytest style), `RET` (return discipline), `PERF`, `DTZ` (datetime correctness), `RUF`. ALL drowns the signal in style noise and teaches agents to ignore the linter — the opposite of lint-is-law.
-- **One type checker, named with its exact command.** mypy and pyright both work; the project names one as the CI gate. A fast checker in the editor is a complement, not the gate.
+- **One type checker, named with its exact command.** Default pyright as the CI gate; a project may name mypy instead in `AGENTS.md`. A fast checker in the editor is a complement, not the gate.
 - **pytest conventions:** fixtures in `conftest.py`, `@pytest.mark.parametrize` over copy-pasted test functions, `tmp_path` over hand-rolled tempdirs, `asyncio_mode = auto` so async tests just work, `pytest-xdist` plus `pytest-randomly` for speed and order-independence.
 - **pre-commit gates the commit:** ruff hooks, the type checker via `uv run`, and the uv lock hooks. The gate runs before the commit exists, not after.
 

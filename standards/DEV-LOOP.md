@@ -1,6 +1,6 @@
 ---
 title: Dev Loop — the agentic build loop, as operated
-version: "2.5"
+version: "2.6"
 scope: Runbook for the agentic build loop (PR reviewer dev loop)
 consult_when: "When running the ticket → implement → verify → review → gate → merge loop — especially when tempted to treat a bot verdict or green CI as the merge decision."
 last_reviewed: 2026-12-09
@@ -94,8 +94,9 @@ main. Repo-specific names are marked; the shape is the reusable part.
    maker's reasoning nods along with it. The gate runs hold-out checks the
    fixer never saw (the fixer iterates against the visible suite; the gate
    adds checks the maker never saw — anti curve-fitting). APPROVE →
-   squash-merge (green CI required — green CI gates the merge, never a bot
-   verdict), then post "Oracle: APPROVE. Merged \<sha\>."
+   eligible to merge; squash-merge only on the operator's explicit word
+   (green CI required — green CI gates the merge, never a bot verdict),
+   then post "Oracle: APPROVE. Merged \<sha\>."
    CHANGES_REQUESTED → fix on the branch → push → the bot re-reviews on
    every push, including gate-ordered remediations → focused re-gate
    embedding the fresh round. **A change never edits its own judge.** Gate
@@ -181,7 +182,9 @@ The loop's shape generalizes beyond this repo:
 gate carries two lines: `Introduced by` (the change that caused it) and
 `Missed because` (one value from this closed kebab-case list — `no-test`,
 `weak-assertion`, `hold-out-gap`, `fake-diverged`, `nondeterministic`,
-`integration-gap`, `spec-wrong`, `review-missed`). No lines, no
+`integration-gap`, `spec-wrong`, `review-missed`). Dual cause: record
+the proximate gate failure as the value; note the second cause in prose.
+No lines, no
 merge. Periodically aggregate the `Missed because` values; the largest
 class becomes a proposed gate/check change — a check, not a reminder. Pre-2.4 records: normalize underscores/spaces to kebab-case before aggregating.
 Prose lessons decay; checks don't.

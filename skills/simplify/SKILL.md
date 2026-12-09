@@ -8,7 +8,7 @@ description: Use when implementation is complete and working — run a simplific
 ## Purpose
 Make working code simpler to read and review — same behavior, less machinery.
 
-Canonical copy; the `mstack/skills/simplify/` copy is a declared self-contained delta.
+Canonical copy; the `mstack/skills/simplify/` copy is a declared self-contained delta. Behavior changes mirror to the delta in the same PR (paths adjusted).
 
 ## Workflow
 1. **Scope.** Only code changed or touched by the current task. A broader refactor is a separate task, not a drive-by.

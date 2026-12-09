@@ -21,7 +21,7 @@ This is one instantiation of `runbooks/overnight-orchestrator.md`: how the autho
 Spec → implement → bot-review → gate, per unit. Implement the smallest change that could falsify the current hypothesis; discard what didn't help instead of accumulating it.
 
 - The bot review is advisory, but every finding must be dispositioned — per `runbooks/bot-review-loop.md` (recheck discipline, the freeze rule on dispositioned findings, off-thread coordination: only the bot and the author post in PR threads).
-- The merge gate: Oracle APPROVE plus green CI on the final diff, or a dead-end write-up. No code merges without both.
+- The merge gate: Oracle APPROVE plus green CI on the final diff plus the author's explicit word, or a dead-end write-up. No code merges without all three.
 
 ## Repo policy
 
