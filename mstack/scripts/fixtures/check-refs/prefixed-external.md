@@ -5,3 +5,4 @@ MY-TESTING.md is a local file, not the external doc.
 foo_TESTING.md likewise.
 xTESTING.md likewise.
 Declared dependency: `standards/TESTING.md` is path-qualified.
+See docs/TESTING.md and guides/CODE-QUALITY.md for details.
