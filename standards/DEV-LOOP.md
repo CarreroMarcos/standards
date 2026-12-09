@@ -182,12 +182,14 @@ The loop's shape generalizes beyond this repo:
 gate carries two lines: `Introduced by` (the change that caused it) and
 `Missed because` (one value from this closed kebab-case list — `no-test`,
 `weak-assertion`, `hold-out-gap`, `fake-diverged`, `nondeterministic`,
-`integration-gap`, `spec-wrong`, `review-missed`). Dual cause: record
-the proximate gate failure as the value; the second cause goes on its own
-separate line/field (`Second cause:` prose) — the structured `Missed because`
-value stays a single enum token, never a compound.
-No lines, no
-merge. Periodically aggregate the `Missed because` values; the largest
+`integration-gap`, `spec-wrong`, `review-missed`). No lines, no merge.
+
+Dual cause: record the proximate gate failure as the value; the second
+cause goes on its own separate line/field (`Second cause:` prose) — the
+structured `Missed because` value stays a single enum token, never a
+compound.
+
+Periodically aggregate the `Missed because` values; the largest
 class becomes a proposed gate/check change — a check, not a reminder. Pre-2.4 records: normalize underscores/spaces to kebab-case before aggregating.
 Prose lessons decay; checks don't.
 

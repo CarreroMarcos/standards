@@ -56,7 +56,7 @@ One instantiation of the machinery above — read it as a filled-in form, not as
 
 - **Finding ledger as review brief:** the loop's review bot assembles the ledger as its review output — one row per finding, each with evidence and a disposition state.
 - **Holds the loop contract declares:**
-  - merge policy: the human's own repos merge only on the human's explicit word; code PRs merge after the review bot's APPROVE verdict plus green CI;
+  - merge policy: the human's own repos merge only on the human's explicit word; code PRs merge after the review bot's APPROVE verdict plus green CI plus the operator's explicit word;
   - dated branch + PR, never direct to main;
   - destructive-scope confirmation before any deletion;
   - freeze rule — no re-litigated finding passes the gate;
