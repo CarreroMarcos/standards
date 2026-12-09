@@ -40,9 +40,9 @@ Distilled from a forensic analysis of a production agent-skills library (14 skil
 
 **Replaces:** Generic warnings ("don't cut corners") the agent never recognizes as describing itself.
 
-### T4. Trigger sentences describe symptoms and temptations, never summarize content (Tier 1)
+### T4. Trigger sentences describe symptoms, temptations, and capability-as-outcome, never summarize content (Tier 1)
 
-**Do:** "When to use" = symptoms, quoted error strings / user complaints, the temporal moment ("before proposing fixes"), plus the temptation state ("when tempted to test after"). Never summarize the doc's contents.
+**Do:** "When to use" = symptoms, quoted error strings / user complaints, the temporal moment ("before proposing fixes"), plus the temptation state ("when tempted to test after") and the capability-as-outcome. Never summarize the doc's contents or steps.
 
 **Evidence:** The description trap: a description saying "code review between tasks" caused an agent to do ONE review though the flowchart showed TWO. "NEVER summarize the skill's process or workflow."
 
@@ -168,7 +168,7 @@ Distilled from a forensic analysis of a production agent-skills library (14 skil
 
 ## Do NOT transfer to rule docs
 
-Workflow machinery that doesn't belong in a rules library: announce-at-start speech acts; hard phase sequencing between reference sections (WORKFLOW.md excepted — it genuinely is a procedure); ledger/artifact schemas for a specific execution loop; todo-per-checklist-item; REQUIRED SUB-SKILL callouts (the `→ FILE.md §N` pointer convention already covers this); STOP gates between sections; full worked transcripts as closers; flowcharts for non-decisions; third-person frontmatter doctrine (router-injection mechanics); and a naive "never summarize" — the *trigger sentence* stays symptom-only, but the file still needs its one-line thesis.
+Workflow machinery that doesn't belong in a rules library: announce-at-start speech acts; hard phase sequencing between reference sections (WORKFLOW.md excepted — it genuinely is a procedure); ledger/artifact schemas for a specific execution loop; todo-per-checklist-item; REQUIRED SUB-SKILL callouts (the `→ FILE.md §N` pointer convention already covers this); STOP gates between sections; full worked transcripts as closers; flowcharts for non-decisions; third-person frontmatter doctrine (router-injection mechanics); and a naive "never summarize" — the *trigger sentence* stays symptoms + capability-as-outcome, but the file still needs its one-line thesis.
 
 ## Honesty notes
 

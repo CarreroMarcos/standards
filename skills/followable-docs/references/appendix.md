@@ -40,7 +40,7 @@ One concrete before→after per technique, on the kind of rule that lives in a s
 | 'Too small to need a test' | Size doesn't predict breakage; the test is the only proof the change does what you claim. |
 | 'I'll add tests after' | After never comes. Write the failing test first or don't claim the change works. |"
 
-**T4 — Triggers are symptoms, not summaries.**
+**T4 — Triggers are symptoms + capability-as-outcome, not summaries.**
 - Before (trigger): "When writing or refactoring code and you want the per-task quality rules."
 - After (trigger): "Use when about to write or change code and tempted to skip the small stuff — 'it's just a quick fix', 'the diff is obvious', 'tests would take longer than the change' — or when a review came back with nits you want to preempt." *(Fires on temptation, in the agent's own words.)*
 
@@ -131,8 +131,8 @@ Machinery from the analyzed library that is specific to skills-as-executable-wor
 6. **STOP gates between sections.** Gates separate *execution stages*. In a reference doc they're speed bumps between sections the reader may legitimately read in any order.
 7. **Full worked transcripts as closers.** Transcripts show the shape of a correct *session over time* — the right closer for a procedure. For a rule library the right closers are the checklist, the restated law, or the killed excuse (T10).
 8. **Flowcharts for everything.** Flowcharts are for non-obvious *decisions* only. A rule with a linear statement doesn't need a diamond. In standards docs, reserve diagrams for genuine branching (e.g., exception routing in T13).
-9. **Router-injection mechanics** (e.g., person/voice rules for skill descriptions). About how skill routers consume descriptions — different machinery from doc retrieval. The transferable part is T4 (triggers = symptoms, never summaries), not the person rule.
-10. **The description-trap prohibition applied naively.** "Never summarize the workflow" targets *router trigger sentences*. A standards file still needs its one-line thesis (T5) — the trap is specifically the trigger sentence doubling as a content summary that lets the agent skip reading. Keep the thesis; keep the trigger symptom-only; don't confuse the two jobs.
+9. **Router-injection mechanics** (e.g., person/voice rules for skill descriptions). About how skill routers consume descriptions — different machinery from doc retrieval. The transferable part is T4 (triggers = symptoms + capability-as-outcome, never summaries), not the person rule.
+10. **The description-trap prohibition applied naively.** "Never summarize the workflow" targets *router trigger sentences*. A standards file still needs its one-line thesis (T5) — the trap is specifically the trigger sentence doubling as a content summary that lets the agent skip reading. Keep the thesis; keep the trigger symptoms + capability-as-outcome; don't confuse the two jobs.
 
 ## Testing a rewrite
 

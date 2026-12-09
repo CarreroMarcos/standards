@@ -17,22 +17,23 @@ A run that researched and reported nothing is not a run. Silence is not an outco
 
 - A standards library with a topic backlog and a source checklist.
 - The push binding (`HARNESS.md` §5).
-- A human merge gate: only the human merges standards-repo PRs.
+- A human merge gate: standards-repo PRs merge only on the operator's explicit word.
 
 ## Inputs
 
 - `topic`: the rotating research topic for this run.
 - `source-checklist`: sources already mined — checked first, never repeated.
 - `theme-backlog`: candidate themes for future runs.
+- `mode`: `attended` or `unattended`. Attended = veto-then-fold (step 3, line-by-line, before folding). Unattended = PR-as-veto: fold only via the dated PR, never direct to main; the operator vetoes async on the PR and merges on their word (WORKFLOW unattended mode).
 
 ## Steps
 
 1. **Pick the topic.** Take the next theme from the backlog. Check it against the source checklist — never mine a source twice. If the source is a plugin collection, mine ONE plugin this run.
 2. **Research the topic.** Read the primary sources. Capture verbatim quotes with their provenance — a delta without a quote is a rumor.
-3. **Rank the deltas.** Rank each candidate change by impact, each with its why. The human vetoes line-by-line: present every delta with its reason, never a pre-filtered list.
+3. **Rank the deltas.** Rank each candidate change by impact, each with its why. Attended: the human vetoes line-by-line before folding — present every delta with its reason, never a pre-filtered list. Unattended: rank and record the same list in the PR body for async veto; nothing folds outside the PR.
 4. **Re-distill the portable core.** Fold accepted deltas into the distilled principles. **Never touch the sacred repo-specific section of the repo's AGENTS.md** — the sync owns everything above that line; nothing below it. No-change is a valid outcome — report it as such. Behavior-change edits are playground-validated before they ship.
 5. **Capture lessons with the `reflect` skill.** Mine the run's Accepted / Rejected / Backlog. Backlog entries feed the next run's theme list.
-6. **Open the dated branch + PR** via the harness push binding — **never direct to main**. **Standards PRs merge on the human's click only.**
+6. **Open the dated branch + PR** via the harness push binding — **never direct to main**. **Standards PRs merge only on the operator's explicit word.**
 7. **Drive the bot-review loop to a clean stop.** Address or disposition every finding; **the freeze rule holds — never re-litigate a dispositioned finding.**
 8. **Update the checklist.** Record the mined sources and the shipped or rejected deltas. Update `references/distillation-record.json` on shipped changes — the runbook maintains it, creating it on first use.
 

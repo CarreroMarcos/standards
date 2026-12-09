@@ -14,7 +14,7 @@ This is one instantiation of `runbooks/overnight-orchestrator.md`: how the autho
 
 - **Repo:** the PR-reviewer — two serverless functions (ingress + worker), infrastructure as code, a managed Terraform workspace. The loop's job: spec-to-gate hardening cycles overnight.
 - **Host:** a headless Ubuntu host, one tmux session per run. The run survives disconnects because tmux does.
-- **Branch:** a dated branch per run, opened as a PR against main. The author merges on his click only — the orchestrator never merges.
+- **Branch:** a dated branch per run, opened as a PR against main. The orchestrator merges only on the author's explicit word — never on its own judgment.
 
 ## The dev-loop shape
 

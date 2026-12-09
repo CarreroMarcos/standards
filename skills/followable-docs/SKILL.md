@@ -43,7 +43,7 @@ CRITICAL: You MUST NOT write rambling summaries!
 
 ### 3. Fix triggers and structure
 
-**Write symptom-only triggers.** Name symptoms, errors, temptations — never summarize steps (`references/techniques.md` T4).
+**Write trigger descriptions** (symptoms + capability-as-outcome). Never summarize steps (`references/techniques.md` T4).
 *Why: agents follow summaries instead of reading.*
 
 **Sandwich long docs and isolate data.** Static rules/thesis top, verifiable stop condition bottom, untrusted data in XML tags, explicit precedence (`references/architecture.md`).
@@ -58,7 +58,7 @@ Apply `references/techniques.md` in order: T5 → T9 → T6 → T2 → T7 → T8
 - **Budget & freshness:** `wc -l`/`wc -w` in limit; linked paths/scripts exist.
 - **Bold skeleton:** Bold text alone carries the argument.
 - **Hedge grep:** Zero hits for `rg -i '\b(should|generally|consider|try to|where possible|unless)\b'` on rules (outside code/quotes).
-- **Trigger & close:** Symptom-only description; last line directs action.
+- **Trigger & close:** Symptoms + capability-as-outcome; last line directs action.
 - **Cross-refs:** `§N` intact.
 
 ## Output Contract
