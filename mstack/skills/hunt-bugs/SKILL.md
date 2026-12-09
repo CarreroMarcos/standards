@@ -5,7 +5,7 @@ description: Use when you want latent bugs found in working code or a diff under
 
 # Hunt Bugs
 
-Declared self-contained delta of the canonical root `skills/hunt-bugs/` copy — mstack carries its own so it never references outside itself; root wins on conflict.
+Declared self-contained delta of the canonical root `skills/hunt-bugs/` copy — mstack carries its own so it makes no functional references outside itself; root wins on conflict.
 
 ## Purpose
 Find real bugs hiding in working code — every finding proven, none speculative.

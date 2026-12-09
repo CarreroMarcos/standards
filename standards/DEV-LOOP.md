@@ -1,6 +1,6 @@
 ---
 title: Dev Loop — the agentic build loop, as operated
-version: "2.4"
+version: "2.5"
 scope: Runbook for the agentic build loop (PR reviewer dev loop)
 consult_when: "When running the ticket → implement → verify → review → gate → merge loop — especially when tempted to treat a bot verdict or green CI as the merge decision."
 last_reviewed: 2026-12-09
@@ -183,7 +183,7 @@ gate carries two lines: `Introduced by` (the change that caused it) and
 `weak-assertion`, `hold-out-gap`, `fake-diverged`, `nondeterministic`,
 `integration-gap`, `spec-wrong`, `review-missed`). No lines, no
 merge. Periodically aggregate the `Missed because` values; the largest
-class becomes a proposed gate/check change — a check, not a reminder.
+class becomes a proposed gate/check change — a check, not a reminder. Pre-2.4 records: normalize underscores/spaces to kebab-case before aggregating.
 Prose lessons decay; checks don't.
 
 ## Failure handling (all hit in practice)

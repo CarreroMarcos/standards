@@ -1,6 +1,6 @@
 ---
 title: Code Review Standard
-version: "2.21"
+version: "2.22"
 scope: How to run code reviews, including AI-assisted review
 consult_when: "When reviewing a diff — yours, a bot's, or another agent's — especially when tempted to skim because 'the tests pass' or 'it's just a small diff'."
 last_reviewed: 2026-12-09
@@ -134,7 +134,7 @@ A `SPECULATIVE` finding is a ladder stopped at rung 2 — the trigger line is ci
 
 - Critical/High + VERIFIED or INFERRED → may be `Blocking: true`
 - Any severity + SPECULATIVE → `Blocking: false`
-- Medium/Low/Info → `Blocking: false` by default. Disposition (§9): Medium enters the one fix pass; Low/Info go to the deferred ledger and never block.
+- Medium/Low/Info → `Blocking: false` by default. Disposition (§9): Medium enters the one fix pass; Low/Info go to the deferred ledger and never block. Mediums are fix-pass items that don't set the PR blocking flag; deferring one requires the recorded-reason path in §9.
 
 **Default every High finding to `Blocking: true`.** Downgrade only with specific evidence that the risk is contained — a cited test, a control that mitigates it, or a blast radius bounded in the diff — not a feeling.
 
