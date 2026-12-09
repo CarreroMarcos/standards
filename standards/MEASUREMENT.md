@@ -1,9 +1,9 @@
 ---
 title: Measurement
-version: "1.2"
+version: "1.3"
 scope: "Trusting numbers: benchmarks, performance measurements, eval results"
 consult_when: "Before trusting, reporting, or acting on a number you measured — a speedup, a regression, a throughput, a latency, or an eval result."
-last_reviewed: 2026-11-23
+last_reviewed: 2026-12-06
 ---
 
 # Measurement
@@ -92,6 +92,18 @@ last_reviewed: 2026-11-23
 *Why: a number that survives this list is a claim you can defend. Each suspect ruled out is a failure mode the report no longer has to carry as doubt.*
 
 *Boundary: for an eval result, ask the same of the trials — did every run actually do the task, does the gap hold across trials and models, and does the scenario matter.*
+
+**For agentic evals, the resource configuration is part of the result —
+record it, match it, or don't compare.** CPU/RAM allocation and enforcement
+(guaranteed vs. hard-kill), time limits, and concurrency belong beside the
+score, with the same status as prompt format or temperature. A cross-setup
+gap of a few points with unmatched or undocumented configuration is
+inconclusive, not a capability difference.
+*Why: the runtime is not a passive container for an agent — it writes
+code, installs dependencies, and runs tests inside it. More headroom
+doesn't just prevent infra failures; past a point it lets the agent solve
+tasks it otherwise couldn't, so the configuration changes what the eval
+measures.*
 
 ## 9. Report the evidence with the number
 

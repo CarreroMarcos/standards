@@ -1,9 +1,9 @@
 ---
 title: Testing Discipline
-version: "1.5"
-scope: "Test creation for agents: what to measure, seam agreement, when tests are required, anti-cheating, cost placement, suppression guards, mocking design, test shape, red-first discipline, dead-test detection, suite redundancy, verification runs"
+version: "1.6"
+scope: "Test creation for agents: what to measure, seam agreement, when tests are required, anti-cheating, cost placement, suppression guards, mocking design, test shape, red-first discipline, dead-test detection, suite redundancy, verification runs, evaluating agents"
 consult_when: "When writing tests and tempted to test everything or nothing — 'do I need a test for this?', 'what should I mock?', 'is this test actually proving anything?' — or when a suite is slow, flaky, or green-but-meaningless."
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-06
 ---
 
 # Testing Discipline
@@ -210,6 +210,38 @@ For scripted verification runs — the harness that launches the app and proves 
 ✅ "Suite: 620 tests, 4m10s, up from 400 / 1m20s; the new tests name 6 new
    unique mutations — the rest were merged per §12."
 ```
+
+## 13. Evaluating agents: grade the outcome, not the story
+
+**Grade the final state, not the transcript's claim and not the path
+taken.** The outcome is what exists when the trial ends — the reservation
+row, the merged diff, the file on disk. An agent that says "booked" with no
+row booked failed; an agent that reached the right state by an
+unanticipated route passed. Exact tool-call sequences are diagnostics to
+read when a trial fails, never the assertion.
+*Why: agents regularly find valid approaches the eval designer didn't
+anticipate, so path-grading punishes creativity and rewards mimicry;
+claim-grading is §10's dead test in agent form — it passes when nothing
+happened.*
+
+**Deterministic graders first, model graders where necessary, humans to
+calibrate.** If a check can be code (state diff, test suite, schema), it is
+code. A model judge is for what code cannot check, and it is itself a test
+that needs a witness: calibrate it against human labels on the task it
+grades before trusting its verdicts, and re-calibrate when the judge model
+or rubric changes — a changed judge is a changed test.
+*Why: an uncalibrated judge is an assertion nobody watched fail. Its
+agreement with humans is the only evidence its green means anything.*
+
+**Pick pass@k or pass^k by what a failure costs — and never report one
+trial as a score.** pass@k (at least one of k trials succeeds) fits work
+where a human or a test suite picks the best of several attempts. pass^k
+(all k trials succeed) fits work where every run ships: a merge, a sent
+message, a production action. State k and the trial count beside either
+number; a single run per task is a sample, not a measurement.
+*Why: the two metrics diverge as k grows — at a 75% per-trial success
+rate, pass^3 is ≈42% while pass@3 is ≈98%. Reporting the flattering one,
+or one trial, hides exactly the unreliability the eval exists to expose.*
 
 ---
 
