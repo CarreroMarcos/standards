@@ -39,7 +39,10 @@ for target in "$@"; do
     done < <(printf '%s\n' "$line" | hitgrep "$pat" || true)
     while IFS= read -r hit; do
       [ -z "$hit" ] && continue
-      case "$hit" in [A-Za-z_]*) ;; *) hit=${hit#?} ;; esac
+      # Strip the one-char prefix; loop, because in a C locale ${hit#?}
+      # removes one byte, and a multi-byte prefix (en dash) would leave
+      # stray continuation bytes in the reported name.
+      while case "$hit" in [A-Za-z_]*) false ;; *) true ;; esac; do hit=${hit#?}; done
       echo "$target:$lineno: outside-repo reference '$hit'"; fail=1
     done < <(printf '%s\n' "$line" | hitgrep "$ext_pat" || true)
     if printf '%s\n' "$line" | grep -qE '/tmp/'; then

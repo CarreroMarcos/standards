@@ -76,6 +76,8 @@ expect_output "refs bare-external strips ',' from SECRETS.md" "outside-repo refe
 expect 0 "check-refs source bare-external exempt" bash "$RV" "$FX/check-refs/source-bare-external.md"
 expect_no_output "refs source bare WORKFLOW.md not flagged" "WORKFLOW.md" bash "$RV" "$FX/check-refs/source-bare-external.md"
 expect_output "refs bare-external strips quote from WORKFLOW.md" "outside-repo reference 'WORKFLOW.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external strips en-dash from LOGGING.md (C locale)" "outside-repo reference 'LOGGING.md'" env LC_ALL=C bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs no-rg strips en-dash from LOGGING.md (C locale)" "outside-repo reference 'LOGGING.md'" norv env LC_ALL=C bash "$RV" "$FX/check-refs/bare-external.md"
 expect 0 "check-refs prefixed-external not flagged" bash "$RV" "$FX/check-refs/prefixed-external.md"
 expect_no_output "refs prefixed-external silent" "outside-repo reference" bash "$RV" "$FX/check-refs/prefixed-external.md"
 expect 0 "check-values clean"           bash "$VV" "$VM" "$FX/check-values/clean.md"
@@ -197,6 +199,30 @@ expect 0 "matrix first notes line wins" bash "$MX" "$FX/check-matrix/two-notes-l
 # Docs-consistency check (separate): the live HARNESS.md matrix must match
 # its own notes line. Fails on docs drift, not script bugs.
 expect 0 "docs: matrix totals match notes" bash "$MX" "$dir"/../HARNESS.md
+
+# Rules-file integrity gate (standards/RULES-FILE-INTEGRITY.md rule 1):
+# extract both grep -P patterns from the doc itself — never a copy here —
+# so a range typo in the doc fails this suite. Fixtures under
+# fixtures/rules-integrity/ carry exact invisible codepoints on purpose.
+RFI="$dir/../../standards/RULES-FILE-INTEGRITY.md"
+rfi_hard=$(sed -n '/grep -rqP "\[/{s/.*grep -rqP "//; s/" <rules-dir>.*//; p;}' "$RFI")
+rfi_guarded=$(sed -n '/grep -rqP "(?</{s/.*grep -rqP "//; s/" <rules-dir>.*//; p;}' "$RFI")
+rfi_gate() { # exit 0 pass, 1 flagged, 2 pattern extraction failed
+  [ -n "$rfi_hard" ] && [ -n "$rfi_guarded" ] || return 2
+  if LC_ALL=C.UTF-8 grep -qP "$rfi_hard" "$1"; then return 1; fi
+  if LC_ALL=C.UTF-8 grep -qP "$rfi_guarded" "$1"; then return 1; fi
+  return 0
+}
+expect 0 "rfi gate pass emoji variation selectors" rfi_gate "$FX/rules-integrity/pass-emoji-vs.md"
+expect 0 "rfi gate pass subdivision flag" rfi_gate "$FX/rules-integrity/pass-subdivision-flag.md"
+expect 0 "rfi gate pass Mongolian letter+FVS" rfi_gate "$FX/rules-integrity/pass-mongolian-fvs.md"
+expect 0 "rfi gate pass plain ASCII" rfi_gate "$FX/rules-integrity/pass-plain-ascii.md"
+expect 1 "rfi gate flags bare VS after ASCII" rfi_gate "$FX/rules-integrity/fail-bare-vs-ascii.md"
+expect 1 "rfi gate flags VS chained after FVS" rfi_gate "$FX/rules-integrity/fail-vs-after-fvs.md"
+expect 1 "rfi gate flags tag chars outside subdivision" rfi_gate "$FX/rules-integrity/fail-tag-outside-subdivision.md"
+expect 1 "rfi gate flags garbled subdivision tag" rfi_gate "$FX/rules-integrity/fail-garbled-subdivision.md"
+expect 1 "rfi gate flags FVS+VS bypass" rfi_gate "$FX/rules-integrity/fail-fvs-vs-bypass.md"
+expect 1 "rfi gate flags hard-class zero-width" rfi_gate "$FX/rules-integrity/fail-hard-zero-width.md"
 
 echo "test-lints: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
