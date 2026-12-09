@@ -235,6 +235,11 @@ expect 1 "rfi gate flags tag chars outside subdivision" rfi_gate "$FX/rules-inte
 expect 1 "rfi gate flags garbled subdivision tag" rfi_gate "$FX/rules-integrity/fail-garbled-subdivision.md"
 expect 1 "rfi gate flags FVS+VS bypass" rfi_gate "$FX/rules-integrity/fail-fvs-vs-bypass.md"
 expect 1 "rfi gate flags hard-class zero-width" rfi_gate "$FX/rules-integrity/fail-hard-zero-width.md"
+expect 1 "rfi gate flags FVS after Mongolian birga" rfi_gate "$FX/rules-integrity/fail-birga-fvs.md"
+expect 1 "rfi gate flags VS after Mongolian birga" rfi_gate "$FX/rules-integrity/fail-birga-vs.md"
+# Extraction-failure branch: empty patterns must exit 2, never pass.
+rfi_gate_no_patterns() { (rfi_hard=''; rfi_guarded=''; rfi_gate "$1"); }
+expect 2 "rfi gate extraction failure exits 2" rfi_gate_no_patterns "$FX/rules-integrity/pass-plain-ascii.md"
 
 echo "test-lints: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
