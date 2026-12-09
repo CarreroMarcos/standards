@@ -1,9 +1,9 @@
 ---
 title: Python Standard
-version: "1.12"
+version: "1.13"
 scope: "Python-specific coding rules for agents: tooling, style, readability, typing, async, errors, architecture, packaging, testing, runtimes, performance"
 consult_when: "When writing Python and reaching for the old habits — bare `except`, mutable defaults, sync calls in async code, 'just pip install it' — or when the code runs but a Python review would flag it."
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-09
 ---
 
 # Python Standard
@@ -250,6 +250,12 @@ Handle a narrow, named exception with a defined recovery. Surface a broad failur
 **Preserve the exception chain.** Use `raise DomainError(...) from err` so the original traceback remains available to the person debugging at 2 AM.
 
 **Exceptions carry structured data, not just text.** Follow the httpx pattern: a small hierarchy per domain (`HTTPError → RequestError → TimeoutException → ConnectTimeout`), with the relevant objects attached (`.request`, `.response`) — not just a message string. Callers catch at the precision they need (`except TimeoutException` for retry logic, `except HTTPError` for total failure), and structured attributes beat message-parsing. Put the object on the exception, not just text in the message.
+
+**Translate foreign exceptions at the boundary; keep the original attached.** When a driver or SDK raises its own exception types into your code, convert them once where they cross into your types that mirror the distinctions callers branch on, with the original on a structured attribute (`.orig`). Unrecognized foreign errors land in your generic wrapper. Why: catch sites bind to types you own, so swapping the dependency rewrites one translation table instead of every handler. *Bad:* `except psycopg.errors.UniqueViolation` scattered through services, each handler coupled to the driver. *Good:* `except IntegrityError` against your type, `err.orig` still reachable for driver-specific detail. Boundary: mirror only distinctions a handler actually branches on (the no-elaborate-hierarchy rule above still holds), and exceptions your own callbacks raise are not foreign — see the opt-out rule below.
+
+**A wrapping layer ships a wrap opt-out.** When your code executes user callbacks inside a boundary that wraps exceptions, give callback errors a marker (`class MyError(Exception, DontWrapMixin)`) that passes them through unwrapped, checked before the wrapping logic. Why: wrapping reclassifies — the caller's own validation error comes back as your operational failure, lands in their retry handler, and loses the type their `except` clause names. *Bad:* every exception out of the hook emerges as your generic wrapper type. *Good:* marked exceptions emerge as themselves; unmarked foreign errors still translate at the boundary. Boundary: the opt-out is for exceptions whose identity the raiser owns; unmarked dependency errors crossing the boundary still get translated (rule above).
+
+**Put the state consequence on the exception.** When a failure can poison a pooled or shared resource, carry that verdict as a typed flag on the error (`connection_invalidated: bool = False`), flipped by the layer that detected the failure. Why: the detector knows; the pool would otherwise re-classify the same failure a second time, and two classifications drift. *Bad:* the pool string-matches error messages to decide whether to discard a connection. *Good:* `if err.connection_invalidated: pool.discard(conn)`. Boundary: the default is the conservative state and the flip is explicit at the detection site — a flag nobody sets is a swallowed error wearing a type annotation. One-off resources with a single owner need no flag; the owner already knows.
 
 **Caller misuse gets its own branch, never the operational one.** httpx's stream errors (`StreamConsumed`, `StreamClosed`, `ResponseNotRead`, `RequestNotRead`) extend `RuntimeError`, not `HTTPError` — reading a stream twice is a bug in the caller's code, not a failure of the request — and `InvalidURL` and `CookieConflict` likewise sit outside `HTTPError`. Why: a catch-all `except HTTPError` retry loop must never swallow and retry a programming error. *Bad:* `except HTTPError: retry` silently re-running a twice-read stream. *Good:* the misuse error escapes the operational catch and fails loudly at the call site. Split protocol violations the same way — `LocalProtocolError` (we broke the contract) versus `RemoteProtocolError` (the peer did) — so the fix lands on the side that broke it. Boundary: a separate branch is not silence — convert misuse errors into a caller-facing message at the entrypoint; never retry them as if the network failed.
 
