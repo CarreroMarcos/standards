@@ -1,9 +1,9 @@
 ---
 title: Measurement
-version: "1.3"
+version: "1.4"
 scope: "Trusting numbers: benchmarks, performance measurements, eval results"
 consult_when: "Before trusting, reporting, or acting on a number you measured — a speedup, a regression, a throughput, a latency, or an eval result."
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-09
 ---
 
 # Measurement
@@ -110,7 +110,7 @@ measures.*
 **Keep the run count, the spread, and the limiter with the number — in the notes, a linked artifact, or the PR body.** Lead with the verdict: faster, slower, no measurable difference, or inconclusive.
 *Why: the number alone is not checkable. Run count, spread, and limiter are what let a second reader reproduce or falsify the claim — the measurement half of "verify, don't claim."*
 
-**Call the verdict inconclusive when you claim a difference but cannot name the limiter, when a side ran untuned, or when you could not check §4 and §7.** Name the gap — an inconclusive number is honest; a confident number without evidence is not.
+**Call the verdict inconclusive when you claim a difference but cannot name the limiter, when a side ran untuned, when you could not check §4 and §7, or when agentic-eval resource configuration is unmatched or undocumented (§8).** Name the gap — an inconclusive number is honest; a confident number without evidence is not.
 *Why: "inconclusive, limiter unknown" stops the number from being quoted as a result later. Doubt written down stays doubt; doubt omitted becomes fact.*
 
 ## 10. A number needs a budget to be a verdict
@@ -147,6 +147,7 @@ measures.*
 - [ ] The end-to-end share is stated next to any micro result (§6)
 - [ ] The work ran inside the timed region (§7)
 - [ ] Each alternative explanation ruled out with evidence (§8)
+- [ ] Agentic-eval resource configuration recorded and matched across sides, or no comparison claimed (§8)
 - [ ] The evidence travels with the number — run count, spread, limiter stated; verdict called inconclusive where §9's tripwires fire (§9)
 - [ ] The threshold was set before the measurement, and the budget has an owner and an over-budget rule (§10)
 - [ ] Compared benchmarks invoke the same boundary and produce the same tables (§11)

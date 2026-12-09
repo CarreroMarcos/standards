@@ -1,9 +1,9 @@
 ---
 title: Debugging Discipline
-version: "1.4"
+version: "1.5"
 scope: "Systematic debugging for agents: feedback loops, repro minimization, hypothesis testing, instrumentation, seam judgment, premise attacks when fixes keep failing, cleanup"
 consult_when: "When something is broken and you're tempted to theorize first — 'I think the bug is probably in…', 'let me just try changing…' — or when a debug session is spiraling and nothing is converging."
-last_reviewed: 2026-11-23
+last_reviewed: 2026-12-09
 ---
 
 # Debugging Discipline
@@ -159,7 +159,7 @@ Two stop rules: (1) stop fixing and re-examine the premise after the second fail
 **Delegate runtime investigation to a dedicated debug subagent — don't hand raw debugger primitives to the main agent.** Static retry (read, patch, re-run, repeat) is the agent's default loop and the weakest one. Debug2Fix (Garg & Huang, Microsoft, arXiv:2602.18571, Feb 2026) puts the interactive debugger behind a debug subagent: the main agent asks a natural-language question ("why does `calculateTax()` return 0.0 when the rate is 0.15?") with the failing test, the subagent drives JDB/PDB — breakpoints, stepping, variable inspection — and returns observed values, stack traces, and source locations. On GitBug-Java: GPT-5 60.2% → 73.1% (+21.8% relative), Claude Haiku 4.5 +15.9%, Claude Sonnet 4.5 +12.9%; weaker models with the subagent matched or exceeded stronger models without it.
 *Why: raw debugger primitives exposed to the main agent go unused — the paper's design premise is that the main agent will not orchestrate breakpoints itself. The subagent is the interface that makes runtime evidence reachable, and the evidence is what the fix is built on.*
 
-**Enforce investigation before patch: no file edit until the debug subagent has been called at least once on the failing case.** Debug2Fix's tool-limiting variant disables the main agent's edit tools until the first debug-subagent call.
+**Enforce investigation before patch on bugs that resist the §1 loop: no file edit until the debug subagent has been called at least once on the failing case.** Debug2Fix's tool-limiting variant disables the main agent's edit tools until the first debug-subagent call.
 *Why: given the choice, the agent patches first and investigates never — the enforcement is the workflow, not a suggestion. It is the runtime form of §1's "loop before theory."*
 
 **When static reading stalls, instrument and read the trace.** TraceCoder (ICSE 2026, arXiv:2602.06875) instruments the code with diagnostic probes, captures fine-grained runtime traces, and runs causal analysis on the traces to find the root cause — up to +34.43% relative Pass@1 over advanced baselines.

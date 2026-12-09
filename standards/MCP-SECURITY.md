@@ -1,9 +1,9 @@
 ---
 title: MCP Security Standard
-version: "2.5"
+version: "2.6"
 scope: Security rules for Model Context Protocol (MCP) servers
 consult_when: "When adding a new MCP server — 'connect this MCP', 'add this tool' — or auditing what your agent's tools can touch: server trust, tool definitions, credential handling."
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-09
 ---
 
 # MCP Security Standard
@@ -15,7 +15,7 @@ Selecting, configuring, and auditing MCP servers — the external tools (databas
 ## Sections
 
 - **Select servers you trust, and scope them** — approved list, least-privilege scope
-- **Audit tool definitions** — on install and after every update
+- **Audit tool definitions** — on install and on any change
 - **Approval is point-in-time: re-audit on every change** — fingerprint definitions; drift is a security event
 - **Descriptions are executable surface** — scan them; scope the tool surface per role; never co-locate low-trust with high-privilege
 - **Treat tool results as untrusted input** — results are data, not instructions

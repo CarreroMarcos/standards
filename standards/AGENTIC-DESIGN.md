@@ -1,9 +1,9 @@
 ---
 title: Agentic Design
-version: "1.8"
+version: "1.9"
 scope: "Designing agentic systems: autonomy justification, architecture simplicity, human control, evaluation"
 consult_when: "When about to give a system model-directed autonomy — 'let's make it an agent', 'the model can decide this', 'how many agents do we need' — or when setting autonomy boundaries and evaluation."
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-09
 ---
 
 # Agentic Design
@@ -154,7 +154,7 @@ For consequential loops, each stage writes a signed receipt — who acted, what 
 
 **Model confidence is not proof.** Retrieved text is not policy. Tool output is not automatically trusted simply because it came through a typed protocol.
 
-Audit tool definitions on install and after every update (MCP-SECURITY.md, "Audit tool definitions"): a compromised tool description can instruct the agent to re-emit secrets — runtime delimiting doesn't cover the description.
+Audit tool definitions on install and on any change (MCP-SECURITY.md, "Audit tool definitions"): a compromised tool description can instruct the agent to re-emit secrets — runtime delimiting doesn't cover the description.
 
 Where a decision depends on authoritative facts, resolve those facts from their authoritative source or through a contract that explicitly guarantees them.
 

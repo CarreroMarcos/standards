@@ -1,9 +1,9 @@
 ---
 title: Writing
-version: "1.4"
+version: "1.5"
 scope: "Prose the agent writes: docs, PR bodies, reports, comments"
 consult_when: "When writing anything a human reads — documentation, PR descriptions, reports, commit messages — and the draft feels like it could have come from any project."
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-09
 ---
 
 # Writing
@@ -171,7 +171,7 @@ Boundary: a generated inventory (from types/schema, regenerated in CI) is not pr
 *Why: appended accounts leave two contradictory truths on one page; the next reader (often an agent) picks one at random. History belongs to git and the PR record.*
 *Bad:* "Update: we no longer do X, see below" stacked above the original X paragraph, three times.
 *Good:* the paragraph now describes the current approach; the PR that changed it carries the why-now.
-Boundary: decision records (ADRs) are the exception by design — their history *is* the content, and superseding is recorded, not erased.
+Boundary: decision records (ADRs) and append-only decision logs are the exception by design — their history *is* the content, and superseding is recorded, not erased.
 
 **Place the reason at the scope it spans.** A local reason the code cannot show goes in a short nearby comment. Reasoning that crosses boundaries, or needs context code cannot carry, goes in an internal doc. Either way, link the relevant source instead of copying it. (pingdotgg/t3code `AGENTS.md:105`)
 *Why: a cross-boundary reason buried in one file's comment is invisible from the other side; a local quirk promoted to a doc page is a page nobody finds when it matters. Copying source into prose manufactures drift.*
