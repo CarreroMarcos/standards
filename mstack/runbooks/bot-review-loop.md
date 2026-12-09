@@ -36,8 +36,8 @@ A finding with no disposition keeps the loop open. A confident-stop without evid
 - `drive`: run the full loop now, reporting at each disposition round.
 - `background`: run the loop unattended; emit the Reply report on every exit-predicate state change.
 - `threads-only`: watch the PR thread for new canonical comments; take no other action. Runs step 1 only, then reports; exits when the latest canonical comment is reported — no triage, no dispositions.
-- `check`: single pass — poll once, triage once, report. Runs steps 1–2 only; skips steps 3–13 (`skip: single-pass mode runs no recheck loop`); exits on the triage report.
-- Steps 3–13 bind `drive` and `background` only. In those modes steps 6–13 are standing constraints, not a sequence after step 5: check the stale-review SHA (step 11) and one-babysitter (step 12) before step 2 triage, and hold the rest throughout.
+- `check`: single pass — poll once, triage once, report. Runs steps 1–2 only (11–12 checked before triage); skips steps 3–10, 13 (`skip: single-pass mode runs no recheck loop`); exits on the triage report.
+- Steps 3–10 and 13 bind `drive` and `background` only. Steps 11–12 are prerequisites of step 2 triage in every mode that triages (`drive`, `background`, `check`): check the stale-review SHA (step 11) and one-babysitter (step 12) before triaging. In `drive` and `background` modes steps 6–13 are standing constraints, not a sequence after step 5 — hold the rest throughout.
 
 ## Steps
 

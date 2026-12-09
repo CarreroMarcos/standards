@@ -1,6 +1,6 @@
 ---
 title: Rules-File Integrity
-version: "2.10"
+version: "2.11"
 scope: Integrity rules for AI assistant rules files (AGENTS.md, CLAUDE.md, etc.)
 consult_when: "When writing or modifying agent instruction files (AGENTS.md, CLAUDE.md, rules, skills) — 'it's just a formatting tweak', 'the bot's PR, just merge it'."
 last_reviewed: 2026-12-09
@@ -49,11 +49,19 @@ if [ ! -d "<rules-dir>" ] || [ ! -r "<rules-dir>" ]; then
   echo "ERROR: rules directory <rules-dir> is missing or unreadable — refusing to pass the gate"
   exit 1
 fi
-# Rule 1: zero-width chars, bidi controls, stray BOM, NBSP, private-use area,
-# word joiner, combining grapheme joiner, variation selectors (allowlist
-# emoji-presentation sequences in a production lint), tag characters
-if grep -rqP "[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}\x{2066}-\x{2069}\x{034F}\x{FE00}-\x{FE0F}\x{E000}-\x{F8FF}\x{E0001}\x{E0020}-\x{E007F}\x{F0000}-\x{10FFFF}\x{FEFF}\x{00A0}]" <rules-dir>; then
+# Rule 1, hard class: zero-width chars, bidi controls, stray BOM, NBSP,
+# private-use area, word joiner, combining grapheme joiner, language tag
+if grep -rqP "[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}\x{2066}-\x{2069}\x{034F}\x{E000}-\x{F8FF}\x{E0001}\x{F0000}-\x{10FFFF}\x{FEFF}\x{00A0}]" <rules-dir>; then
   echo "ERROR: Invisible or deceptive Unicode found in rules files — possible injection"
+  exit 1
+fi
+# Rule 1, guarded class: variation selectors and tag characters are
+# legitimate only inside emoji sequences — a selector after an emoji,
+# symbol, Mongolian, or keycap base (❤️, ⚠️, 1️⃣), tags only as a valid
+# subdivision-flag sequence after U+1F3F4. Anywhere else they are an
+# invisible channel and fail the gate.
+if grep -rqP "(?<![\x{00A9}\x{00AE}\x{1800}-\x{18AA}\x{203C}\x{2049}\x{2122}\x{2139}\x{2194}-\x{21AA}\x{231A}-\x{23FA}\x{24C2}\x{25AA}-\x{27BF}\x{2934}\x{2935}\x{2B00}-\x{2BFF}\x{3030}\x{303D}\x{3297}\x{3299}\x{1F000}-\x{1FAFF}#*0-9])[\x{FE00}-\x{FE0F}]|(?<![\x{1F3F4}\x{E0020}-\x{E007E}])[\x{E0020}-\x{E007F}]|\x{1F3F4}(?!\x{E0067}\x{E0062}(?:\x{E0065}\x{E006E}\x{E0067}|\x{E0073}\x{E0063}\x{E0074}|\x{E0077}\x{E006C}\x{E0073})\x{E007F})[\x{E0020}-\x{E007F}]" <rules-dir>; then
+  echo "ERROR: Variation selector or tag character outside an emoji sequence in rules files — possible injection"
   exit 1
 fi
 # Rule 3: guardrail-bypass phrases (this document holds the denylist
