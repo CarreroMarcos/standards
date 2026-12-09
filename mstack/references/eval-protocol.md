@@ -18,8 +18,10 @@ Then the artifact itself passes five audits:
    sense means the steps don't either.
 2. **Hedge grep.** Run `rg -i '\b(should|generally|consider|try to|where possible|unless)\b'` — every hit is either inside a quoted rationalization, inside this step's own pattern line, or a bug. Fix the bugs.
 3. **`check-values.sh` clean.** `bash scripts/check-values.sh values.md
-   <file>` exits 0. Every magic number is a named entry in `values.md`;
-   markdown references it by name, never inline.
+   <file>` exits 0. Every digit+unit magic number is a named entry in
+   `values.md` (the lint's enforced subset); other numerals are declared
+   or allowlisted there by prose convention. Markdown references values
+   by name, never inline.
 4. **`check-refs.sh` clean.** `bash scripts/check-refs.sh <file>` exits 0.
    Nothing references outside `mstack/`.
 5. **Contradiction pass.** List the artifact's normative statements: every

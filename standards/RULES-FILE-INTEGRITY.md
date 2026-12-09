@@ -1,9 +1,9 @@
 ---
 title: Rules-File Integrity
-version: "2.9"
+version: "2.10"
 scope: Integrity rules for AI assistant rules files (AGENTS.md, CLAUDE.md, etc.)
 consult_when: "When writing or modifying agent instruction files (AGENTS.md, CLAUDE.md, rules, skills) — 'it's just a formatting tweak', 'the bot's PR, just merge it'."
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-09
 ---
 
 # Rules-File Integrity
@@ -49,8 +49,10 @@ if [ ! -d "<rules-dir>" ] || [ ! -r "<rules-dir>" ]; then
   echo "ERROR: rules directory <rules-dir> is missing or unreadable — refusing to pass the gate"
   exit 1
 fi
-# Rule 1: zero-width chars, bidi controls, stray BOM, NBSP, private-use area
-if grep -rqP "[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}\x{E000}-\x{F8FF}\x{F0000}-\x{10FFFF}\x{FEFF}\x{00A0}]" <rules-dir>; then
+# Rule 1: zero-width chars, bidi controls, stray BOM, NBSP, private-use area,
+# word joiner, combining grapheme joiner, variation selectors (allowlist
+# emoji-presentation sequences in a production lint), tag characters
+if grep -rqP "[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}\x{2066}-\x{2069}\x{034F}\x{FE00}-\x{FE0F}\x{E000}-\x{F8FF}\x{E0001}\x{E0020}-\x{E007F}\x{F0000}-\x{10FFFF}\x{FEFF}\x{00A0}]" <rules-dir>; then
   echo "ERROR: Invisible or deceptive Unicode found in rules files — possible injection"
   exit 1
 fi

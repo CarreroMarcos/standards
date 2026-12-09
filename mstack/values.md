@@ -5,8 +5,10 @@ skills, and the hub reference values **by name** (`per
 values.md#mars-law.interval`) and never inline a literal. The only
 literals allowed are structural ones listed under `## Allowlist`.
 
-Enforcement: `scripts/check-values.sh` fails any file that uses a
-magic-looking number not declared here. Values not yet pinned are marked
+Enforcement: `scripts/check-values.sh` fails any file that uses an
+undeclared digit+unit literal (seconds/minutes/rounds/retries/times/x)
+not declared or allowlisted here. Other numerals are governed by the
+prose rule above, not the lint — declare or allowlist them here anyway. Values not yet pinned are marked
 `TBD (set when the runbook that owns it is written)` — the lint tolerates
 explicit TBD markers.
 
@@ -122,3 +124,7 @@ each carries its reason so the list stays honest.
 - the version string (e.g. "v0.0.1") — the version string, not a measurement.
 - "3 times" — small fixed procedural counts in prose, not tuned thresholds.
 - "30 min" — Claude Code Monitor's per-arm cap, an external product limit cited in HARNESS.md; not an mstack tunable.
+- "2+ reviewers" / "More than 5 Act Ons" — interrogate's consensus and filter thresholds, stated in the skill; prose-governed, outside the digit+unit lint.
+- "3–5" trigger-shaped prompts — skill-authoring-run's probe count; prose-governed.
+- "128 bits" — deep-work resume-token entropy floor; prose-governed.
+- "top 3–5" — verify-app's starting feature count; prose-governed.

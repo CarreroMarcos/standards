@@ -1,6 +1,6 @@
 ---
 title: Debugging Discipline
-version: "1.5"
+version: "1.6"
 scope: "Systematic debugging for agents: feedback loops, repro minimization, hypothesis testing, instrumentation, seam judgment, premise attacks when fixes keep failing, cleanup"
 consult_when: "When something is broken and you're tempted to theorize first — 'I think the bug is probably in…', 'let me just try changing…' — or when a debug session is spiraling and nothing is converging."
 last_reviewed: 2026-12-09
@@ -165,7 +165,7 @@ Two stop rules: (1) stop fixing and re-examine the premise after the second fail
 **When static reading stalls, instrument and read the trace.** TraceCoder (ICSE 2026, arXiv:2602.06875) instruments the code with diagnostic probes, captures fine-grained runtime traces, and runs causal analysis on the traces to find the root cause — up to +34.43% relative Pass@1 over advanced baselines.
 *Why: the trace is the loop's evidence in a form reading cannot produce — the values the code actually held, in the order it actually held them. A hypothesis the trace contradicts is dead in one run instead of three patches.*
 
-*Boundary: the subagent is for bugs that resist the §1 loop — a failing test with an obvious one-line cause does not earn a full debug session. Spend the investigation where the loop hasn't converged.*
+*Boundary: the subagent is for bugs that resist the §1 loop — a failing test with an obvious one-line cause does not earn a full debug session. Spend the investigation where the loop hasn't converged. If no debug subagent is available, record the unavailability, run the §5 instrumented trace as the main agent, and disclose both; the edit ban lifts after that trace.*
 
 ---
 

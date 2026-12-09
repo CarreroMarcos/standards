@@ -40,7 +40,7 @@ A skill that "mostly works" is not a pass. A kill without written reasons is not
 10. Run the eval protocol's two stages: Stage 1 (trigger-probe execution at no fewer than `values.md#eval.run-floor` interleaved runs, plus the five audits — gated at step 5, re-run green on the final text); Stage 2 (one real low-stakes run of the skill). Both stages green, or the skill never ships.
 11. **Unmasked verify before any pass claim.** The pass verdict rests on the real state — actual probe outputs, actual audit results — never the author's summary of them.
 12. **Byte-identical copies for portable skills.** The workspace source and the repo copy stay byte-identical. Drift between the two is a defect in the run, not in the skill. When the run may not write the repo, or none exists yet, the copy is deferred, not skipped: byte-identity binds at ship, and the deferral is recorded in the Reply under Assumptions.
-13. **Never edit a skill mid-task.** When the skill is broken, stop this run and give it its own fix PR. Editing the skill to make the run pass falsifies the run.
+13. **Never edit a skill once eval begins (steps 5+).** Draft edits in steps 3–4 are the GREEN/REFACTOR work itself. From step 5 on, when the skill is broken, stop this run and give it its own fix PR. Editing the skill to make the run pass falsifies the run.
 
 ## Reply:
 

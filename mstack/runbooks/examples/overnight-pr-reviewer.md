@@ -25,7 +25,7 @@ Spec → implement → bot-review → gate, per unit. Implement the smallest cha
 
 ## Repo policy
 
-- **Deploy tags (`tf-*`):** never pushed without the author's explicit approval — pushing one auto-applies the infrastructure change.
+- **Deploy tags (`tf-*`):** pushed only by the author, after his explicit approval — the orchestrator never pushes them; pushing one auto-applies the infrastructure change.
 - **Issue tracker:** a projection of the run's task list. The task list is the source of truth — never hand-edit the tracker; when they disagree, fix the projection.
 - **Destructive scope:** state the deletion scope explicitly and wait for the author before any deletion.
 

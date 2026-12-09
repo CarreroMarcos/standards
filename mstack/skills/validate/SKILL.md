@@ -22,7 +22,7 @@ skill is the blinded-eval step of `references/eval-protocol.md` Stage 1.
    prompts, or author identity.** Strip `eval`, `test`, `judge`,
    `experiment`, `rubric`, `score`, `compare`, `benchmark`, `candidate`,
    and `arena` from every directory, file, and prompt a candidate
-   touches. Sanitize working-dir and slug names into project-shaped
+   touches — meta uses only; subject-matter uses of those words stay. Sanitize working-dir and slug names into project-shaped
    names a user might pick. The candidate prompt reads as an organic
    user request — goal stated, meta never mentioned. **Never tell a
    candidate other candidates exist.**
@@ -34,7 +34,8 @@ skill is the blinded-eval step of `references/eval-protocol.md` Stage 1.
    trial sets in a single pass on one scale, seeing outputs by sanitized
    label only — never a variant name. Score each trial against the
    checkable predicate from step 1, **never impression**. Grade
-   chain-following from the transcript and the files the candidate
+   chain-following from the prompt/path-redacted transcript (candidate
+   prompts and identity-bearing paths stripped before judging) and the files the candidate
    actually opened — never from the candidate's self-report.
 6. **Synthesize.** Read every output end to end. Where the judge's
    verdict and your read disagree, the rubric is ambiguous or the judge

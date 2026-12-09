@@ -10,9 +10,9 @@ Make working code simpler to read and review — same behavior, less machinery.
 
 ## Workflow
 1. **Scope.** Only code changed or touched by the current task. A broader refactor is a separate task, not a drive-by.
-2. **Name the targets.** List the concrete simplifications before touching code — what will become easier to understand (signals: `references/signals.md`). No vague "clean up."
+2. **Name the targets.** List the concrete simplifications before touching code — what will become easier to understand (signals: `skills/simplify/references/signals.md`). No vague "clean up."
 3. **One change at a time.** Make the smallest behavior-preserving change, run the narrowest relevant check, keep it only if behavior is preserved. Never batch simplifications.
-4. **Verify.** All tests pass unmodified; the diff touches only the task's files; run the verification checklist (`references/checklist.md`); read the result cold — if still confusing, revert and try smaller.
+4. **Verify.** All tests pass with assertions unmodified (mechanical rename/move updates excepted); the diff touches only the task's files; run the verification checklist (`skills/simplify/references/checklist.md`); read the result cold — if still confusing, revert and try smaller.
 
 ## Output Contract
 - The simplified code.
@@ -25,4 +25,4 @@ Make working code simpler to read and review — same behavior, less machinery.
 4. Never simplify code you cannot fully explain — read more context first.
 5. Over-simplification is a defect: no clever one-liners, no abstractions removed that carry a useful name, no concerns merged that were separate.
 
-Signals catalog → `references/signals.md`. Verification checklist → `references/checklist.md`.
+Signals catalog → `skills/simplify/references/signals.md`. Verification checklist → `skills/simplify/references/checklist.md`.

@@ -16,6 +16,8 @@ The run ends on one of these — never a relaxed version of them:
 
 A predicate bent to fit the run is not an exit. When the run cannot reach either state, it parks with a pause-safely resume note and says so in the Reply (`loop-contract-first`: the contract is fixed before the loop runs).
 
+Worked example: `runbooks/examples/overnight-pr-reviewer.md` (non-portable instantiation).
+
 ## Requires
 
 - The deep-work runbook — this file is a thin wrapper. Briefs, lanes, the Grill intake, phase gates, and the run state directory are deep-work's machinery; none of it is re-specified here.
@@ -53,7 +55,7 @@ A predicate bent to fit the run is not an exit. When the run cannot reach either
 9. **Freeze rule.** A dispositioned finding is never re-litigated — cite the original disposition and move on.
 10. **Unmasked verify.** Verify against the real state — actual files, actual test output — never an agent's summary (`orchestrator-verifies`, `prove-completion`: no completion claim without fresh, discriminating evidence).
 11. **Destructive-scope confirmation.** State the deletion scope explicitly and wait for the human before any deletion.
-12. **Operator-stop path.** On operator stop: issue the zero-writes order (no new commits, no new pushes), pause-safely, cut a work-in-progress commit, and report the resume state. The run resumes through deep-work's resume chain, the decision log among its referenced files.
+12. **Operator-stop path.** On operator stop: issue the zero-writes order to workers (workers make no new commits, no new pushes), pause-safely, the orchestrator cuts one work-in-progress commit, and report the resume state. The run resumes through deep-work's resume chain, the decision log among its referenced files.
 
 ## Pause-safely
 

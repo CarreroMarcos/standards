@@ -115,7 +115,7 @@ Every rule whose violation breaks the skill gets the wrong form and the right fo
 Keep SKILL.md short.
 
 # ✅ Pair — the failure is visible
-**Keep SKILL.md under 500 words; detail lives in `references/`.**
+**Keep SKILL.md ≤ 500 words; detail lives in `references/`.**
 Bad: a 900-word SKILL.md the agent skims and half-follows.
 Good: a 400-word core with the schema linked from `references/`.
 ```
@@ -129,7 +129,7 @@ A mechanistic why, one line, directly after the rule: what breaks, or what was m
 Write short skills, because brevity is a virtue.
 
 # ✅ Mechanistic why
-**Keep SKILL.md under 500 words.**
+**Keep SKILL.md ≤ 500 words.**
 Why: this file loads on every trigger — every token competes with the conversation.
 ```
 
@@ -156,10 +156,11 @@ The last line of the skill directs action, never summarizes. A recap at the end 
 - Discipline failure (agent knows the rule, skips it under pressure) → prohibition + rationalization table + red flags.
 - Omission failure (agent drops a required element) → structural slot in a template.
 - Overtriggering (agent loops or over-explores) → strip `CRITICAL`/ALL-CAPS; rewrite as a calm imperative + mechanistic *why*.
+- Conditional → its own rule on an observable predicate.
 
 ## Connector credentials
 
-Collecting a provider credential is `credentials.request_api_access` — a sequenced flow with external dependencies, not a file you write. Once connected, scaffold — don't start from empty. Use your runtime's connector-skill generator — ask the runtime where it lives.
+Collecting a provider credential is `credentials.request_api_access` — a sequenced flow with external dependencies, not a file you write. Once connected, scaffold — don't start from empty. Use your runtime's connector-skill generator — ask the runtime where it lives. No scaffold available → stop and report; do not hand-write auth.
 
 It writes a `SKILL.md` whose Tooling and Auth sections already carry the credential mechanics: which helper to import, where the value goes, allowed hosts, how to replace a dead credential. Write the CLIs into the `bin/` it creates; leave those two sections as generated.
 *Why: hand-written auth drifts from the real flow. The scaffold can't.*
@@ -182,7 +183,7 @@ Long endpoint catalogs, full schema dumps, repeated auth snippets, tutorials, ba
 - Helpers own their mechanics — no duplicated protocol in prose?
 - Always-load flag (`includeInPrompt` in frontmatter `metadata`, or your runtime's equivalent) unset by default? Exception: set it only when the skill must load into every conversation.
 - `wc -w SKILL.md` within budget (≤ 500)?
-- Wording: hedge grep on the draft's rule sentences — `should|generally|consider|try to|where possible|unless` in a rule sentence is a bug. Procedure: skip fenced blocks and quoted terms; grep bold leads and imperative line-starts only.
+- Wording: hedge grep on the draft's rule sentences — `should|generally|consider|try to|where possible|unless` in a rule sentence is a bug. Procedure: zero hits on rules outside code/quotes; skip fenced blocks and quoted terms.
 - Wording: bold-skeleton test — read only the bold text; if the argument doesn't survive, the markers are wrong?
 - Wording: close test — the last line directs action, not summary?
 

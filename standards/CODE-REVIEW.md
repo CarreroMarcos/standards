@@ -1,9 +1,9 @@
 ---
 title: Code Review Standard
-version: "2.19"
+version: "2.20"
 scope: How to run code reviews, including AI-assisted review
 consult_when: "When reviewing a diff — yours, a bot's, or another agent's — especially when tempted to skim because 'the tests pass' or 'it's just a small diff'."
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-09
 ---
 
 # Code Review Standard
@@ -33,7 +33,7 @@ Scale the ceremony to the diff (§10) — a rename doesn't earn an opposition re
 
 ## 1. Coverage
 
-**Cover every change for five domains:** Security, Correctness, Maintainability, Testing, and Architecture Drift — changes that contradict established patterns in the project or introduce abstractions not established elsewhere in the project. Security means the corpus's rules — lethal trifecta, Rule of Two (TRUST-CLASSIFICATION.md, Rule 7), secret-handling rules (SECRETS.md) — not just generic checks.
+**Cover every change for five domains:** Security, Correctness, Maintainability, Testing, and Architecture Drift — changes that contradict established patterns in the project or introduce abstractions not established elsewhere in the project. Security means the corpus's rules — lethal trifecta, Rule of Two (AGENTIC-SAFETY.md), delegation-is-intersection (TRUST-CLASSIFICATION.md, Rule 7), secret-handling rules (SECRETS.md) — not just generic checks.
 
 **Ask the reversibility question on every architecture-shaping review: "If this turns out wrong in a month, how hard is the rollback?"** Call out one-way doors explicitly — a change whose reversal is a rewrite gets named as one, with the recovery or forward-fix path stated. (PatrickJS/awesome-cursorrules `rules/pr-review-cursorrules-prompt-file.mdc:74`)
 
@@ -272,7 +272,7 @@ A Testing assessment that reports "suite passes" without having established that
 - A completion claim presented as verified with no command and no output behind it
 - An absence or attribution claim stated without the scope actually searched, as the command
 - No Opposition review (where the tier requires one)
-- Repo mutation during review without explicit user request
+- Repo mutation during review without explicit user request, except temporary guard/planted-defect mutation reverted and verified clean (TESTING.md)
 
 ## 9. Remediation
 

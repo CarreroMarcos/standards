@@ -12,7 +12,7 @@ Make working code simpler to read and review — same behavior, less machinery.
 1. **Scope.** Only code changed or touched by the current task. A broader refactor is a separate task, not a drive-by.
 2. **Name the targets.** List the concrete simplifications before touching code — what will become easier to understand (signals: `references/signals.md`). No vague "clean up."
 3. **One change at a time.** Make the smallest behavior-preserving change, run the narrowest relevant check, keep it only if behavior is preserved. Never batch simplifications.
-4. **Verify.** All tests pass unmodified; the diff touches only the task's files; run the verification checklist (`references/checklist.md`); read the result cold — if still confusing, revert and try smaller.
+4. **Verify.** All tests pass with assertions unmodified (mechanical rename/move updates excepted); the diff touches only the task's files; run the verification checklist (`references/checklist.md`); read the result cold — if still confusing, revert and try smaller.
 
 ## Output Contract
 - The simplified code.

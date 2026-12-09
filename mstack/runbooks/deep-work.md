@@ -14,11 +14,14 @@ adversarial gate has passed or its residual risk is recorded and accepted, and
 the state directory is tombstoned. A lane no one verified is not done — it is
 open, no matter what its worker reported.
 
+Worked example: `runbooks/examples/deep-work-fix-import-cycle.md`.
+
 ## Requires
 
 - A harness that can spawn subagents (`HARNESS.md` §1 translates the verbs below). When the harness cannot, the no-subagent degradation rule applies — the run still works, with roles played as separate passes.
 - `values.md` for every tunable below — no inline numbers.
 - `principles-distilled.md` for the steering vocabulary.
+- For test-writing lanes only: the external `standards/TESTING.md` §4, §9, §12 — declared dependency, loaded by those lanes; other lanes never reference outside `mstack/`.
 
 ## Inputs
 
@@ -151,7 +154,7 @@ Before dispatching any lane, answer all seven. A lane dispatched without a Grill
 
 ## Dispatch
 
-1. Brief one lane per worker with the lane brief template — goal, scope, context, standards to read (the files and sections the lane must load before starting — TESTING.md §4, §9, §12 for a test-writing lane), acceptance, the exact verification, timebox, forbidden actions, report shape (with the output path), standing rules. A brief with a blank field — or an internal contradiction, two statements that cannot both hold — goes back for a rewrite. **Briefs name behaviors and a maximum test count, never test names** — a brief that enumerates tests pre-decides the suite's size, and the fixer implements the list literally (TESTING.md §12).
+1. Brief one lane per worker with the lane brief template — goal, scope, context, standards to read (the files and sections the lane must load before starting — `standards/TESTING.md` §4, §9, §12 for a test-writing lane), acceptance, the exact verification, timebox, forbidden actions, report shape (with the output path), standing rules. A brief with a blank field — or an internal contradiction, two statements that cannot both hold — goes back for a rewrite. **Briefs name behaviors and a maximum test count, never test names** — a brief that enumerates tests pre-decides the suite's size, and the fixer implements the list literally (`standards/TESTING.md` §12).
 2. **Pilot before fan-out.** Run one lane through the whole path first when the brief shape is novel. When the pilot stalls on an unclear field, fix the brief — never the worker.
 3. Probe worker liveness on a cadence tighter than the lane's timebox. A worker with no output and no state change across a full probe window is dead: kill it and respawn fresh with the same brief — never inherit a dead session's confusion. On continued silence after respawn, narrow the scope before the next attempt. Record every probe verdict as a per-lane status line in `state.md` — one slot per lane, current verdict only, overwritten in place (running / silent / dead), never a log. On resume, a lane with a dispatch record and no completion record is dead — the resumer does not consult anyone's narrative about it. When there is no probe window — dispatch blocks until the worker returns, or the lane runs as a same-context pass under the no-subagent degradation — the probe degrades to an artifact check: on return, read the output path named in the lane's brief; an empty output or a missing artifact is the dead-worker signal, and the respawn rules above apply unchanged.
 4. Retry by mode, never by hope: stall → probe, respawn with the same brief, then narrow on continued silence; flake → exactly one fresh attempt, then the failure is real; conflict → pause and report, never force through. A finding already dispositioned is never re-litigated.
@@ -160,9 +163,9 @@ Before dispatching any lane, answer all seven. A lane dispatched without a Grill
 
 ## Lane completion
 
-A lane is complete only when the orchestrator re-reads the artifact from disk and finds its first line — and that first line IS the lane's one-line conclusion. Reading the worker's report is not completion; reading the artifact is (`prove-completion`: no completion claim without fresh evidence). A dead lane's output is completed by nobody: on resume the resumer records only what the checks showed, on the run's verification and gate artifacts, marked resumed-by <context> — the resumer verifies, never authors the lane's output.
+A lane is complete only when the orchestrator re-reads the lane's named report artifact (the brief's output path) from disk and finds its first line — and that first line IS the lane's one-line conclusion. Fixer diffs and check output carry no first-line requirement; the report artifact does. Reading the worker's report is not completion; reading the artifact is (`prove-completion`: no completion claim without fresh evidence). A dead lane's output is completed by nobody: on resume the resumer records only what the checks showed, on the run's verification and gate artifacts, marked resumed-by <context> — the resumer verifies, never authors the lane's output.
 
-**Fixer output contract** — every fixer report carries all three, in order:
+**Fixer output contract** — the report artifact's first line is its one-line conclusion; every fixer report then carries all three, in order:
 
 - `<summary>` — what was done, in two sentences or fewer.
 - `<changes>` — file: description, one per changed file.
@@ -177,7 +180,7 @@ A gate is mandatory after each phase. The gate prompt carries: the phase goal, t
 - The grounding gate's record pins the run's expected end-state as a literal falsifiable expectation — exit 0, or exit 1 with exactly these findings, or the done-check's literal equivalent — and every later gate and the final verdict check against that pin. A pin that narrows or contradicts the operator's done-check goes back to the operator — a gate decision re-scopes the run only within the done-check's frame. Changing the pin is a new gate decision, never a quiet edit.
 - At most `values.md#deep-work.gate-rereview-budget` re-reviews per gate. Re-review only when remediation materially changes the reviewed decision — never to reopen accepted, unchanged, or resolved concerns.
 - Budget exhausted → record the remaining risk in `state.md` and ask the operator: accept the risk, change the scope, or authorize one exceptional additional review. The gate never auto-passes on an empty budget. The operator's call is pinned in `state.md` and executed, never re-litigated (`recorded-decisions`).
-- **Suite uniqueness is checked at the gate** (TESTING.md §12): for every test added this phase, name the mutation it kills that no other test kills. A test with no unique mutation is merged into its neighbor or deleted before the gate closes — never deferred to a later cleanup.
+- **Suite uniqueness is checked at the gate** (`standards/TESTING.md` §12): for every test added this phase, name the mutation it kills that no other test kills. A test with no unique mutation is merged into its neighbor or deleted before the gate closes — never deferred to a later cleanup.
 
 ## The adversarial gate
 

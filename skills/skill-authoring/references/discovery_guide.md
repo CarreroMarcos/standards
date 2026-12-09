@@ -32,9 +32,9 @@ Targets — verify with `wc -w`:
 
 | Skill | Budget |
 |---|---|
-| Getting-started workflows | < 150 words each |
-| Frequently-loaded skills | < 200 words total |
-| Other skills | < 500 words |
+| Getting-started workflows | ≤ 150 words each |
+| Frequently-loaded skills | ≤ 200 words total |
+| Other skills | ≤ 500 words |
 
 Techniques: move flag-level detail to tool `--help`; cross-reference instead of repeating (never force-load a reference — link it by name); compress examples to the smallest runnable form; delete anything obvious from the command itself or covered by a referenced skill.
 *Why: this SKILL.md loads on every trigger. Every token competes with the conversation.*
