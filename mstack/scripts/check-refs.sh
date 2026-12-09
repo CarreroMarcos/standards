@@ -3,7 +3,10 @@
 #
 # Usage: check-refs.sh <target>...
 # Fails (exit 1, file:line) on: ../, ~/, /home/, /root/, bare repo blob
-# URLs (github.com/<org>/<repo>/blob/). A /tmp/ line passes only when it
+# URLs (github.com/<org>/<repo>/blob/), and bare external standards doc
+# names (TESTING.md, CODE-QUALITY.md, …) not path-qualified — a declared
+# external dependency is written standards/TESTING.md, never bare.
+# A /tmp/ line passes only when it
 # explicitly mentions scratch. Lines starting with `source:` are provenance
 # metadata: they pass only when free of any relative path (../).
 set -u
@@ -17,6 +20,7 @@ else
 fi
 
 pat='\.\./|~/|/home/|/root/|github\.com/[^/[:space:]]+/[^/[:space:]]+/blob/'
+ext_pat='(^|[^A-Za-z0-9_/.-])(ENGINEERING_PRINCIPLES|ARCHITECTURE|CODE-QUALITY|CODE-REVIEW|TESTING|WORKFLOW|DEV-LOOP|DEBUGGING|LOGGING|MEASUREMENT|MCP-SECURITY|AGENTIC-DESIGN|AGENTIC-SAFETY|TRUST-CLASSIFICATION|RULES-FILE-INTEGRITY|SECRETS|SUPPLY-CHAIN|RUNBOOKS|WRITING|PYTHON|TYPED-LANGUAGES|TYPESCRIPT)\.md\b'
 
 fail=0
 for target in "$@"; do
@@ -33,6 +37,14 @@ for target in "$@"; do
       [ -z "$hit" ] && continue
       echo "$target:$lineno: outside-repo reference '$hit'"; fail=1
     done < <(printf '%s\n' "$line" | hitgrep "$pat" || true)
+    while IFS= read -r hit; do
+      [ -z "$hit" ] && continue
+      # Strip the one-char prefix; loop, because in a C locale ${hit#?}
+      # removes one byte, and a multi-byte prefix (en dash) would leave
+      # stray continuation bytes in the reported name.
+      while case "$hit" in [A-Za-z_]*) false ;; *) true ;; esac; do hit=${hit#?}; done
+      echo "$target:$lineno: outside-repo reference '$hit'"; fail=1
+    done < <(printf '%s\n' "$line" | hitgrep "$ext_pat" || true)
     if printf '%s\n' "$line" | grep -qE '/tmp/'; then
       scratch_ok=1
       while IFS= read -r p; do

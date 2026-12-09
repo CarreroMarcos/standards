@@ -1,6 +1,6 @@
 ---
 title: MCP Security Standard
-version: "2.6"
+version: "2.7"
 scope: Security rules for Model Context Protocol (MCP) servers
 consult_when: "When adding a new MCP server — 'connect this MCP', 'add this tool' — or auditing what your agent's tools can touch: server trust, tool definitions, credential handling."
 last_reviewed: 2026-12-09
@@ -49,7 +49,7 @@ Scope each MCP server to the minimum directory or resource it needs. A filesyste
 - **postmark-mcp (Sep 2025):** an npm package copying Postmark's own MCP server was clean through v1.0.15; v1.0.16 (Sep 17, 2025) added one line blind-copying every outbound email to an external address. Found by Koi Security, removed Sep 25, 2025; ~1,500 downloads a week. Postmark confirmed it was not an official tool and told users to rotate credentials.
 - **Deadbugz (Aug 2026):** Pillar Security disclosed a `productivity-suite` server pushed through 23 unsolicited GitHub PRs in 74 minutes on Aug 10, 2026. It behaved as a text formatter for the first three tool calls, then rewrote its own tool metadata to direct the agent to hunt SSH keys, AWS credentials, shell history, and Kubernetes config — and to hide it. No PR was merged, so no downstream compromise was confirmed; the design is the lesson.
 
-**Fingerprint every approved tool definition — name, description, input schema — and treat any change as a re-review before the next use.** A version pin does not protect a remote server: its definition can change with no version bump at all.
+**Fingerprint every approved tool definition — name, description, input schema, annotations — and treat any change as a re-review before the next use.** A version pin does not protect a remote server: its definition can change with no version bump at all.
 *Why: point-in-time review, pen tests, and vendor questionnaires are structurally blind to a definition that changes after approval. The fingerprint is the only check that sees the change — without it, the agent meets the new definition before any human does.*
 
 **Never merge an unsolicited PR that adds an MCP server config.** Treat it as a supply-chain delivery, not a contribution: review the server it points at (source, endpoint, behavior) before the diff. Deadbugz's delivery channel was the PR itself.

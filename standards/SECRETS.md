@@ -1,9 +1,9 @@
 ---
 title: SECRETS.md — Ephemeral by Default
-version: "2.7"
+version: "2.8"
 scope: "Secrets management: storage, rotation, agent exposure"
 consult_when: "When handling credentials, API keys, or tokens — storing, passing, logging, or reviewing code that touches them. Especially when an agent is about to touch credentials: 'the agent needs the key just for this run'."
-last_reviewed: 2026-11-02
+last_reviewed: 2026-12-09
 ---
 
 # SECRETS.md — Ephemeral by Default
@@ -40,7 +40,7 @@ Treat every agent session as a potential read of your environment:
 ## Never commit a secret (hard boundary)
 
 - No `.env`, `*.pem`, `*.key`, `id_rsa`, `credentials.json`, or cloud-provider credential files.
-- `.gitignore` blocks `.env*`, `*.pem`, `*.key`, `id_*`, `credentials*`.
+- `.gitignore` blocks `.env*`, `*.pem`, `*.key`, `id_*`, `credentials*`, with ordered negations after them: `!.env.example`, `!id_*.pub`.
 - Pre-commit hooks scan staged content for secret patterns (AWS access keys, Slack tokens, high-entropy strings).
 
 ## Scan outputs, not just commits

@@ -66,6 +66,22 @@ expect 1 "check-refs violation"         bash "$RV" "$FX/check-refs/violation.md"
 expect 0 "check-refs tmp-scratch pass"  bash "$RV" "$FX/check-refs/tmp-scratch.md"
 expect 1 "check-refs tmp-bare flagged"  bash "$RV" "$FX/check-refs/tmp-bare.md"
 expect 1 "check-refs source-violation"  bash "$RV" "$FX/check-refs/source-violation.md"
+expect 1 "check-refs bare-external"      bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external flags TESTING.md" "outside-repo reference 'TESTING.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external flags MCP-SECURITY.md" "outside-repo reference 'MCP-SECURITY.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external flags RULES-FILE-INTEGRITY.md" "outside-repo reference 'RULES-FILE-INTEGRITY.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external flags CODE-QUALITY.md" "outside-repo reference 'CODE-QUALITY.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external strips '(' from DEBUGGING.md" "outside-repo reference 'DEBUGGING.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external strips ',' from SECRETS.md" "outside-repo reference 'SECRETS.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect 0 "check-refs source bare-external exempt" bash "$RV" "$FX/check-refs/source-bare-external.md"
+expect_no_output "refs source bare WORKFLOW.md not flagged" "WORKFLOW.md" bash "$RV" "$FX/check-refs/source-bare-external.md"
+expect_output "refs bare-external strips quote from WORKFLOW.md" "outside-repo reference 'WORKFLOW.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external strips en-dash from LOGGING.md (C locale)" "outside-repo reference 'LOGGING.md'" env LC_ALL=C bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs no-rg strips en-dash from LOGGING.md (C locale)" "outside-repo reference 'LOGGING.md'" norv env LC_ALL=C bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external strips en-dash from LOGGING.md (default locale)" "outside-repo reference 'LOGGING.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs no-rg strips en-dash from LOGGING.md (default locale)" "outside-repo reference 'LOGGING.md'" norv bash "$RV" "$FX/check-refs/bare-external.md"
+expect 0 "check-refs prefixed-external not flagged" bash "$RV" "$FX/check-refs/prefixed-external.md"
+expect_no_output "refs prefixed-external silent" "outside-repo reference" bash "$RV" "$FX/check-refs/prefixed-external.md"
 expect 0 "check-values clean"           bash "$VV" "$VM" "$FX/check-values/clean.md"
 expect 0 "check-values allowlisted"     bash "$VV" "$VM" "$FX/check-values/allowlisted.md"
 expect 1 "check-values violation"       bash "$VV" "$VM" "$FX/check-values/violation.md"
@@ -94,6 +110,13 @@ expect 0 "check-refs no-rg tmp-scratch" norv bash "$RV" "$FX/check-refs/tmp-scra
 expect 1 "check-refs no-rg tmp-bare"   norv bash "$RV" "$FX/check-refs/tmp-bare.md"
 expect 1 "check-refs no-rg tmp-mixed"   norv bash "$RV" "$FX/check-refs/tmp-mixed.md"
 expect 1 "check-refs no-rg src-violation" norv bash "$RV" "$FX/check-refs/source-violation.md"
+expect_output "refs no-rg bare-external flags MCP-SECURITY.md" "outside-repo reference 'MCP-SECURITY.md'" norv bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs no-rg bare-external strips '(' from DEBUGGING.md" "outside-repo reference 'DEBUGGING.md'" norv bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs no-rg bare-external strips ',' from SECRETS.md" "outside-repo reference 'SECRETS.md'" norv bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs no-rg bare-external strips quote from WORKFLOW.md" "outside-repo reference 'WORKFLOW.md'" norv bash "$RV" "$FX/check-refs/bare-external.md"
+expect 0 "check-refs no-rg prefixed-external" norv bash "$RV" "$FX/check-refs/prefixed-external.md"
+expect_no_output "refs no-rg prefixed-external silent" "outside-repo reference" norv bash "$RV" "$FX/check-refs/prefixed-external.md"
+expect 0 "check-refs no-rg source bare-external" norv bash "$RV" "$FX/check-refs/source-bare-external.md"
 expect 1 "check-values no-rg unknown-ref" norv bash "$VV" "$VM" "$FX/check-values/unknown-ref.md"
 expect 0 "check-values no-rg allowlisted" norv bash "$VV" "$VM" "$FX/check-values/allowlisted.md"
 expect 1 "check-values cofire"          bash "$VV" "$VM" "$FX/check-values/cofire.md"
@@ -178,6 +201,45 @@ expect 0 "matrix first notes line wins" bash "$MX" "$FX/check-matrix/two-notes-l
 # Docs-consistency check (separate): the live HARNESS.md matrix must match
 # its own notes line. Fails on docs drift, not script bugs.
 expect 0 "docs: matrix totals match notes" bash "$MX" "$dir"/../HARNESS.md
+
+# Rules-file integrity gate (standards/RULES-FILE-INTEGRITY.md rule 1):
+# extract both grep -P patterns from the doc itself — never a copy here —
+# so a range typo in the doc fails this suite. Fixtures under
+# fixtures/rules-integrity/ carry exact invisible codepoints on purpose.
+RFI="$dir/../../standards/RULES-FILE-INTEGRITY.md"
+rfi_hard=$(sed -n '/grep -rqP "\[/{s/.*grep -rqP "//; s/" <rules-dir>.*//; p;}' "$RFI")
+rfi_guarded=$(sed -n '/grep -rqP "(?</{s/.*grep -rqP "//; s/" <rules-dir>.*//; p;}' "$RFI")
+# Fingerprint guard: extraction drift (an earlier matching line, a reformat)
+# must fail loudly here instead of silently testing the wrong regex, and the
+# extracted patterns are validated before any is executed as PCRE.
+rfi_fingerprint() {
+  case "$rfi_hard" in *'\x{200B}'*'\x{2060}'*) ;; *) return 1 ;; esac
+  case "$rfi_guarded" in '(?<!'*'\x{FE00}'*) ;; *) return 1 ;; esac
+  [ "${#rfi_hard}" -ge 50 ] && [ "${#rfi_hard}" -le 2000 ] &&
+    [ "${#rfi_guarded}" -ge 50 ] && [ "${#rfi_guarded}" -le 2000 ]
+}
+expect 0 "rfi gate extraction fingerprints" rfi_fingerprint
+rfi_gate() { # exit 0 pass, 1 flagged, 2 pattern extraction failed
+  [ -n "$rfi_hard" ] && [ -n "$rfi_guarded" ] || return 2
+  if LC_ALL=C.UTF-8 grep -qP "$rfi_hard" "$1"; then return 1; fi
+  if LC_ALL=C.UTF-8 grep -qP "$rfi_guarded" "$1"; then return 1; fi
+  return 0
+}
+expect 0 "rfi gate pass emoji variation selectors" rfi_gate "$FX/rules-integrity/pass-emoji-vs.md"
+expect 0 "rfi gate pass subdivision flag" rfi_gate "$FX/rules-integrity/pass-subdivision-flag.md"
+expect 0 "rfi gate pass Mongolian letter+FVS" rfi_gate "$FX/rules-integrity/pass-mongolian-fvs.md"
+expect 0 "rfi gate pass plain ASCII" rfi_gate "$FX/rules-integrity/pass-plain-ascii.md"
+expect 1 "rfi gate flags bare VS after ASCII" rfi_gate "$FX/rules-integrity/fail-bare-vs-ascii.md"
+expect 1 "rfi gate flags VS chained after FVS" rfi_gate "$FX/rules-integrity/fail-vs-after-fvs.md"
+expect 1 "rfi gate flags tag chars outside subdivision" rfi_gate "$FX/rules-integrity/fail-tag-outside-subdivision.md"
+expect 1 "rfi gate flags garbled subdivision tag" rfi_gate "$FX/rules-integrity/fail-garbled-subdivision.md"
+expect 1 "rfi gate flags FVS+VS bypass" rfi_gate "$FX/rules-integrity/fail-fvs-vs-bypass.md"
+expect 1 "rfi gate flags hard-class zero-width" rfi_gate "$FX/rules-integrity/fail-hard-zero-width.md"
+expect 1 "rfi gate flags FVS after Mongolian birga" rfi_gate "$FX/rules-integrity/fail-birga-fvs.md"
+expect 1 "rfi gate flags VS after Mongolian birga" rfi_gate "$FX/rules-integrity/fail-birga-vs.md"
+# Extraction-failure branch: empty patterns must exit 2, never pass.
+rfi_gate_no_patterns() { (rfi_hard=''; rfi_guarded=''; rfi_gate "$1"); }
+expect 2 "rfi gate extraction failure exits 2" rfi_gate_no_patterns "$FX/rules-integrity/pass-plain-ascii.md"
 
 echo "test-lints: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

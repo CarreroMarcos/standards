@@ -301,8 +301,8 @@ one artifact write, plus run-state writes (the recorded baseline).
 
 ## 5. Push abstraction
 
-The contract: work lands on a dated branch, commits are pushed, a PR
-opens against the default branch. The operator never pushes to the
+The contract, for runs that ship through this push binding: work lands on a dated branch, commits are pushed, a PR
+opens against the default branch. No-push runbooks and existing-branch loops (bot-review-loop) never invoke it. The operator never pushes to the
 default branch directly. The harness binding is the piece that performs
 this — the runbooks name the contract, never the tool.
 

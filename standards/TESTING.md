@@ -1,9 +1,9 @@
 ---
 title: Testing Discipline
-version: "1.6"
+version: "1.7"
 scope: "Test creation for agents: what to measure, seam agreement, when tests are required, anti-cheating, cost placement, suppression guards, mocking design, test shape, red-first discipline, dead-test detection, suite redundancy, verification runs, evaluating agents"
 consult_when: "When writing tests and tempted to test everything or nothing — 'do I need a test for this?', 'what should I mock?', 'is this test actually proving anything?' — or when a suite is slow, flaky, or green-but-meaningless."
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-09
 ---
 
 # Testing Discipline
@@ -126,7 +126,7 @@ This file owns test *creation discipline*. The philosophy, procedures, and gates
    behavior before the implementation changed.
 ```
 
-**Prove a new suite is a witness by planting a bug it must catch.** When a migration (or a new suite replacing an old one) claims parity, plant a small defect in an end state the old suite asserts and run both suites: both must fail at the step that checks the planted state. Only the old suite fails: the old suite was weaker than believed — record it. Only the new suite fails: the port lost an assertion, so it is not done. Neither fails: pick another bug. Revert the planted defect in the same session.
+**Prove a new suite is a witness by planting a bug it must catch.** When a migration (or a new suite replacing an old one) claims parity, plant a small defect in an end state the old suite asserts and run both suites: both must fail at the step that checks the planted state. Only the old suite fails: the port lost an assertion, so it is not done. Only the new suite fails: the old suite was weaker than believed — record it. Neither fails: pick another bug. Revert the planted defect in the same session.
 - Why: a green new suite proves nothing on its own — it may pass because it checks less. A planted defect is the red-first proof for the suite itself: the suite demonstrated it observes the broken behavior, so its green afterward means the behavior holds, not that the checks were thinned.
 - Bad: the port is green on day one and ships as "proven" — nobody ever saw it fail. Good: both suites fail on the planted wrong total at the step that checks it; the defect is reverted and the diff is empty.
 - Boundary: the planted defect goes into a file with no uncommitted changes, is reverted before the session ends, and the revert is verified empty — a planted bug left behind is a real bug. A failure before the step that checks the planted state is not a catch. (e2e-inc/e2e `skills/migrate-to-e2e/SKILL.md:286-300`)
@@ -229,7 +229,9 @@ calibrate.** If a check can be code (state diff, test suite, schema), it is
 code. A model judge is for what code cannot check, and it is itself a test
 that needs a witness: calibrate it against human labels on the task it
 grades before trusting its verdicts, and re-calibrate when the judge model
-or rubric changes — a changed judge is a changed test.
+or rubric changes — a changed judge is a changed test. Pre-register the
+local label count and agreement/error bar before calibrating; below the
+bar, judge verdicts are advisory/inconclusive, not trusted.
 *Why: an uncalibrated judge is an assertion nobody watched fail. Its
 agreement with humans is the only evidence its green means anything.*
 
@@ -256,3 +258,4 @@ or one trial, hides exactly the unreliability the eval exists to expose.*
 - [ ] No dead-test shape — it would fail if every import returned nothing (§10)
 - [ ] No other kept test asserts the same thing — it names a unique mutation or was merged (§12)
 - [ ] Verification runs: drove the real user path; dry-run's skips observed, not assumed; proof survives cleanup (§11)
+- [ ] Agent evals: final state graded, deterministic grader first, judge calibrated, k and trial count stated (§13)

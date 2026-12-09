@@ -1,9 +1,9 @@
 ---
 title: Supply Chain Security
-version: "2.10"
+version: "2.11"
 scope: "Supply chain security: dependencies, provenance, SBOM"
 consult_when: "When adding, upgrading, or reviewing a dependency, package, skill, or any third-party code — 'it's just a patch bump', 'the model recommended this package'."
-last_reviewed: 2026-10-11
+last_reviewed: 2026-12-09
 ---
 
 # Supply Chain Security
@@ -64,7 +64,7 @@ For a package name the agent is introducing: if it does not resolve on the offic
 
 Check age and download history before first use — and gate new *versions* of familiar packages the same way. A fresh release of a trusted name is a new artifact; the version you approved last month says nothing about this one. A package registered yesterday with no dependents is not the same risk as an established one.
 
-**Default gate: 14 days since release with download history that predates this release** — steady downloads across prior releases, not a day-one spike (a sharp, sustained uptick in downloads on a fresh release is itself a signal — the 2026 worm wave rode exactly that shape). Newer than the default needs explicit human approval with a stated reason (security fix, blocked feature), recorded in the dependency-change commit. "Explicit human approval" = a PR approval, a recorded decision, or a pre-registered policy covering the case (e.g. "critical CVE fixes are pre-approved") — the agent never self-approves. The number is a default, not a law — the human overrides it, never the agent alone.
+**Default gate: 14 days since release with download history that predates this release** — steady downloads across prior releases, not a day-one spike (a sharp, sustained uptick in downloads on a fresh release is itself a signal — the 2026 worm wave rode exactly that shape). Newer than the default needs explicit human approval with a stated reason (security fix, blocked feature), recorded in the dependency-change commit. "Explicit human approval" = a PR approval, a recorded *human* decision, or a pre-registered policy covering the case (e.g. "critical CVE fixes are pre-approved") — the agent never self-approves. The number is a default, not a law — the human overrides it, never the agent alone.
 
 ## Treat the model as a supply-chain artifact
 
@@ -132,7 +132,7 @@ Eval corpora and ground-truth sets are the measuring stick every gate reads. Tre
 
 ## The agent never adds a dependency on its own
 
-- New dependencies require explicit human approval — a PR approval, a recorded decision, or a pre-registered policy covering the case. The agent proposes with evidence; it never self-approves. "Do not install new dependencies without approval" belongs in the agent's guardrails.
+- New dependencies require explicit human approval — a PR approval, a recorded *human* decision, or a pre-registered policy covering the case. An agent-recorded decision does not satisfy this gate absent pre-registered policy. The agent proposes with evidence; it never self-approves. "Do not install new dependencies without approval" belongs in the agent's guardrails.
 - Dependency changes land as separate commits with a human-readable justification — what the package is, alternatives considered, what the lockfile diff shows. The agent prepares this evidence; it never approves its own addition.
 - Put manifests and lockfiles under CODEOWNERS so the right eyes see every change. Pin manifests for large/eval artifacts (pointer + sha256 + provenance) get the same treatment — they are the trust root for the evidence the gates score.
 

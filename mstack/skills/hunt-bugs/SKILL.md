@@ -18,8 +18,8 @@ Find real bugs hiding in working code — every finding proven, none speculative
 - Findings: file:line + bug class + concrete trigger + severity (wrong behavior, crash, security, data loss).
 - Non-findings: bug classes examined and declared clean, one line each.
 - No fix code unless asked — findings first; fixes are a separate task.
-- Disposition: every open finding ends `fixed` / `dismissed-with-reason` / `frozen`, with the reason recorded.
-- Keep a trigger that takes the form of a failing test as a regression test (via `tdd`) — proof that evaporates with the session is not proof.
+- Disposition: every finding ends `open — awaiting separate fix task` / `dismissed-with-reason`, with the reason recorded. `fixed` is recorded only by the separate fix task that closes it, as a post-hunt handoff — the hunt itself never fixes.
+- Keep a trigger that takes the form of a failing test as a regression test (via `tdd`), routed through that separate fix task — proof that evaporates with the session is not proof.
 
 ## Operating Rules
 1. No speculative findings. If you cannot name the input or trace that triggers it, it is not a bug report.

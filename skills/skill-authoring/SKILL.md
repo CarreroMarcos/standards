@@ -48,7 +48,7 @@ description: "Use when executing implementation plans with independent tasks" # 
 - **Bold marks the rule;** plain text explains.
 - **Realistic bad/good pair** beside load-bearing rules.
 - **One-line mechanistic why** after each rule.
-- **Match form to failure:** shape → recipe; discipline → prohibition + rationalization table + red flags; overtriggering → calm imperative + *why*.
+- **Match form to failure:** shape → recipe; discipline → prohibition + rationalization table + red flags; overtriggering → calm imperative + *why*; conditional → own rule on observable predicate.
 - **Close with next action,** never a summary.
 
 ### 5. Deploy
@@ -63,7 +63,7 @@ description: "Use when executing implementation plans with independent tasks" # 
 ## Operating Rules
 
 1. **Preserve runtime mechanics.** Keep commands, paths, auth real; never invent binaries/endpoints.
-2. **Scaffold connector auth.** Generate Tooling/Auth from runtime scaffold; never hand-write it.
+2. **Scaffold connector auth.** Generate Tooling/Auth from runtime scaffold; never hand-write it. No scaffold available → stop and report; do not hand-write auth.
 3. **Compile Python helpers.** Run `python3 -m py_compile` on `bin/*.py` before reporting success.
 
 **Start now:** Name the job, run fresh-context RED baseline, draft `SKILL.md` after watching it fail.

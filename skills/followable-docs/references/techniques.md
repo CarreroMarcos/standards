@@ -4,7 +4,7 @@ Distilled from a forensic analysis of a production agent-skills library (14 skil
 
 **Evidence tiers:** Tier 1 = controlled wording A/B tests (the library authors' self-reported evals — not independently replicated). Tier 2 = observed across the whole corpus. Tier 3 = strong but situational. Technique counts are analyst measurements — re-grep before citing as fact. Full honesty notes at the end of this file.
 
-**Ordering coupling:** `SKILL.md` Step 4 applies these techniques in a fixed sequence (T5 → T9 → T6 → T2 → T7 → T8 → T3 → T12 → T13 → T10). If you renumber, reorder, or remove techniques here, update that list in the same change.
+**Ordering coupling:** `SKILL.md` Step 4 applies these techniques in a fixed sequence (T5 → T9 → T6 → T2 → T7 → T8 → T3 → T12 → T13 → T10). If you reorder or remove techniques here, update that list in the same change.
 
 **Dec 2026 frontier calibration:** Frontier models (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon) take aggressive formatting literally and overtrigger on stacked `CRITICAL`/`MUST`/ALL-CAPS. Apply T6 and T17 with restraint: prefer calm imperatives + mechanistic *why* (T8), move mechanical checks to linters/hooks, and isolate untrusted data in XML tags (`references/architecture.md`).
 

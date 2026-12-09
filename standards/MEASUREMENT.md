@@ -1,6 +1,6 @@
 ---
 title: Measurement
-version: "1.4"
+version: "1.5"
 scope: "Trusting numbers: benchmarks, performance measurements, eval results"
 consult_when: "Before trusting, reporting, or acting on a number you measured — a speedup, a regression, a throughput, a latency, or an eval result."
 last_reviewed: 2026-12-09
@@ -143,7 +143,7 @@ measures.*
 - [ ] Every side ran production-tuned, or no winner is claimed (§2)
 - [ ] The number survives the limits arithmetic (§3)
 - [ ] Errors counted, outputs verified correct (§4)
-- [ ] ≥5 runs per side, alternating, median and range reported (§5)
+- [ ] ≥5 runs per side, alternating, median and range reported (§5) (or a labeled one-run ballpark per §5)
 - [ ] The end-to-end share is stated next to any micro result (§6)
 - [ ] The work ran inside the timed region (§7)
 - [ ] Each alternative explanation ruled out with evidence (§8)

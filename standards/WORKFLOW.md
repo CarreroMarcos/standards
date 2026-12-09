@@ -1,9 +1,9 @@
 ---
 title: Workflow Standard
-version: "3.11"
+version: "3.12"
 scope: The seven-phase development workflow
 consult_when: "When starting or planning a unit of work, from idea through clean commit — especially when tempted to skip straight to code ('I already know what to build')."
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-09
 ---
 
 # Workflow Standard
@@ -17,14 +17,15 @@ Portable feature-development discipline — seven phases (brainstorm → spec �
 - **Phase 1 — Brainstorm** — approaches and trade-offs before code; when to skip
 - **Phase 2 — Spec** — the validated design doc
 - **Phase 3 — Plan** — the implementation plan
-- **Phase 3.5 — Independent Plan Review** — adversarial plan check (advisory)
 - **Recorded decisions** — decisions on framed questions; executed, not re-litigated
+- **Phase 3.5 — Independent Plan Review** — adversarial plan check (advisory)
 - **Phase 4 — Implement (TDD)** — test-first implementation
 - **Phase 5 — Simplify** — the simplification pass
 - **Phase 6 — Security Review** — the security gate
 - **Phase 7 — Commit** — changelog, deprecation, commit discipline
 - **Migrating a system** — parallel-run migration: parity, workarounds, progress file
 - **Release** — gating, tagging, failure recovery, and artifact verification
+- **Rerunnable artifacts** — non-trivial work ships the tool that proves it
 - **Handoff** — passing work between agents
 
 ## Phase 1 — Brainstorm
@@ -101,7 +102,7 @@ Boundary: a later-phase check that *changes* a build decision (an accessibility 
 
 **A pinned decision is executed, not re-litigated.** Reopening one is itself a decision — it needs a new framed question and a new log entry, not a quiet reinterpretation mid-task.
 
-**Unattended mode.** When operating unattended, phase approvals are replaced by recorded decisions + the loop contract's blast-radius limits: proceed, record what you decided and why, let the human veto async. "Explicit human approval" = PR approval, recorded decision, or pre-registered policy covering the case — the agent never self-approves. (ENGINEERING_PRINCIPLES.md §8 "prefer proceeding to asking" is the tiebreaker when the loop contract is silent.)
+**Unattended mode.** When operating unattended, phase approvals are replaced by recorded decisions + the loop contract's blast-radius limits: proceed, record what you decided and why, let the human veto async. "Explicit human approval" = PR approval, recorded *human* decision, or pre-registered policy covering the case — the agent never self-approves, and an agent-recorded decision does not satisfy a human gate absent pre-registered policy. (ENGINEERING_PRINCIPLES.md §8 "prefer proceeding to asking" is the tiebreaker when the loop contract is silent.)
 
 **The decision log is append-only — supersede, never edit.** A wrong or outdated decision gets a new entry that supersedes it; the old entry stays. The log is the source of truth for why the design is what it is — a reviewer reading it a month later follows the reasoning trail, not the polished outcome.
 
@@ -118,7 +119,7 @@ Boundary: a later-phase check that *changes* a build decision (an accessibility 
 
 ## Phase 3.5 — Independent Plan Review (advisory — not one of the seven counted phases)
 
-**Between Plan and Implement: an advisory review, not a gate.** Self-review shares the author's blind spots; an independent check finds what it can't.
+**Between Plan and Implement: an advisory review; blocking findings gate.** Self-review shares the author's blind spots; an independent check finds what it can't.
 
 - Dispatch a fresh agent with no authorship context, on a capable model
 - It verifies the plan against its spec and the actual current repo state
@@ -161,7 +162,7 @@ For each task in the plan:
     4. Run it — verify it passes
     5. Commit
 
-Never *keep* implementation that no failing test covers — explore freely in scratch files; nothing lands without its test.
+Never *keep* implementation that no failing test covers — explore freely in scratch files; nothing lands without its test. This binds non-trivial behavior with a practical test path; trivial changes and no-practical-path cases follow `TESTING.md`'s exemptions.
 
 **Eval-shaped work (prompt changes, corpus re-runs) uses a different cycle.** The gate already failed — that is the failing test. Change the prompt, re-run the corpus, compare gate verdicts before/after, commit as one unit. One prompt iteration + one corpus re-run = one logical unit; per-test commits only make sense when the test cycle is seconds, not tens of minutes. Name the train/hold-out split the reported numbers came from — iterate against one split, confirm on the hold-out (e.g. frozen traps), and record which split each number belongs to.
 
@@ -184,7 +185,7 @@ Boundary: when callers genuinely need different behavior, that's the signal to s
 
 - Why: heavy validation is slow, and agents love theater — a green full-suite run on a typo fix proves patience, not correctness.
 - Bad: full typecheck across the repo for a comment edit. Good: the one targeted test for the changed behavior, then stop.
-- Boundary: floor first — the targeted test for the changed behavior always runs; "lighter" never means "none". When CI or review will catch the rest anyway, lighter local validation is correct — not lazy.
+- Boundary: floor first — the targeted test for the changed behavior always runs; "lighter" never means "none" for non-trivial behavior with a practical test path (`TESTING.md` exemptions apply otherwise). When CI or review will catch the rest anyway, lighter local validation is correct — not lazy.
 
 **Test design:**
 
@@ -205,7 +206,7 @@ Boundary: when callers genuinely need different behavior, that's the signal to s
 
 ## Phase 6 — Security Review
 
-**Scan the diff against these patterns:**
+**Scan the diff against this minimum pattern list — it is not exhaustive:**
 
 | Severity | Patterns |
 |----------|----------|
@@ -215,6 +216,7 @@ Boundary: when callers genuinely need different behavior, that's the signal to s
 | `[HIGH]` | Model output or external content published to a public surface without redaction (CI logs routinely contain leaked secrets) |
 | `[MEDIUM]` | XSS, exposed error details, unsafe eval/exec |
 | `[LOW]` | Patterns safe now but risky under future changes |
+| graded by effect | Any other security-relevant pattern the rows above don't name (insecure randomness, timing-unsafe comparison, path traversal) — grade severity by effect, not by absence from this table |
 
 The two `[HIGH]` LLM rows are the injection vocabulary from `AGENTIC-SAFETY.md` — use its defenses (delimit untrusted regions as data-only, banner model output, redact before publish), not just this table's scan.
 

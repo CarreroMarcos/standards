@@ -28,11 +28,11 @@ Give the goal and a checkable finish condition. Leave out the how and your theor
 
 ## Dependencies
 
-Runbooks and skills are standalone unless noted. The one real dependency: `overnight-orchestrator.md` delegates its delegation machinery to `deep-work.md` — read deep-work first when running or editing the orchestrator. The hub routes to runbooks; it doesn't execute them.
+Runbooks and skills are standalone unless noted. Two real dependencies: `overnight-orchestrator.md` delegates its delegation machinery to `deep-work.md` — read deep-work first when running or editing the orchestrator; and `deep-work.md` test-writing lanes load the external `standards/TESTING.md` (§4, §9, §12), declared in its Requires. The hub routes to runbooks; it doesn't execute them.
 
 ## Install
 
-Copy the `mstack/` folder into the target repo. Nothing references outside the folder — a copied folder works standalone. Automating distribution comes later.
+Copy the `mstack/` folder into the target repo. Nothing references outside the folder except deep-work's declared `standards/TESTING.md` dependency for test-writing lanes — a copied folder works standalone apart from that lane type. Automating distribution comes later.
 
 ## Versioning
 

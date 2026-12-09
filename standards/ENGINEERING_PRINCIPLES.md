@@ -1,8 +1,8 @@
 ---
 title: Engineering Principles
-version: "1.15"
+version: "1.16"
 scope: Core engineering principles and practices
-last_reviewed: 2026-10-08
+last_reviewed: 2026-12-09
 consult_when: "When making a judgment call no specific standard covers — 'the rules point both ways', 'this feels over-engineered but I can't say why', 'which principle wins here'."
 ---
 
@@ -591,7 +591,7 @@ The full workflow is for work with at least one of these properties:
 - It changes persisted state, a schema, consistency semantics, or a migration path.
 - It changes a critical flow's reliability or failure behavior.
 - It touches authentication, authorization, secrets, trust boundaries, or privileged operations.
-- The agent takes actions beyond read-only analysis, or the change expands what an agent may do.
+- The change expands what an agent may do.
 - It is irreversible or expensive to reverse.
 - The requirement is genuinely ambiguous — reasonable engineers would build materially different systems from the description.
 

@@ -1,6 +1,6 @@
 ---
 title: Python Standard
-version: "1.14"
+version: "1.15"
 scope: "Python-specific coding rules for agents: tooling, style, readability, typing, async, errors, architecture, packaging, testing, runtimes, performance"
 consult_when: "When writing Python and reaching for the old habits — bare `except`, mutable defaults, sync calls in async code, 'just pip install it' — or when the code runs but a Python review would flag it."
 last_reviewed: 2026-12-09
@@ -343,7 +343,7 @@ Classify the project by checking whether other projects import it as a dependenc
 
 - **Threads are for I/O, processes are for CPU.** The GIL means threads don't parallelize Python bytecode — `to_thread` around CPU-bound Python work just moves the blockage. CPU-bound work goes to `ProcessPoolExecutor` or off-process. Free-threaded builds (3.13t+) are opt-in with real trade-offs: single-threaded slowdowns, extensions that silently re-enable the GIL, and now-real races on operations like `x += 1`. Track it; don't adopt it as the default.
 - **asyncio is not obsolete next to threads** — different niche. Async for many concurrent I/O waits in one process; threads for blocking libraries with no async API; processes for CPU.
-- **Comprehensions read better than loops, to a point.** Two levels of nesting max — beyond that it's a puzzle, not code. Generators for pipelines: don't materialize a list you're only going to iterate once.
+- **Comprehensions read better than loops, to a point.** One `for` with one `if` max — beyond that it's a puzzle, not code. Generators for pipelines: don't materialize a list you're only going to iterate once.
 - **Lazy logging.** A filtered-out log call is nearly free, but the *formatting* isn't — never f-string at the call site.
 
 ```python
@@ -438,7 +438,7 @@ class Greeter:
 def greet(name, greeting): return f"{greeting}, {name}!"
 ```
 
-**Lambda means "throwaway", not "clever".** `lambda` is for tiny anonymous functions passed as arguments — `key=` sorts, one-expression callbacks. A function whose name the reader will ever need to find gets a `def` and a real name. Multi-line logic, default-arg binding tricks, and nested lambdas are always a `def`.
+**Lambda means "throwaway", not "clever".** `lambda` is for tiny anonymous functions passed as arguments — `key=` sorts, one-expression callbacks. A function whose name the reader will ever need to find gets a `def` and a real name. Multi-line logic, default-arg binding tricks other than loop-capture binding (§6), and nested lambdas are always a `def`.
 
 **Don't build taxonomies; subclass only for code reuse.** Never model real-world categories (`Dog(Animal)`) — the day you need `RobotDog`, the tree breaks. Python is protocol-oriented: duck typing and dunders outlive nominal hierarchies. Composition survives requirement changes; deep hierarchies hide behavior across ancestors. Never subclass builtins to change their behavior — `dict.update` won't call your overridden `__setitem__` (C-level methods bypass it silently). Compose or wrap instead.
 
