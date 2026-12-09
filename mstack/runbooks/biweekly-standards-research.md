@@ -35,7 +35,7 @@ A run that researched and reported nothing is not a run. Silence is not an outco
 5. **Capture lessons with the `reflect` skill.** Mine the run's Accepted / Rejected / Backlog. Backlog entries feed the next run's theme list.
 6. **Open the dated branch + PR** via the harness push binding — **never direct to main**. **Standards PRs merge only on the operator's explicit word, executed by the orchestrator on that word.** Async-veto revisions ride the same PR: the orchestrator revises it and re-runs the bot-review loop (step 7) before merge.
 7. **Drive the bot-review loop to a clean stop.** Address or disposition every finding; **the freeze rule holds — never re-litigate a dispositioned finding.**
-8. **Update the checklist.** The mined-source and delta records ride the dated PR as proposed; finalize shipped/rejected status after merge, recorded in the REPORT (a follow-up PR if the checklist file itself must change — never direct to main). Update `references/distillation-record.json` the same way on shipped changes — the runbook maintains it, creating it on first use.
+8. **Update the checklist.** The mined-source and delta records ride the dated PR as proposed; after merge the orchestrator finalizes shipped/rejected status, recorded in the REPORT (a follow-up PR if the checklist file itself must change — never direct to main, and that follow-up PR itself merges only on the operator's explicit word). Update `references/distillation-record.json` the same way on shipped changes — the runbook maintains it, creating it on first use.
 
 **A no-change run still reports.** Research performed, sources checked, nothing worth shipping — that is a REPORT line, not an empty run.
 

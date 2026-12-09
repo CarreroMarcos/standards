@@ -1,6 +1,6 @@
 ---
 title: Dev Loop — the agentic build loop, as operated
-version: "2.6"
+version: "2.7"
 scope: Runbook for the agentic build loop (PR reviewer dev loop)
 consult_when: "When running the ticket → implement → verify → review → gate → merge loop — especially when tempted to treat a bot verdict or green CI as the merge decision."
 last_reviewed: 2026-12-09
@@ -183,7 +183,9 @@ gate carries two lines: `Introduced by` (the change that caused it) and
 `Missed because` (one value from this closed kebab-case list — `no-test`,
 `weak-assertion`, `hold-out-gap`, `fake-diverged`, `nondeterministic`,
 `integration-gap`, `spec-wrong`, `review-missed`). Dual cause: record
-the proximate gate failure as the value; note the second cause in prose.
+the proximate gate failure as the value; the second cause goes on its own
+separate line/field (`Second cause:` prose) — the structured `Missed because`
+value stays a single enum token, never a compound.
 No lines, no
 merge. Periodically aggregate the `Missed because` values; the largest
 class becomes a proposed gate/check change — a check, not a reminder. Pre-2.4 records: normalize underscores/spaces to kebab-case before aggregating.
