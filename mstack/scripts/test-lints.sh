@@ -78,6 +78,8 @@ expect_no_output "refs source bare WORKFLOW.md not flagged" "WORKFLOW.md" bash "
 expect_output "refs bare-external strips quote from WORKFLOW.md" "outside-repo reference 'WORKFLOW.md'" bash "$RV" "$FX/check-refs/bare-external.md"
 expect_output "refs bare-external strips en-dash from LOGGING.md (C locale)" "outside-repo reference 'LOGGING.md'" env LC_ALL=C bash "$RV" "$FX/check-refs/bare-external.md"
 expect_output "refs no-rg strips en-dash from LOGGING.md (C locale)" "outside-repo reference 'LOGGING.md'" norv env LC_ALL=C bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs bare-external strips en-dash from LOGGING.md (default locale)" "outside-repo reference 'LOGGING.md'" bash "$RV" "$FX/check-refs/bare-external.md"
+expect_output "refs no-rg strips en-dash from LOGGING.md (default locale)" "outside-repo reference 'LOGGING.md'" norv bash "$RV" "$FX/check-refs/bare-external.md"
 expect 0 "check-refs prefixed-external not flagged" bash "$RV" "$FX/check-refs/prefixed-external.md"
 expect_no_output "refs prefixed-external silent" "outside-repo reference" bash "$RV" "$FX/check-refs/prefixed-external.md"
 expect 0 "check-values clean"           bash "$VV" "$VM" "$FX/check-values/clean.md"
@@ -207,6 +209,16 @@ expect 0 "docs: matrix totals match notes" bash "$MX" "$dir"/../HARNESS.md
 RFI="$dir/../../standards/RULES-FILE-INTEGRITY.md"
 rfi_hard=$(sed -n '/grep -rqP "\[/{s/.*grep -rqP "//; s/" <rules-dir>.*//; p;}' "$RFI")
 rfi_guarded=$(sed -n '/grep -rqP "(?</{s/.*grep -rqP "//; s/" <rules-dir>.*//; p;}' "$RFI")
+# Fingerprint guard: extraction drift (an earlier matching line, a reformat)
+# must fail loudly here instead of silently testing the wrong regex, and the
+# extracted patterns are validated before any is executed as PCRE.
+rfi_fingerprint() {
+  case "$rfi_hard" in *'\x{200B}'*'\x{2060}'*) ;; *) return 1 ;; esac
+  case "$rfi_guarded" in '(?<!'*'\x{FE00}'*) ;; *) return 1 ;; esac
+  [ "${#rfi_hard}" -ge 50 ] && [ "${#rfi_hard}" -le 2000 ] &&
+    [ "${#rfi_guarded}" -ge 50 ] && [ "${#rfi_guarded}" -le 2000 ]
+}
+expect 0 "rfi gate extraction fingerprints" rfi_fingerprint
 rfi_gate() { # exit 0 pass, 1 flagged, 2 pattern extraction failed
   [ -n "$rfi_hard" ] && [ -n "$rfi_guarded" ] || return 2
   if LC_ALL=C.UTF-8 grep -qP "$rfi_hard" "$1"; then return 1; fi

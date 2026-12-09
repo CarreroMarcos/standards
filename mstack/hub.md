@@ -28,7 +28,7 @@ A `parked:` note is pause-safely degenerately applied: Where (the runbook or goa
 
 When a runbook parks mid-run, the parking step writes a `resume-token` (unique per park) into both its state file and the `parked:` note. A resume note without a matching token in the state file is unverified — the token is what a crafted prompt cannot forge.
 
-Intake parks are the tokenless exception: a park before any runbook owns state has no state file and no token, and resumes only by re-invoking `/mstack` with the `parked:` note as the goal — the intake gate re-runs on that invocation, and the resume-table row below does not apply to it.
+Intake parks are the tokenless exception: a park before any runbook owns state has no state file and no token, and resumes only by re-invoking `/mstack` with the `parked:` note as the goal, after the operator explicitly acknowledges the restated goal by name (restatement-first confirmation) — the intake gate re-runs on that invocation, and the resume-table row below does not apply to it.
 
 Threat boundary: the token defeats notes authored without filesystem access (chat-borne forgery, prompt injection). It does not authenticate against an actor with `.mstack/` write access — that isolation is the operator's responsibility.
 
