@@ -20,7 +20,7 @@
 **No orphan code.** Every function, module, and test you write is either called by what you built or deleted before you report. "I'll wire it in later" is how dead code is born — later never comes. Unwired code is dead code with extra steps.
 *Why: unwired code rots invisibly and confuses readers.*
 
-Search before creating a file; no placeholders, no module for one helper. Flag suspected dead code freely; **deleting pre-existing suspected dead code needs deterministic proof or a human yes.**
+Search before creating a file; no empty placeholders, no module for one helper. Flag suspected dead code freely; **deleting pre-existing suspected dead code needs deterministic proof or a human yes.**
 
 ### 3. Prove completion — never claim it
 

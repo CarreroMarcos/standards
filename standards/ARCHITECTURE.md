@@ -131,7 +131,7 @@ Concurrency is a named semantic above; these are the rules that make it concrete
 
 **Derived artifacts carry their source state, or refuse to serve.** An index, cache, or materialized copy records a content hash of its source manifest and config (not mtime — defeatable); a privacy- or access-bearing read that cannot match that hash refuses, other reads may flag stale — none answers as if current. A failed rebuild leaves no servable artifact: delete or quarantine the old copy rather than serving pre-failure state under a new config.
 - Why: a stale derived copy fails silently in the direction of the old state — excluded content stays findable, deleted content stays verified.
-- Boundary: a derived copy whose staleness is declared acceptable under the freshness contract above is exempt only with that bound recorded in the artifact itself — an unrecorded declaration is self-classified escape.
+- Boundary: a derived copy whose staleness is declared acceptable under the freshness contract above — declared by the spec/contract owner, never the builder — is exempt only with that bound and its authorizing source recorded in the artifact itself — an unrecorded declaration is self-classified escape.
 
 ## 5. Data-Access Discipline
 

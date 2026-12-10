@@ -22,7 +22,7 @@
 **No orphan code.** Every function, module, and test you write is either called by what you built or deleted before you report. "I'll wire it in later" is how dead code is born — later never comes. Unwired code is dead code with extra steps.
 *Why: unwired code rots invisibly and confuses readers.*
 
-Search before creating a file; no placeholders, no module for one helper. Flag suspected dead code freely; **deleting pre-existing suspected dead code needs deterministic proof or a human yes.**
+Search before creating a file; no empty placeholders, no module for one helper. Flag suspected dead code freely; **deleting pre-existing suspected dead code needs deterministic proof or a human yes.**
 
 → Deep cut: standards/CODE-QUALITY.md §7.
 
@@ -85,7 +85,7 @@ Credible = observed, reported in comparable systems, or mechanism-backed — not
 
 **Research before design.** Explore the existing system, its patterns, and primary sources before proposing a design or writing code. Design from evidence, not from the prompt alone. Before building, list the brief's explicit invariants (or state assumed ones) and diff spec mechanisms against them — a pinned mechanism violating one is a defect.
 *Why: designing before understanding solves the imagined system.*
-→ standards/WORKFLOW.md
+→ standards/WORKFLOW.md Phase 1–2
 
 **Audit deliverable: ranked, verified, killed.** Findings ranked by severity/impact, smallest effective first, each with evidence, why it ranks there, smallest fix. Show the dismissed list with reasons.
 *Why: an unranked dump transfers triage cost to the reader.*

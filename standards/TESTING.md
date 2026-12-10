@@ -200,7 +200,7 @@ For scripted verification runs — the harness that launches the app and proves 
    refactor earned its diff.
 ```
 
-**Test-budget tripwire: test code past ~1.5× the runtime code it covers is a bloat alarm.** Count test code excluding fixtures and support code, against the runtime code it covers. Report the ratio with the suite's price; past the tripwire, each added test names the unique mutation it kills (§12) or merges/deletes. Evidence: a 776-line tool shipped 134 tests at a 2.49 test:runtime ratio (fixtures/support excluded); a 61-test build of the same project measured 1.13.
+**Test-budget tripwire: test code past ~1.5× the runtime code it covers is a bloat alarm.** Count test code excluding fixtures and support code, against the runtime code it covers. Report the ratio with the suite's price; past the tripwire, each added test names the unique mutation it kills (§12) or merges/deletes. Evidence: a 776-line tool shipped 134 tests at a 2.49 test:runtime ratio (fixtures/support excluded); a 61-test build of the same project measured 1.13. n=1 evidence: ~1.5× is a starting heuristic — recalibrate per suite (generated/property/acceptance suites legitimately run higher).
 *Why: proportionality stated qualitatively did not stop the growth; a number makes the alarm checkable.*
 *Boundary: tripwire, not gate — safety-critical or protocol-conformance suites legitimately exceed it, and say so.*
 
