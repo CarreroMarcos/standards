@@ -9,7 +9,7 @@ description: "Use when writing, auditing, or optimizing agent-facing docs (AGENT
 
 ## Purpose
 
-Author, audit, and optimize agent docs for Dec 2026 models (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon) against rot and rationalization.
+Author, audit, and optimize agent docs for Dec 2026 models against rot and rationalization.
 
 ## Workflow
 
