@@ -5,23 +5,27 @@ description: Use when a mistake repeats — the second occurrence of a failure c
 
 ## When to use
 
-A mistake has repeated, or is about to. Reach for `correct` when the same correction is needed a second time, when a failure class hits its second occurrence, or when a fix is about to ship as prose that agents will skim past. This skill climbs the fix ladder — highest rung first — and mines the lesson into structure instead of text.
+A mistake has repeated, or is about to. Reach for `correct` when the same correction is needed a second time, when a failure class hits its second occurrence, or when a fix is about to ship as prose that agents will skim past. This skill places the fix at the highest pyramid layer that can hold it and mines the lesson into structure instead of text.
 
 ## Procedure
 
-1. **State the fix contract first** (`loop-contract-first`). Before touching anything: name the failure class, cite the occurrences (commits, reverts, corrections), name the rung you are attempting and why the higher rungs don't apply, and name what the proof will look like. A fix with no contract is a guess.
-2. **Climb the ladder — highest rung first.** Attempt each rung in order and take the first one that holds:
-   - **Make it impossible.** Restructure so the bad state cannot be written: one owner per piece of state, one supported way per task, internals hidden so the wrong import fails. **Structure beats discipline** — a state that cannot be represented needs no one's cooperation.
-   - **Enforce it with types or a lint.** Where the bad code still compiles, add a check whose failure message names the right file, type, or function. Where the pattern is already widespread, fail only on changes that add more of it.
-   - **Test the behavior.** Rewrite or delete any test whose assertions survive every callee returning nothing. This license covers only tests that meet this criterion. Anything else you want gone — product code, config, fixtures this run didn't create — goes through destructive-scope confirmation: state the exact scope and wait for the human.
-   - **Write it down — last, and only for judgment calls.** Docs and agent rules are the weakest rung: nothing fails when an agent skips them. **Skip a rung only with a reason** — record why the higher rung didn't work in the Output.
-3. **Count the class — never at one.** A failure class counts at `values.md#correct-mining.class-threshold` occurrences. **One occurrence is an anecdote, not a rule** — and not a basis for a new check. Group the evidence before you mine: commits, reverts, review comments, corrections.
-4. **Prove the check on a real past mistake.** Every new check must fail on a real past mistake before it ships: run it against the old code and watch it fire. **A check that never failed proves nothing.** The check must fire identically locally and in CI.
-5. **Pair every rule with its enforcer.** Keep the rule↔enforcer table: each rule names what enforces it — lint, type gate, test, or human. **A rule with no enforcer is a wish.** When a correction arrives for a rule that's already there with no enforcer, that's a repeat — climb to the highest rung in the same change. Retire a rule once its mistake is unrepresentable. Park exceptions on the offending line itself — reason, expiry date, and whose approval — never in a side document.
+1. **State the fix contract first** (`loop-contract-first`). Before touching anything: name the failure class, cite the occurrences (commits, reverts, corrections), name the pyramid layer you are attempting and why the higher layers can't hold it, and name what the proof will look like. A fix with no contract is a guess.
+2. **Place the correction at the highest layer that can hold it.** Work down the pyramid and stop at the first layer that actually carries the fix; every layer below it is a weaker promise:
+   - **Codebase.** Restructure so the bad state cannot be written: one owner per piece of state, one supported way per task, internals hidden so the wrong import fails. **Structure beats discipline** — a state that cannot be represented needs no one's cooperation.
+   - **Static analysis.** Types, lints, and schema checks that reject the mistake before anything runs. The failure message names the right file, type, or function. Where the pattern is already widespread, fail only on changes that add more of it.
+   - **Verification.** Tests and executable checks that exercise the behavior. Rewrite or delete any test whose assertions survive every callee returning nothing. This license covers only tests that meet this criterion. Anything else you want gone — product code, config, fixtures this run didn't create — goes through destructive-scope confirmation: state the exact scope and wait for the human.
+   - **Prose.** Docs and agent rules, only for judgment no layer above can encode: nothing fails when an agent skips them.
+   - **Human review.** The last resort, not a layer to design for: a correction that only a reviewer can catch will eventually meet a tired reviewer.
+   **Skip a layer only with a reason** — record why it couldn't hold the fix in the Output.
+3. **Delete the prose the fix replaces.** When a correction lands at codebase, static-analysis, or verification layer, search the rules, docs, and comments for the prose that used to carry it and remove that prose in the same change. **Prose left behind after its enforcer ships is a second source that will drift** — and it teaches the next agent that the paragraph, not the check, is the rule. Keep only the why that explains the enforcer itself.
+4. **Count the class — never at one.** A failure class counts at `values.md#correct-mining.class-threshold` occurrences. **One occurrence is an anecdote, not a rule** — and not a basis for a new check. Group the evidence before you mine: commits, reverts, review comments, corrections.
+5. **Prove the check on a real past mistake.** Every new check must fail on a real past mistake before it ships: run it against the old code and watch it fire. **A check that never failed proves nothing.** The check must fire identically locally and in CI.
+6. **Pair every rule with its enforcer.** Keep the rule↔enforcer table: each rule names what enforces it — lint, type gate, test, or human. **A rule with no enforcer is a wish.** When a correction arrives for a rule that's already there with no enforcer, that's a repeat — move it to the highest layer that can hold it, in the same change, and delete the prose it replaces. Retire a rule once its mistake is unrepresentable. Park exceptions on the offending line itself — reason, expiry date, and whose approval — never in a side document.
 
 ## Output
 
-- **The fix** — the class, the rung taken, why the higher rungs didn't work, and the check itself.
+- **The fix** — the class, the pyramid layer taken, why the higher layers couldn't hold it, and the check itself.
+- **Deleted prose** — each rule, doc line, or comment the fix replaced, or `none — no prose carried this`.
 - **The mined lesson** (only when the class counted) — class, occurrences with evidence pointers, the proof (the past mistake the check fails on), and the rule↔enforcer row.
-- **Skipped rungs** — each with its reason.
+- **Skipped layers** — each with its reason.
 - **Removed tests** — each with the criterion it met.

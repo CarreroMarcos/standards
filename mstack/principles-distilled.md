@@ -177,9 +177,9 @@ source: standards/DEBUGGING.md §11
 
 ### strongest-mechanism
 
-**When several mechanisms would work, take the strongest one the situation permits — structure beats lint beats helper beats runtime check beats instruction.**
+**Place every correction at the highest layer that can hold it — codebase beats static analysis beats verification beats prose beats human review — then delete the prose it replaces.**
 
-*Why: agents imitate the code around them, so a weak guard becomes the next template. And when the fix is structural, the instruction is the symptom — ship only the structural fix.*
+*Why: agents imitate the code around them, so a weak guard becomes the next template. And when the fix is structural, the instruction is the symptom — ship only the structural fix. Prose left behind after its enforcer ships is a second source that will drift.*
 
 Bad: "Added a comment telling agents not to mutate shared state." (the next agent copies the mutation, not the comment)
 Good: "Made the shared state immutable — the wrong code no longer compiles."
