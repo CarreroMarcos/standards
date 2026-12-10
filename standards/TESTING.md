@@ -1,9 +1,9 @@
 ---
 title: Testing Discipline
-version: "1.9"
+version: "1.10"
 scope: "Test creation for agents: what to measure, seam agreement, when tests are required, anti-cheating, cost placement, suppression guards, mocking design, test shape, red-first discipline, dead-test detection, suite redundancy, verification runs, evaluating agents"
 consult_when: "When writing tests and tempted to test everything or nothing — 'do I need a test for this?', 'what should I mock?', 'is this test actually proving anything?' — or when a suite is slow, flaky, or green-but-meaningless."
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-10
 ---
 
 # Testing Discipline
@@ -199,6 +199,10 @@ For scripted verification runs — the harness that launches the app and proves 
 ✅ Same refactor, suite faster, coverage unchanged or improved. The
    refactor earned its diff.
 ```
+
+**Test-budget tripwire: test code past ~1.5× the runtime code it covers is a bloat alarm.** Count test code excluding fixtures and support code, against the runtime code it covers. Report the ratio with the suite's price; past the tripwire, each added test names the unique mutation it kills (§12) or merges/deletes. Evidence: a 776-line tool shipped 134 tests at a 2.49 test:runtime ratio (fixtures/support excluded); a 61-test build of the same project measured 1.13. n=1 evidence: ~1.5× is a starting heuristic — recalibrate per suite (generated/property/acceptance suites legitimately run higher).
+*Why: proportionality stated qualitatively did not stop the growth; a number makes the alarm checkable.*
+*Boundary: tripwire, not gate — safety-critical or protocol-conformance suites legitimately exceed it, and say so.*
 
 **Record the suite's price when you touch it.** Test count and wall-clock runtime, beside §1's changed-lines coverage. A suite that grows in count or minutes while its §12 mutation-uniqueness stays flat got more expensive without getting stronger — report that at review, not the growth as progress.
 *Why: count and runtime are the suite's rent, and rent compounds silently — a suite that doubles in size while killing the same mutations is not "better tested," it is a slower feedback loop (§5) charging more for the same protection.*

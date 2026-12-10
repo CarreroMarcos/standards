@@ -1,9 +1,9 @@
 ---
 title: Workflow Standard
-version: "3.12"
+version: "3.13"
 scope: The seven-phase development workflow
 consult_when: "When starting or planning a unit of work, from idea through clean commit — especially when tempted to skip straight to code ('I already know what to build')."
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-10
 ---
 
 # Workflow Standard
@@ -52,7 +52,8 @@ Portable feature-development discipline — seven phases (brainstorm → spec �
 **The spec is the source of truth, not the first draft.** When behavior changes, change the spec first, then the code — a behavior change without a spec update in the same PR is a review blocker. A spec the code has outgrown is a stale map: it misleads every agent and reader that follows it. (Drift evidence: WRITING.md §9.)
 **Phase-gate: no code before the spec is approved.** Specify → Plan → Tasks → Implement, each with its human checkpoint. Jumping from idea straight to generated code is vibe coding with a spec file nearby, not spec-driven development.
 **Acceptance criteria in testable form.** Write each criterion so it can be checked without interpretation: "when `<trigger>`, the system shall `<behavior>`" (EARS-style). A criterion the agent can misread is a spec bug — fix the sentence, not the implementation.
-**One spec, one feature, one to three pages.** State what is explicitly out of scope alongside what is in it. A spec that tries to cover everything authorizes nothing clearly.
+**Diff the spec against the brief's invariants before building.** List the brief's explicit invariants — where none are stated, state the ones you are assuming — and check each spec mechanism against them; a pinned mechanism that violates an invariant is a spec defect, caught here — not a design choice the build inherits.
+**One spec, one feature, one to three pages.** Cut to decisions and acceptance criteria. State what is explicitly out of scope alongside what is in it. A spec that tries to cover everything authorizes nothing clearly.
 **Trace every change to the spec that authorized it.** The commit message or PR body names the spec file. A change with no authorizing spec is either small enough to skip the spec (see "Skip when") or work that skipped Phase 2.
 
 **Output:** the spec, committed to git.

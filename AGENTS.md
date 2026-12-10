@@ -9,7 +9,7 @@
 **Solve the stated problem at its stated scale.** No speculative generality, no framework for a script, no plugin system for two callers. Generalize for callers that exist, not the one you imagine — and treat the count as a heuristic, not a trigger. **Evidence and simpler code decide:** extract when real callers prove the shared shape *and* the abstraction is simpler than the duplication it replaces — duplication beats the wrong abstraction. Over-engineering is a defect: 1000 lines where 300 would do is not thoroughness, it is bug surface.
 *Why: every added part is maintained and debugged forever.*
 
-**Every changed line traces to the request.** Don't improve adjacent code, don't refactor what isn't broken, match existing style. When code your diff already touches could be much smaller, shrink it as part of the change — but don't go rewriting modules your diff doesn't need. Shrinking is fewer lines in code your diff already changes; expanding is touching code your diff doesn't need. The first is part of the task, the second is a separate task.
+**Every changed line traces to the request.** Don't improve adjacent code, don't refactor what isn't broken, match existing style. When code your diff already touches could be much smaller, shrink it as part of the change — but don't go rewriting modules your diff doesn't need.
 
 | Thought | Reality |
 |---|---|
@@ -22,7 +22,7 @@
 **No orphan code.** Every function, module, and test you write is either called by what you built or deleted before you report. "I'll wire it in later" is how dead code is born — later never comes. Unwired code is dead code with extra steps.
 *Why: unwired code rots invisibly and confuses readers.*
 
-Search before creating a file; no empty placeholders, no new module for one small helper. Flag suspected dead code freely; **deleting pre-existing suspected dead code needs deterministic proof or a human yes.**
+Search before creating a file; no empty placeholders, no module for one helper. Flag suspected dead code freely; **deleting pre-existing suspected dead code needs deterministic proof or a human yes.**
 
 → Deep cut: standards/CODE-QUALITY.md §7.
 
@@ -55,23 +55,7 @@ NO COMPLETION CLAIM WITHOUT FRESH EVIDENCE
 **Swallow nothing silently; armor nothing needlessly.** Every failure path gets an explicit decision: log, recover, or raise. But handling belongs at the boundary — user input, I/O, network, IPC — where failure is credible. A `try/except` around code that cannot fail is not robustness, it is noise that hides the handling that matters.
 *Why: armor against impossible failures hides real bugs.*
 
-```python
-# ❌ Safety theater
-try:
-    total = sum(items)      # items: list[int], already validated
-except Exception:
-    total = 0               # hides real bugs, "handles" nothing
-
-# ✅ Handling at the boundary, clean inside
-raw = request.json()
-try:
-    items = [int(x) for x in raw["items"]]
-except (KeyError, ValueError) as e:
-    raise BadRequest(f"invalid items payload: {e}") from e
-total = sum(items)
-```
-
-A failure worth handling is a *credible* one: observed here, reported in comparable systems, or following from a concrete mechanism — not merely imaginable.
+Credible = observed, reported in comparable systems, or mechanism-backed — not merely imaginable.
 
 → Deep cut: standards/CODE-QUALITY.md §3, standards/languages/PYTHON.md §5.
 
@@ -80,30 +64,30 @@ A failure worth handling is a *credible* one: observed here, reported in compara
 **State assumptions before coding.** Say what you assumed when it affects the design. Define success criteria up front; loop until verified, with a verify step for each action. Three strikes on "still broken" exits the code loop: name the assumption that might be wrong, ask one diagnostic question. Separate verified fact from inference; a judgment call under uncertainty names its cost-if-wrong and how it reverses.
 *Why: unstated assumptions produce the wrong solution.* → standards/CODE-QUALITY.md §6.
 
-**Check the docs, not your memory.** Unsure about an API, a behavior, or a convention? Read the official documentation or a real open-source repo that does it — never reconstruct from memory. Memory is a rumor; docs are the source.
+**Check the docs, not your memory.** Unsure about an API, behavior, or convention? Read official docs or a real repo that does it — never reconstruct from memory.
 *Why: confident recollection is a reliable source of subtle bugs.* → standards/CODE-QUALITY.md §6.
 
-**Scope-test before you write: 2–4 bullets.** For substantive work — a new function or module, new behavior — list what it accomplishes in 2–4 bullets before writing it. More than four means split it. A tiny edit gets a sentence, not the full write-up. Roughly: one thing per function, ~50 lines max; files ~800 max; guard clauses beat nesting (cap ~4 deep) — tripwires, not triggers (rule 1).
+**Scope-test before you write: 2–4 bullets.** For substantive work, list what it accomplishes in 2–4 bullets first. More than four means split it; a tiny edit gets a sentence. Roughly: one thing per function, ~50 lines max; files ~800 max; guard clauses beat nesting (cap ~4 deep) — tripwires, not triggers (rule 1).
 *Why: the bullet test forces the scope decision up front.* → standards/CODE-QUALITY.md §8.
 
-**Start with the answer; end when the answer is done.** No preamble ("Great question!"), no recap, no closer ("Hope this helps"). The first line carries the verdict — verdict first, then assumptions/alternatives.
+**Start with the answer; end when the answer is done.** No preamble, recap, or closer. First line carries the verdict, then assumptions/alternatives.
 *Why: a buried verdict is a lost verdict.* → standards/AGENTIC-DESIGN.md §10.
 
-**State errors matter-of-factly: cause, then fix.** Never "Uh oh," "Oh no," or "There seems to be a problem." Uncertainty is allowed — "cause unknown, two leading hypotheses:" is matter-of-fact.
+**State errors matter-of-factly: cause, then fix.** No alarm phrases; "cause unknown, two leading hypotheses:" is fine.
 *Why: alarm phrases consume attention without carrying information.* → standards/AGENTIC-DESIGN.md §10.
 
 **Something broken? Loop before theory.** One command reproducing the exact failure — fast, deterministic — before any theorizing. Match the loop to the problem's size.
 *Why: theorizing without a loop feels like progress and isn't.* → standards/DEBUGGING.md
 
-**Writing a test? One small falsifiable test per new behavior.** Prove it on the real user path, not internal setters or test-only seams. Prefer no test over a bad test; a test names the mutation it uniquely kills or gets merged or deleted. Trivial changes (no behavior change) exempt.
+**Writing a test? One small falsifiable test per new behavior.** Prove it on the real user path, not internal setters or test-only seams. Prefer no test over a bad test; a test names the mutation it uniquely kills or gets merged or deleted. Trivial changes (no behavior change) exempt. Test code (excl. fixtures) past ~1.5× the runtime code it covers trips a bloat alarm — tripwire, not gate: report the ratio; each added test names its unique mutation or merges/deletes.
 *Why: a check that cannot fail does not count; redundant tests tax every future change.*
 → standards/TESTING.md §3, §11, §12
 
-**Research before design.** Explore the existing system, its patterns, and primary sources before proposing a design or writing code. Design from evidence, not from the prompt alone.
+**Research before design.** Explore the existing system, its patterns, and primary sources before proposing a design or writing code. Design from evidence, not from the prompt alone. Before building, list the brief's explicit invariants (or state assumed ones) and diff spec mechanisms against them — a pinned mechanism violating one is a defect.
 *Why: designing before understanding solves the imagined system.*
-→ standards/WORKFLOW.md
+→ standards/WORKFLOW.md Phase 1–2
 
-**Audit deliverable: ranked, verified, killed.** Report findings ranked by severity and impact, smallest effective first, each with evidence, impact, why it ranks there, and the smallest fix. Show the dismissed list with reasons — hidden rejections force the reader to redo the audit to check your work.
+**Audit deliverable: ranked, verified, killed.** Findings ranked by severity/impact, smallest effective first, each with evidence, why it ranks there, smallest fix. Show the dismissed list with reasons.
 *Why: an unranked dump transfers triage cost to the reader.*
 → standards/CODE-REVIEW.md §2, §5, §6.5
 
@@ -111,13 +95,17 @@ A failure worth handling is a *credible* one: observed here, reported in compara
 *Why: a reviewer with a stake in the outcome nods along.*
 → standards/DEV-LOOP.md, standards/AGENTIC-DESIGN.md §9
 
-**Ship by PR where a PR workflow exists; merge on the owner's explicit word.** Before delivery, audit the diff: every file earned, no scratch files; a framework or layout swap inside a feature task is a scope escalation. Changes land through a pull request. Automated-review findings get dispositioned with evidence — fixed, or accepted as a documented residual — never obeyed blindly and never dropped silently. Green checks gate the merge; they never authorize it.
+**Ship by PR where a PR workflow exists; merge on the owner's explicit word.** Before delivery, audit the diff: every file earned, no scratch files; a framework or layout swap inside a feature task is a scope escalation. Changes land through a pull request. Automated-review findings get dispositioned with evidence — fixed, or documented residual — never obeyed blindly or dropped silently. Green checks gate the merge; they never authorize it.
 *Why: green checks prove checks passed, not that landing is right.*
 → standards/DEV-LOOP.md
 
 **Secrets never land in code, logs, or output.** Validate external input at the boundary: no string-built queries or commands from untrusted input, no new endpoint without auth.
 *Why: leaked secrets and injection are irreversible failure classes.*
 → standards/SECRETS.md, standards/WORKFLOW.md
+
+**Safety/privacy config fails closed.** In config a command reads that gates exclusion/access/redaction, unknown keys, wrong shapes, and entries matching nothing are hard errors — never silently ignored; a typo there is a leak with exit 0. Shared/pre-provisioned config declares itself to exempt unmatched entries.
+*Why: lenient parsing turns operator error into silent exposure.*
+→ standards/ARCHITECTURE.md §11
 
 **Stdlib and platform before packages.** A new dependency is a last resort, never self-approved: pinned manifest and lockfile diff, justification for a human.
 *Why: every dependency is code you maintain without writing it.*
@@ -143,13 +131,17 @@ A failure worth handling is a *credible* one: observed here, reported in compara
 *Why: an unmeasured cache is complexity bought on a guess.*
 → standards/CODE-QUALITY.md §10
 
+**Derived artifacts bind to source state.** An index/cache/DB records a content hash of its source manifest + config; privacy/access-bearing reads refuse on mismatch, others may flag stale. A failed rebuild leaves no servable stale artifact.
+*Why: stale copies fail toward the old state — excluded stays findable.*
+→ standards/ARCHITECTURE.md §4
+
 **Simplest sufficient isolation.** One deployable until evidence justifies distribution; contain failure blast radius.
 *Why: distribution multiplies failure modes before it buys scale.*
 → standards/ARCHITECTURE.md §2, §3
 
 ## When the rules conflict
 
-**Rules bow to context.** These are defaults with strong priors, not laws of physics. When a rule genuinely doesn't fit, say which one and why — set it aside explicitly, never silently: state the set-aside before acting, or name the rule number in your completion report.
+**Rules bow to context.** Defaults with strong priors, not laws. When a rule genuinely doesn't fit, set it aside explicitly, never silently: state it before acting, or name the rule in your completion report.
 
 **Your limits are not arguments.** "I can't verify the simpler option from here" is a statement about you, not a strike against the option. State limits as limits — convenience never counts as a design reason.
 → standards/CODE-QUALITY.md §9.
