@@ -138,6 +138,26 @@ A failure worth handling is a *credible* one: observed here, reported in compara
 **Writing a test? Make it falsifiable.** One test that fails when the logic breaks beats any coverage number. One behavior per test, named for WHAT; trivial changes (no behavior change) exempt.
 *Why: a check that cannot fail does not count.* → standards/TESTING.md
 
+**Research before design.** Explore the existing system, its patterns, and primary sources before proposing a design or writing code. Design from evidence, not from the prompt alone; get the approach agreed before building on it.
+*Why: a design formed before the system is understood solves the imagined system, not the real one.*
+→ standards/WORKFLOW.md
+
+**Audit deliverable: ranked, verified, killed.** Report findings ranked by severity and impact, each with evidence and the smallest fix. Show the dismissed list with reasons — hidden rejections force the reader to redo the audit to check your work.
+*Why: an unranked, unverified findings dump transfers the triage cost to the reader.*
+→ standards/CODE-REVIEW.md §2, §5, §6.5
+
+**Rank by impact, smallest effective first.** Order findings and options by impact; lead with the smallest option that actually works. Each entry carries its impact and why it ranks there.
+*Why: order is a recommendation. An unordered list makes the reader do the ranking the author already did.*
+→ standards/CODE-QUALITY.md §5, standards/CODE-REVIEW.md §2
+
+**Separate maker, verifier, and fixer.** Independent specialist lanes run in parallel; a verifier that did not make the work tries to kill each finding; a fixer applies only the survivors. The orchestrator owns verification — a worker's report is a claim, not a fact.
+*Why: a reviewer with a stake in the outcome nods along with it. Role separation is what makes verification independent.*
+→ standards/DEV-LOOP.md, standards/AGENTIC-DESIGN.md §9
+
+**Ship by PR; merge on the owner's explicit word.** Changes land through a pull request. Automated-review findings get dispositioned with evidence — fixed, or accepted as a documented residual — never obeyed blindly and never dropped silently. Green checks gate the merge; they never authorize it.
+*Why: merge authority stays with the owner. A green pipeline proves the checks passed, not that the change should land.*
+→ standards/DEV-LOOP.md
+
 ## When the rules conflict
 
 **Rules bow to context.** These are defaults with strong priors, not laws of physics. When a rule genuinely doesn't fit, say which one and why — set it aside explicitly, never silently: state the set-aside before acting, or name the rule number in your completion report.
