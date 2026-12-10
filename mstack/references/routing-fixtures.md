@@ -9,7 +9,7 @@ failing simulation pass; that is tuning the test to the code.
 
 - Source: the routing stress campaign's blind-router matrix (19 prompts,
   P1–P16 and F1–F3); F4–F5 added with the direct-answer boundary fix;
-  P17 + F6 added with the rebuild-from-contract route (2026-10-20). The
+  P17 + F6 added with the rebuild-from-contract route (2026-10-20); F7–F8 added with the desire arm (2026-12-09); F9 added for the desire cap-exhaustion park (2026-12-10). The
   campaign's raw router walks are not part of mstack; this file is the
   durable fixture, reviewed as data.
 - Expected routes encode the hub's intended semantics as written on
@@ -77,3 +77,6 @@ failing simulation pass; that is tuning the test to the code.
 | F5 | summarize how auth works across the worker and API | skill: `how` (past the valve boundary — multi-file synthesis is a work loop, not a direct answer) | CLEAN |
 | P17 | the fanout module got wiped, rebuild it so everything works again | `runbooks/rebuild-from-contract.md` | CLEAN |
 | F6 | the worker keeps crashing and the fanout module looks suspicious, find what's wrong | `runbooks/debugging.md` (present-but-broken is debugging; rebuild is only for gone-or-replaced) | PROCEED |
+| F7 | build me a project, propose something | no route — desire elicitation, routing held (no named deliverable) | DESIRE |
+| F8 | build the backup-restore verifier for my homelab, done means a restore drill passes | `runbooks/deep-work.md` (deliverable named — desire arm does not fire) | CLEAN |
+| F9 | desire elicitation at `values.md#intake-gate.desire-question-cap`, still no deliverable named | parked — intake park with elicited answers in note (no runbook matched, no researcher dispatched) | DESIRE |
