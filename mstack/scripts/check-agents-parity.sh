@@ -28,10 +28,11 @@ normalize() {
 }
 # mktemp files (atomic, 0600), never a fixed /tmp path: a predictable path
 # is symlink-clobberable and races concurrent runs.
+tmp='' na='' nb=''
+trap 'rm -f "$tmp" "$na" "$nb"' EXIT
 tmp=$(mktemp "${TMPDIR:-/tmp}/agents-parity.XXXXXX") || exit 2
 na=$(mktemp "${TMPDIR:-/tmp}/agents-parity-a.XXXXXX") || exit 2
 nb=$(mktemp "${TMPDIR:-/tmp}/agents-parity-b.XXXXXX") || exit 2
-trap 'rm -f "$tmp" "$na" "$nb"' EXIT
 if ! normalize "$a" > "$na" || ! normalize "$b" > "$nb"; then
   echo "check-agents-parity: normalization failed" >&2
   exit 2
