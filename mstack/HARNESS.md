@@ -323,15 +323,9 @@ runbook work — the runbooks stay unchanged either way.
 
 From official docs, during this session's research:
 
-- **OpenCode background subagents — resolved.** Confirmed first-hand
-  2026-10-10; re-verified 2026-10-26 (v2.1.4) with the full lifecycle:
-  `task_result`, `task_status`, `task_message`, `task_cancel`,
-  `task_revive`; completion wakes the parent automatically with the
-  result delivered. Official docs remain silent.
-- **OpenCode worktrees — resolved first-hand 2026-10-26 (v2.1.4).**
-  `worktree_create` / `worktree_list` / `worktree_remove` exist and were
-  exercised live (create → list → remove). Official docs still don't
-  document them; the claims are first-hand, not doc-sourced.
+- **OpenCode background subagents — resolved** (first-hand 2026-10-10,
+  re-verified 2026-10-26; see Matrix notes).
+- **OpenCode worktrees — resolved** (first-hand 2026-10-26; see Matrix notes).
 - **OpenCode skills page.** `skill` tool confirmed at
   https://opencode.ai/docs/tools/; the dedicated skills page
   (https://opencode.ai/docs/skills/) was cited from search results, not

@@ -6,7 +6,7 @@ Distilled from a forensic analysis of a production agent-skills library (14 skil
 
 **Ordering coupling:** `SKILL.md` Step 4 applies these techniques in a fixed sequence (T5 → T9 → T6 → T2 → T7 → T8 → T3 → T12 → T13 → T10). If you reorder or remove techniques here, update that list in the same change.
 
-**Dec 2026 frontier calibration:** Frontier models (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon) take aggressive formatting literally and overtrigger on stacked `CRITICAL`/`MUST`/ALL-CAPS. Apply T6 and T17 with restraint: prefer calm imperatives + mechanistic *why* (T8), move mechanical checks to linters/hooks, and isolate untrusted data in XML tags (`references/architecture.md`).
+**Dec 2026 frontier calibration:** Frontier models take aggressive formatting literally and overtrigger on stacked `CRITICAL`/`MUST`/ALL-CAPS. Apply T6 and T17 with restraint: prefer calm imperatives + mechanistic *why* (T8), move mechanical checks to linters/hooks, and isolate untrusted data in XML tags (`references/architecture.md`).
 
 ---
 

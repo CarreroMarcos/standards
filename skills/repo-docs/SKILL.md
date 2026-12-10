@@ -9,7 +9,7 @@ description: "Use when setting up, auditing, splitting, or naming repository doc
 
 ## Purpose
 
-Design, organize, name, and audit host-agnostic repo docs for engineers and coding agents (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon) using Hybrid SSoT and progressive disclosure.
+Design, organize, name, and audit host-agnostic repo docs for engineers and coding agents using Hybrid SSoT and progressive disclosure.
 
 ## Workflow
 

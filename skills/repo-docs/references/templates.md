@@ -1,6 +1,6 @@
 # Dual-Audience Document Templates (Engineers + Agents)
 
-Standard, host-agnostic templates for software repository docs, optimized for engineers and Dec 2026 frontier coding agents (Opus 5.5, ChatGPT 6.2 Sol, Gemini 4 Neon). Load on demand when creating or standardizing a specific doc.
+Standard, host-agnostic templates for software repository docs, optimized for engineers and Dec 2026 frontier coding agents. Load on demand when creating or standardizing a specific doc.
 
 ---
 

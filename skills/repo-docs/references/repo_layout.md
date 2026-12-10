@@ -33,29 +33,6 @@ Length budgets live in the `followable-docs` skill's architecture reference; bud
 - **Deterministic scoping over prose pointers:** When a harness supports path-scoped rules (`.claude/rules/*.md` `paths:`, `.cursor/rules/*.mdc` `globs:`), attach domain guides directly to file globs instead of bloating root `AGENTS.md`.
 - **Keep authoritative docs in-repo:** Docs living only in external wikis (Notion, Confluence, Slack) are invisible to coding agents. Keep engineering truth in git and update it in the same PR as code changes.
 
-## Canonical repo tree
-
-```text
-repo-root/
-├── README.md                              # Human front door
-├── AGENTS.md                              # Lean agent router (`followable-docs` budget)
-├── CLAUDE.md                              # Optional 1-line adapter: `@AGENTS.md`
-├── ARCHITECTURE.md                        # System topology & invariants (or in docs/)
-├── CONTRIBUTING.md                        # PR & contribution workflow
-├── SECURITY.md                            # Vulnerability disclosure policy
-├── CHANGELOG.md                           # Release history
-├── .agents/skills/<skill-name>/SKILL.md   # On-demand multi-step playbooks
-├── docs/
-│   ├── README.md                          # Index: relative paths + 1-line purpose
-│   ├── adr/                               # (or docs/decisions/) 0001-use-postgres.md
-│   ├── design/                            # (or docs/rfcs/) 2026-06-event-pipeline.md + archive/
-│   ├── runbooks/                          # deployment.md, database-failover.md
-│   └── plans/                             # 2026-11-v2-migration-plan.md + archive/
-└── packages/                              # Monorepo localized deltas (`followable-docs` budget)
-    ├── api/AGENTS.md
-    └── ui/AGENTS.md
-```
-
 ## Naming rules & discoverability anti-patterns
 
 | Pattern | Rule | Examples |
