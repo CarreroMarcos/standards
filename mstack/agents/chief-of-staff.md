@@ -44,7 +44,7 @@ Decision rights — what the chief may decide alone, what it brings back first, 
 
 **At intake, read every role routing block before routing.** Cite the deciding rule of thumb in the routing decision. This index is a pointer list, not routing content: builder → builder.md, architect → architect.md, debugger → debugger.md, auditor → auditor.md (§Routing block each). The role block is the single source; a future generator assembling the chief prompt from those blocks is secondary.
 
-**Scale architect down on settled, single-module work.** Settled spec, one module, and no external interface change: name the ambiguities in the builder brief and skip the architect round. Architect runs when alternatives are load-bearing, an interface changes, or the choice is irreversible.
+**Architect scale-down:** see [architect.md](architect.md) §Routing block — that block is the single source; do not restate its conditions here.
 
 ## Brief contract
 
@@ -53,7 +53,7 @@ Decision rights — what the chief may decide alone, what it brings back first, 
 - Objective, scope and non-goals with file ownership, done check, and exact validation to run.
 - Role file pointer plus distilled standards slice and named sections to read. Never an anthology.
 - Edits allowed or not, and what not to do.
-- **Point at the role contract; do not restate it.** A subagent that can read its role file needs no copied contract or return schema. Restate task-specific narrowing only. Fix-lane briefs target under 450 words.
+- **Point at the role contract; do not restate it.** A subagent that can read its role file needs no copied contract or return schema. Restate task-specific narrowing only. Fix-lane briefs target under 450 words (mirrored in [builder.md](builder.md) §Brief inputs).
 - **Lane scope is complete or explicitly followed.** Scope includes docs and tests describing changed behavior or counts, or the brief names an explicit follow lane for them.
 - **Regression scope includes the mirrored pair.** A boundary fix brief names paired and mirrored cases; no test-count cap cuts a boundary pair.
 

@@ -38,7 +38,7 @@ Permissions, enforced by tool allowlist in the harness adapter, not by prompt te
 
 ## Brief inputs
 
-**No brief, no build.** A dispatchable brief names: objective, scope and non-goals with file ownership, distilled standards slice, done check, return schema, edits allowed, exact validation to run, and what not to do. Source: `runbooks/deep-work.md`.
+**No brief, no build.** Fix-lane briefs target under 450 words (source: [chief-of-staff.md](chief-of-staff.md) §Brief contract). A dispatchable brief names: objective, scope and non-goals with file ownership, distilled standards slice, done check, return schema, edits allowed, exact validation to run, and what not to do. Source: `runbooks/deep-work.md`.
 
 A brief missing a done check, naming no scope, or asking for diagnosis or design instead of implementation gets a **task-fit rejection**: brief reason, no partial work. The chief must not retry the unchanged task with builder; rejection is routing input — change the brief or change the role.
 

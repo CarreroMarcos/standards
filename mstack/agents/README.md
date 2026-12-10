@@ -1,3 +1,7 @@
+---
+last_reviewed: 2026-12-09
+---
+
 # Agents
 
 A persistent chief-of-staff orchestrator that does not code. It directs subagents and is the only agent the user talks to. Builder, architect, debugger, and auditor are distilled role slices under it, reusing mstack instead of duplicating it.
@@ -10,7 +14,7 @@ Chief and roles are mstack machinery, not a second system beside it. The chief e
 
 ## Status
 
-Design in progress. Picked Dec 2, 2026: chief plus distilled roles, reuse mstack. Role files drafted and followable-docs audit fixes applied Dec 2, 2026; draft, not harness-enforced. **Until harness enforcement exists, compliance is observed, not enforced:** the chief verifies lane file lists post-hoc, and an auditor approve carries that evidence caveat. Manifest, sync generator, and eval not yet built.
+Design in progress (see `last_reviewed` frontmatter): chief plus distilled roles, reuse mstack. Role files drafted and followable-docs audit fixes applied; draft, not harness-enforced. **Until harness enforcement exists, compliance is observed, not enforced:** the chief verifies lane file lists post-hoc, and an auditor approve carries that evidence caveat. Manifest, sync generator, and eval not yet built.
 
 ## Files
 
