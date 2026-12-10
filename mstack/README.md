@@ -24,15 +24,16 @@ Give the goal and a checkable finish condition. Leave out the how and your theor
 | `runbooks/examples/` | Worked examples — concrete instantiations of a portable runbook, labeled non-portable |
 | `skills/` | Seventeen situational tools invoked by runbook steps, one directory per skill (`skills/<name>/SKILL.md`, the standard Agent Skills layout): validate, measure, prove-it, interrogate, show-work, correct, verify-app, architect, how, why, blast-radius, reflect, mstack-help, tdd, verification-planning, simplify, hunt-bugs |
 | `scripts/` | `check-values.sh` (magic-number lint), `check-refs.sh` (self-containment lint), `check-frontmatter.sh` (YAML frontmatter lint), `check-fixtures.sh` (routing-fixtures structural lint), `check-matrix.sh` (HARNESS capability-matrix totals), `test-lints.sh` (asserts the lints behave) |
+| `agents/` | Chief-of-staff orchestrator (directs, never codes) plus distilled builder/architect/debugger/auditor role slices; see `agents/README.md` |
 | `references/` | `eval-protocol.md` — how a runbook or skill earns its place; `routing-fixtures.md` — the router's expected-route fixtures; `2026-10-09-mstack-design.md` — the design record |
 
 ## Dependencies
 
-Runbooks and skills are standalone unless noted. The one real dependency: `overnight-orchestrator.md` delegates its delegation machinery to `deep-work.md` — read deep-work first when running or editing the orchestrator. The hub routes to runbooks; it doesn't execute them.
+Runbooks and skills are standalone unless noted. Two real dependencies: `overnight-orchestrator.md` delegates its delegation machinery to `deep-work.md` — read deep-work first when running or editing the orchestrator; and `deep-work.md` test-writing lanes load the external `standards/TESTING.md` (§4, §9, §12), declared in its Requires. The hub routes to runbooks; it doesn't execute them.
 
 ## Install
 
-Copy the `mstack/` folder into the target repo. Nothing references outside the folder — a copied folder works standalone. Automating distribution comes later.
+Copy the `mstack/` folder into the target repo. Nothing references outside the folder except deep-work's declared `standards/TESTING.md` dependency for test-writing lanes — a copied folder works standalone apart from that lane type. Automating distribution comes later.
 
 ## Versioning
 

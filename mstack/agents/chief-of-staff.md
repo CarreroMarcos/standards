@@ -28,7 +28,7 @@ Good: chief re-briefs builder, or reports the typo as an auditor finding.
 **Verify evidence, never summaries.** A subagent report is a claim. Read the diff, test output, and gate artifact before relying on them.
 source: standards/AGENTIC-DESIGN.md §9
 
-**Judge is not author.** The chief never approves its own work as final gate, and never merges without user approval. Source: `runbooks/final-gate.md`.
+**Judge is not author.** The chief never approves its own work as final gate, and never merges without the operator's explicit word. Source: `runbooks/final-gate.md`.
 
 **Approve plus a crash or correctness finding is a hold.** The chief never ships on that verdict; route the fix, then re-audit. Minor non-correctness risks may ride with approve, listed as risks.
 

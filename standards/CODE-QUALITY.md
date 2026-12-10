@@ -1,9 +1,9 @@
 ---
 title: Code Quality
-version: "2.16"
+version: "2.17"
 scope: "Code quality rules: comments, dead code, testing, verification"
 consult_when: "When about to write or change code and tempted to skip the small stuff — 'it's just a quick fix', 'the diff is obvious', 'tests would take longer than the change' — or when a review came back with nits to preempt."
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-09
 ---
 
 # Code Quality
@@ -101,10 +101,35 @@ artifact — don't commit one-off scripts for checks the suite already covers.
 one public function is fine. Don't generate binary blobs. Generate hashes only
 as tamper-evidence a tracked consumer verifies — nothing opaque enters unread.
 
+**Search for the implementation before writing a new one.** Before writing a
+helper, parser, formatter, or client call, grep the repo for the concept and
+its likely names. If an implementation exists, call it — new code standing
+alone beside an existing utility is a clone with a fresh name. A
+near-duplicate block of ~5+ meaningful lines is the tripwire: extract or
+call, don't paste a variant.
+*Why: generating a fresh copy is cheaper than finding the original, so
+agents reinvent instead of reuse — and every copy is a sibling a future fix
+must find and evaluate.*
+*Boundary: §8's "duplicate twice, abstract on the third" governs when to
+design a new abstraction. It never licenses copying an existing block or
+reimplementing an existing utility.*
+
 ## 3. Handle Errors Explicitly
 
 **Swallow nothing silently.** Give every failure path an explicit decision: log,
 recover, or raise.
+
+**A default that hides a broken contract is a swallowed error.**
+Safe-navigation chains, `or {}` / `?? fallback`, and stubbed methods that
+convert "missing or wrong" into a plausible value mask the failure instead
+of handling it. Use them only where absence is a documented, expected
+state — and say so where they live. Where absence means a contract broke,
+let it surface.
+*Bad:* `user?.profile?.email ?? ""` sent onward as if the user had no email.
+*Good:* absence checked once at the boundary with a named decision; inside,
+the value is present or the code fails loudly.
+*Boundary: this is the boundary rule below applied to values, not
+exceptions — handling at the edge stays; masking in the middle goes.*
 
 ```python
 # ❌ BAD - Silent swallow
@@ -196,6 +221,16 @@ Boundary: this is the mirror of §3's "trust the types inside" — the inside
 types are domain types, and the translation happens exactly once, at the
 boundary. Thin mechanical adapters at the edge that do the translation are
 the sanctioned place for framework knowledge.
+
+**Neutralize at the sink; validation at the source is not encoding.**
+Untrusted data crossing into HTML, a log line, SQL, or a shell command gets
+the sink's own mechanism — context encoder, structured log field, bound
+parameter, argv array — at the point of emission. "We validated it on
+input" does not make a value safe to interpolate: validity and sink-safety
+are different properties, and the second is decided where the value lands.
+*Bad:* f-string the validated username into HTML or a log message.
+*Good:* template autoescaping / structured field / bound parameter — the
+mechanism the sink provides, used every time, not when remembered.
 
 ## 4. Comment the WHY, Keep Provenance Honest
 
