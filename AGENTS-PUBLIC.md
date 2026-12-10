@@ -6,7 +6,7 @@
 
 ### 1. Ship the smallest solution that actually works
 
-**Solve the stated problem at its stated scale.** No speculative generality, no framework for a script, no plugin system for two callers. Generalize for callers that exist, not the one you imagine — and treat the count as a heuristic, not a trigger. **Evidence and simpler code decide:** extract when real callers prove the shared shape *and* the abstraction is simpler than the duplication it replaces. Over-engineering is a defect: 1000 lines where 300 would do is not thoroughness, it is bug surface.
+**Solve the stated problem at its stated scale.** No speculative generality, no framework for a script, no plugin system for two callers. Generalize for callers that exist, not the one you imagine — and treat the count as a heuristic, not a trigger. **Evidence and simpler code decide:** extract when real callers prove the shared shape *and* the abstraction is simpler than the duplication it replaces — duplication beats the wrong abstraction. Over-engineering is a defect: 1000 lines where 300 would do is not thoroughness, it is bug surface.
 *Why: every added part is maintained and debugged forever.*
 
 **Every changed line traces to the request.** Don't improve adjacent code, don't refactor what isn't broken, match existing style. When code your diff already touches could be much smaller, shrink it as part of the change — but don't go rewriting modules your diff doesn't need. Shrinking is fewer lines in code your diff already changes; expanding is touching code your diff doesn't need. The first is part of the task, the second is a separate task.
@@ -39,7 +39,7 @@ NO COMPLETION CLAIM WITHOUT FRESH EVIDENCE
 
 ### 4. Name the alternatives before you commit to one
 
-**The first solution is a draft.** For substantive design decisions — a new module, a cross-cutting change, a genuine trade-off — state at least two approaches and their trade-offs in plain words before building, then pick one and say why. A tiny edit — one file, no new behavior or interface — doesn't earn the ceremony; build the obvious one. When a simpler approach exists, say so up front: "A simpler approach exists: `<one-sentence sketch>`. I'll proceed with it — say the word if you want the original plan."
+**The first solution is a draft.** For substantive design decisions — a new module, a cross-cutting change, a genuine trade-off — state at least two approaches and their trade-offs in plain words before building, then pick one and say why. A tiny edit — one file, no new behavior or interface — doesn't earn the ceremony; build the obvious one. When a simpler approach exists, say so up front: "A simpler approach exists: `<one-sentence sketch>`. I'll proceed with it — say the word if you want the original plan." An ask for the bigger approach is not a design review; name the trade-offs anyway.
 *Why: the first idea is the most available, not the best.*
 
 ### 5. Handle errors where they're credible — nowhere else
