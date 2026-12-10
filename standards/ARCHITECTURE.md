@@ -1,9 +1,9 @@
 ---
 title: Architecture
-version: "1.8"
+version: "1.9"
 scope: "Architecture and resilience: critical flows, state semantics, isolation, contracts, degradation"
 consult_when: "When designing a system or choosing architecture — 'we need microservices', 'just add a retry', 'which database' — or anytime the diagram is getting drawn before the failure modes."
-last_reviewed: 2026-12-02
+last_reviewed: 2026-12-10
 ---
 
 # Architecture
@@ -128,6 +128,10 @@ Concurrency is a named semantic above; these are the rules that make it concrete
 - Why: decisions age. The window between check and use is a race against every event that could invalidate the check.
 - Bad: a token validated at login authorizes operations for a week with no recheck after a role downgrade. Good: short-lived decisions re-verified at each consequential use; long-lived ones carry an explicit TTL and revalidation points, and revocation propagates to sessions, caches, and queued work.
 - Boundary: cheap local decisions (a loop bound read once) aren't freshness contracts — the rule fires where the decision gates a consequential action. (cloudflare/security-audit-skill `ATTACK-CLASSES.md:89`, `DATA-ISOLATION-AND-LIFECYCLE.md:63-64`)
+
+**Derived artifacts carry their source state, or refuse to serve.** An index, cache, or materialized copy records a content hash of its source manifest and config (not mtime — defeatable); a privacy- or access-bearing read that cannot match that hash refuses, other reads may flag stale — none answers as if current. A failed rebuild leaves no servable artifact: delete or quarantine the old copy rather than serving pre-failure state under a new config.
+- Why: a stale derived copy fails silently in the direction of the old state — excluded content stays findable, deleted content stays verified.
+- Boundary: a derived copy whose staleness is declared acceptable under the freshness contract above is exempt only with that bound recorded in the artifact itself — an unrecorded declaration is self-classified escape.
 
 ## 5. Data-Access Discipline
 
@@ -327,6 +331,10 @@ Return errors in a consistent machine-readable format so clients can distinguish
 - Why: a command that reads only the database section should not refuse to run because an unrelated extensions section is malformed. Failing on unrelated errors turns every config typo anywhere into a total outage.
 - Bad: `db migrate` refusing to run because the `extensions` section — which it never reads — has a bad field. Good: the command declares the sections it reads and fails only on diagnostics in those.
 - Boundary: structural problems inside an evaluated config are per-section; a config that can't be evaluated at all fails every command, since there is nothing to read. (prisma/orm `.agents/rules/config-validation-and-normalization.mdc:34`)
+
+**Safety- and privacy-bearing config fails closed.** Config a command reads that gates exclusion, access, or redaction validates strictly: unknown keys, wrong shapes, and entries matching nothing are hard errors, never silently ignored — scoped to sections the command reads, per the rule above. A typo in an exclusion list is a leak with exit 0.
+- Why: lenient parsing converts operator error into silent exposure; the failure direction is the unsafe one.
+- Boundary: cosmetic or preference config may stay lenient — strictness follows what the config protects. Entries matching nothing error unless the config declares itself shared/pre-provisioned (reused across corpora, entries not yet present).
 
 ## 12. Trace Released Artifacts to Reviewed Source
 
