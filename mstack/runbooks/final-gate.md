@@ -32,7 +32,7 @@ The run ends with exactly one verdict — `approve`, `hold`, or `inconclusive` �
    - **Wording-only change** (comments, docs, formatting with no behavior or claim change): no re-verification. Name the noise diff in the ledger so the exemption is auditable, not assumed.
    - **Minor change** (one claim's evidence touched, no hold affected): one verifier re-checks the touched claims only; untouched claims keep their verdict.
    - **Material change** (new behavior, a hold's evidence moved, claims added): full re-verification from step 1.
-   When in doubt which tier a change is, it is the higher tier.
+   Check the tiers in the order listed — first matching tier wins. When in doubt which tier a change is, it is the higher tier.
 7. Where the stakes warrant it, run an adversarial pass per the `interrogate` skill: state the intent first, feed its output into step 1 as claims to check, never auto-apply it. `skip: stakes do not warrant an adversarial pass — <why>`.
 8. Cross-model review degrades to same-model only with an explicit caveat flag: when a single model family is all that's available, the verdict carries `caveat: same-model review` and the Reply names what the second family would have checked.
 9. Render the verdict: `approve` only when every claim is verified and every hold passes; `hold` naming each blocking item; `inconclusive` when the evidence cannot decide — with what would decide it.
