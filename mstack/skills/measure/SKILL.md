@@ -31,12 +31,17 @@ number.
    `values.md#eval.run-floor` times, alternating sides (A, B, A, B) so
    warmup, lazy init, caches, and drift hit both equally. **Never
    all-A-then-all-B.** Give the median with the range. **A gap under
-   the run-to-run variation is no measurable difference.**
+   the run-to-run variation is no measurable difference.** Ballpark
+   exception: one run may size an effect, still with errors counted and
+   work proven — but a ballpark never chooses between options.
 4. **Check relevance.** Pair every micro number with the full user-facing
    path it lives in, driven at realistic data sizes and concurrency. **A
    helper that takes a sliver of a request can speed up the request by at
    most that sliver, however fast the helper gets.** Express the micro
-   number as a fraction of the whole path.
+   number as a fraction of the whole path. Check the hard limits too:
+   bytes moved against bandwidth, the serial fraction against any
+   parallel speedup. **A result past a physical limit measured a cache,
+   a no-op, or a bug — never the code.**
 5. **Rule out the usual suspects.** Count errors — failures and non-success
    responses skew differently from successes (rejections run fast;
    timeouts and retries are slow). Prove the timed region did the work: the

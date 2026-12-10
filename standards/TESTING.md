@@ -1,6 +1,6 @@
 ---
 title: Testing Discipline
-version: "1.8"
+version: "1.9"
 scope: "Test creation for agents: what to measure, seam agreement, when tests are required, anti-cheating, cost placement, suppression guards, mocking design, test shape, red-first discipline, dead-test detection, suite redundancy, verification runs, evaluating agents"
 consult_when: "When writing tests and tempted to test everything or nothing — 'do I need a test for this?', 'what should I mock?', 'is this test actually proving anything?' — or when a suite is slow, flaky, or green-but-meaningless."
 last_reviewed: 2026-12-09
@@ -141,6 +141,7 @@ This file owns test *creation discipline*. The philosophy, procedures, and gates
 4. **Constant pin.** The assertion restates a hand-maintained constant, config default, table row, or prompt string — it locks the value in two places instead of testing anything.
 5. **Fixture asserts fixture.** The assertion reads data the test built; the subject never runs inside the body.
 
+**Judge a test by two edits.** Break the behavior — the test must fail. Change only the internals, behavior intact — the test must still pass. A test that fails the second edit is pinned to implementation, not behavior. Pair every "never happens" assertion with a case where it does happen, so the absence is proven observable, and assert the error type, not the message text.
 *Why: a dead test costs CI time and review attention while catching nothing — and a constant pin actively fights the edit it guards against, failing when someone changes the value on purpose. This is the test-design implementation of §4's "a check that cannot fail does not count" and of AGENTS.md rule 3's "evidence must discriminate."*
 *Boundary: keep tests of a relation across data (a key present in two tables, a parent that exists) and compile-time checks (e.g. `*.test-d.ts`) — they assert structure, not behavior, and say so. When no honest assertion exists, delete the test instead of weakening it to green.*
 

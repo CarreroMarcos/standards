@@ -117,3 +117,4 @@ Every hub turn ends with this shape:
 - **Intake verdict:** BLOCKING / PROCEED / CONFIRM / CLEAN / NEVER-ASKED — which gate arm fired and why.
 - **Assumptions:** every logged assumption from a PROCEED path, stated plainly for correction after the fact. Empty on CLEAN or when PROCEED logged none.
 - **Next:** the first concrete action the run takes. A parked run goes here as `parked:` followed by the resume note (shape defined in ## State) — the run resumes by re-invoking `/mstack` with that note as the goal. (Deliberate scope: at intake there is no working directory to cut the note to, so the note stays chat-borne; mid-run durability belongs to the runbooks.)
+- **Steering:** each emitted principle with the decision it changed (`principle → decision`). A principle that changed no decision was named without being applied — drop it from the block rather than decorating the route with it.
