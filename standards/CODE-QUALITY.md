@@ -1,9 +1,9 @@
 ---
 title: Code Quality
-version: "2.16"
+version: "2.17"
 scope: "Code quality rules: comments, dead code, testing, verification"
 consult_when: "When about to write or change code and tempted to skip the small stuff — 'it's just a quick fix', 'the diff is obvious', 'tests would take longer than the change' — or when a review came back with nits to preempt."
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-10
 ---
 
 # Code Quality
@@ -462,6 +462,11 @@ design, and push back when a simpler approach exists — in plain words: "A
 simpler approach exists: `<one-sentence sketch>`. I'll proceed with it — say the
 word if you want the original plan."
 → §6 "State Assumptions Explicitly".
+
+**Check the docs, not your memory.** Unsure about an API, a behavior, or a
+convention? Read the official documentation or a real open-source repo that
+does it — never reconstruct from memory. Memory is a rumor; docs are the
+source.
 
 **Define success criteria up front.** Loop until verified, with a verify step for
 each action. Vague tasks become testable goals.

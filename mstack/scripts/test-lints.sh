@@ -241,5 +241,17 @@ expect 1 "rfi gate flags VS after Mongolian birga" rfi_gate "$FX/rules-integrity
 rfi_gate_no_patterns() { (rfi_hard=''; rfi_guarded=''; rfi_gate "$1"); }
 expect 2 "rfi gate extraction failure exits 2" rfi_gate_no_patterns "$FX/rules-integrity/pass-plain-ascii.md"
 
+# AGENTS twin parity: root AGENTS.md / AGENTS-PUBLIC.md must not drift.
+AP="$dir/check-agents-parity.sh"
+expect 0 "agents parity clean fixture" bash "$AP" "$FX/agents-parity/clean-a.md" "$FX/agents-parity/clean-b.md"
+expect 1 "agents parity drift flagged" bash "$AP" "$FX/agents-parity/clean-a.md" "$FX/agents-parity/drift-b.md"
+expect 1 "agents parity inline-pointer tail drift flagged" bash "$AP" "$FX/agents-parity/inline-drift-a.md" "$FX/agents-parity/inline-drift-b.md"
+expect 0 "agents parity starter-local annotation normalized" bash "$AP" "$FX/agents-parity/starter-local-a.md" "$FX/agents-parity/starter-local-b.md"
+expect 0 "agents parity repo-specific content ignored" bash "$AP" "$FX/agents-parity/repo-specific-a.md" "$FX/agents-parity/repo-specific-b.md"
+expect 0 "agents parity end-of-line pointer normalized" bash "$AP" "$FX/agents-parity/eol-pointer-a.md" "$FX/agents-parity/eol-pointer-b.md"
+expect 0 "agents parity multi-section pointer normalized" bash "$AP" "$FX/agents-parity/multi-section-a.md" "$FX/agents-parity/multi-section-b.md"
+expect 2 "agents parity missing inputs exit 2" bash "$AP" "$FX/agents-parity/no-such-a.md" "$FX/agents-parity/no-such-b.md"
+expect 0 "agents parity clean on root pair" bash "$AP"
+
 echo "test-lints: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
