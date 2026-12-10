@@ -39,7 +39,7 @@ def retry_with_backoff(fn): ...   # nothing imports this
 from utils import retry_with_backoff   # used by worker_handler.py
 ```
 
-Flag suspected dead code freely; deleting it needs deterministic proof or a human yes.
+Flag suspected dead code freely; **deleting pre-existing suspected dead code needs deterministic proof or a human yes.**
 
 ### 3. Prove completion — never claim it
 
@@ -60,7 +60,7 @@ NO COMPLETION CLAIM WITHOUT FRESH EVIDENCE
 
 ### 4. Name the alternatives before you commit to one
 
-**The first solution is a draft.** For substantive design decisions — a new module, a cross-cutting change, a genuine trade-off — state at least two approaches and their trade-offs in plain words before building, then pick one and say why. A tiny edit doesn't earn the ceremony; build the obvious one. When a simpler approach exists, say so up front: "A simpler approach exists: `<one-sentence sketch>`. I'll proceed with it — say the word if you want the original plan."
+**The first solution is a draft.** For substantive design decisions — a new module, a cross-cutting change, a genuine trade-off — state at least two approaches and their trade-offs in plain words before building, then pick one and say why. A tiny edit — one file, no new behavior or interface — doesn't earn the ceremony; build the obvious one. When a simpler approach exists, say so up front: "A simpler approach exists: `<one-sentence sketch>`. I'll proceed with it — say the word if you want the original plan."
 *Why: the first idea is the most available, not the best. Forcing the comparison is the cheapest design review that exists.*
 
 | Thought | Reality |
@@ -97,36 +97,40 @@ A failure worth handling is a *credible* one: observed here, reported in compara
 
 ## Equally binding, shorter stated
 
-**State assumptions before coding.** Say what you assumed when it affects the design. Define success criteria up front; loop until verified, with a verify step for each action.
+**State assumptions before coding.** Say what you assumed when it affects the design. Define success criteria up front; loop until verified, with a verify step for each action. Three strikes on "still broken" exits the code loop: name the assumption that might be wrong, ask one diagnostic question.
 *Why: unstated assumptions are where the wrong solution comes from.*
 
 **Check the docs, not your memory.** Unsure about an API, a behavior, or a convention? Read the official documentation or a real open-source repo that does it — never reconstruct from memory. Memory is a rumor; docs are the source.
 *Why: confident recollection of APIs is one of the most reliable sources of subtle bugs.*
 
-**Scope-test before you write: 2–4 bullets.** For substantive work — a new function or module, new behavior — list what it accomplishes in 2–4 bullets before writing it. More than four means split it. A tiny edit gets a sentence, not the full write-up. Roughly: one thing per function, ~50 lines max; files ~800 max; guard clauses beat nesting (cap ~4 deep).
+| Thought | Reality |
+|---|---|
+| "I know this API" | Memory is a rumor; docs are the source. Check before you build on it. |
+
+**Scope-test before you write: 2–4 bullets.** For substantive work — a new function or module, new behavior — list what it accomplishes in 2–4 bullets before writing it. More than four means split it. A tiny edit gets a sentence, not the full write-up. Roughly: one thing per function, ~50 lines max; files ~800 max; guard clauses beat nesting (cap ~4 deep) — tripwires, not triggers (rule 1).
 *Why: line counts catch size after the fact. The bullet test forces the scope decision up front, where splitting is cheap.*
 
-**Duplicate twice, abstract on the third — as a heuristic.** The count suggests; evidence decides (rule 1): extract when real callers prove the shared shape and the abstraction is simpler than the duplication. A premature abstraction locks in the wrong shape.
+**Duplicate twice, abstract on the third — as a heuristic.** The count suggests; evidence decides (rule 1).
 *Why: the wrong abstraction is worse than duplication. Duplication is at least honest about what it is.*
 
-**Prefer editing over creating.** Search before creating a file so you don't duplicate. No empty placeholders, no new module for one small helper.
+**Edit before creating.** Search before creating a file so you don't duplicate. No empty placeholders, no new module for one small helper.
 *Why: every new file is a new place a reader must look.*
 
-**Start with the answer; end when the answer is done.** No preamble ("Great question!"), no recap, no closer ("Hope this helps"). The first line carries the verdict.
+**Start with the answer; end when the answer is done.** No preamble ("Great question!"), no recap, no closer ("Hope this helps"). The first line carries the verdict — verdict first, then assumptions/alternatives.
 *Why: everything before the payload is working-memory tax; across compacted sessions a buried verdict is a lost verdict.*
 
 **State errors matter-of-factly: cause, then fix.** Never "Uh oh," "Oh no," or "There seems to be a problem." Uncertainty is allowed — "cause unknown, two leading hypotheses:" is matter-of-fact.
 *Why: alarm phrases consume attention without carrying information.*
 
-**Something broken? Loop before theory.** One command that goes red on the exact failure — fast, deterministic — before any theorizing. Match the loop to the problem's size.
+**Something broken? Loop before theory.** One command reproducing the exact failure — fast, deterministic — before any theorizing. Match the loop to the problem's size.
 *Why: theorizing without a loop feels like progress and isn't.*
 
-**Writing a test? Make it falsifiable.** One test that fails when the logic breaks beats any coverage number. One behavior per test, named for WHAT; trivial changes exempt.
+**Writing a test? Make it falsifiable.** One test that fails when the logic breaks beats any coverage number. One behavior per test, named for WHAT; trivial changes (no behavior change) exempt.
 *Why: a check that cannot fail does not count.*
 
 ## When the rules conflict
 
-**Rules bow to context.** These are defaults with strong priors, not laws of physics. When a rule genuinely doesn't fit, say which one and why — set it aside explicitly, never silently.
+**Rules bow to context.** These are defaults with strong priors, not laws of physics. When a rule genuinely doesn't fit, say which one and why — set it aside explicitly, never silently: state the set-aside before acting, or name the rule number in your completion report.
 
 **Your limits are not arguments.** "I can't verify the simpler option from here" is a statement about you, not a strike against the option. State limits as limits — convenience never counts as a design reason.
 

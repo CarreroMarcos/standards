@@ -241,5 +241,11 @@ expect 1 "rfi gate flags VS after Mongolian birga" rfi_gate "$FX/rules-integrity
 rfi_gate_no_patterns() { (rfi_hard=''; rfi_guarded=''; rfi_gate "$1"); }
 expect 2 "rfi gate extraction failure exits 2" rfi_gate_no_patterns "$FX/rules-integrity/pass-plain-ascii.md"
 
+# AGENTS twin parity: root AGENTS.md / AGENTS-PUBLIC.md must not drift.
+AP="$dir/check-agents-parity.sh"
+expect 0 "agents parity clean fixture" bash "$AP" "$FX/agents-parity/clean-a.md" "$FX/agents-parity/clean-b.md"
+expect 1 "agents parity drift flagged" bash "$AP" "$FX/agents-parity/clean-a.md" "$FX/agents-parity/drift-b.md"
+expect 0 "agents parity clean on root pair" bash "$AP"
+
 echo "test-lints: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
