@@ -249,6 +249,7 @@ expect 1 "agents parity inline-pointer tail drift flagged" bash "$AP" "$FX/agent
 expect 0 "agents parity starter-local annotation normalized" bash "$AP" "$FX/agents-parity/starter-local-a.md" "$FX/agents-parity/starter-local-b.md"
 expect 0 "agents parity repo-specific content ignored" bash "$AP" "$FX/agents-parity/repo-specific-a.md" "$FX/agents-parity/repo-specific-b.md"
 expect 0 "agents parity end-of-line pointer normalized" bash "$AP" "$FX/agents-parity/eol-pointer-a.md" "$FX/agents-parity/eol-pointer-b.md"
+expect 0 "agents parity multi-section pointer normalized" bash "$AP" "$FX/agents-parity/multi-section-a.md" "$FX/agents-parity/multi-section-b.md"
 expect 2 "agents parity missing inputs exit 2" bash "$AP" "$FX/agents-parity/no-such-a.md" "$FX/agents-parity/no-such-b.md"
 expect 0 "agents parity clean on root pair" bash "$AP"
 
