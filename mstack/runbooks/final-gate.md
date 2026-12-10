@@ -56,7 +56,7 @@ One instantiation of the machinery above — read it as a filled-in form, not as
 
 - **Finding ledger as review brief:** the loop's review bot assembles the ledger as its review output — one row per finding, each with evidence and a disposition state.
 - **Holds the loop contract declares:**
-  - merge policy: the human's own repos merge on the human's click only; code PRs merge after the review bot's APPROVE verdict plus green CI;
+  - merge policy: the human's own repos merge only on the human's explicit word; code PRs merge after the review bot's APPROVE verdict plus green CI plus the operator's explicit word;
   - dated branch + PR, never direct to main;
   - destructive-scope confirmation before any deletion;
   - freeze rule — no re-litigated finding passes the gate;
@@ -64,4 +64,4 @@ One instantiation of the machinery above — read it as a filled-in form, not as
   - coordination off-thread — no agent posts in the PR thread; only the review bot and the human post there;
   - the review bot's infra-failure confident-stop is honored where it fired.
 - **Adversarial pass:** a different model family reviews the fixer work (the "Oracle" setup in this loop); on a single-family harness the verdict carries the caveat from step 8.
-- **Merge gate:** the review bot's verdict is advisory — the human's click is the gate.
+- **Merge gate:** the review bot's verdict is advisory — the human's explicit word is the gate.

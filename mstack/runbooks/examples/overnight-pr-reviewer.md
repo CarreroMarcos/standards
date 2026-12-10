@@ -14,14 +14,14 @@ This is one instantiation of `runbooks/overnight-orchestrator.md`: how the autho
 
 - **Repo:** the PR-reviewer — two serverless functions (ingress + worker), infrastructure as code, a managed Terraform workspace. The loop's job: spec-to-gate hardening cycles overnight.
 - **Host:** a headless Ubuntu host, one tmux session per run. The run survives disconnects because tmux does.
-- **Branch:** a dated branch per run, opened as a PR against main. The orchestrator merges only on the author's explicit word — never on its own judgment.
+- **Branch:** a dated branch per run, opened as a PR against main. The orchestrator merges only on the operator's explicit word — never on its own judgment.
 
 ## The dev-loop shape
 
 Spec → implement → bot-review → gate, per unit. Implement the smallest change that could falsify the current hypothesis; discard what didn't help instead of accumulating it.
 
 - The bot review is advisory, but every finding must be dispositioned — per `runbooks/bot-review-loop.md` (recheck discipline, the freeze rule on dispositioned findings, off-thread coordination: only the bot and the author post in PR threads).
-- The merge gate: Oracle APPROVE plus green CI on the final diff, or a dead-end write-up. No code merges without both.
+- The merge gate: Oracle APPROVE plus green CI on the final diff plus the operator's explicit word, or a dead-end write-up. No code merges without all three.
 
 ## Repo policy
 

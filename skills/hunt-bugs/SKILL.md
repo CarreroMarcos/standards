@@ -8,7 +8,7 @@ description: Use when you want latent bugs found in working code or a diff under
 ## Purpose
 Find real bugs hiding in working code — every finding proven, none speculative.
 
-Canonical copy; the `mstack/skills/hunt-bugs/` copy is a declared self-contained delta.
+Canonical copy; the `mstack/skills/hunt-bugs/` copy is a declared self-contained delta. Behavior changes mirror to the delta in the same PR (paths adjusted).
 
 ## Workflow
 1. **Charter.** State the scope (files or diff) and the bug classes under hunt. Time-box the hunt — if the box expires mid-lens, report the remaining classes as "not examined", never as clean.
