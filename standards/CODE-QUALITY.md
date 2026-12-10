@@ -1,9 +1,9 @@
 ---
 title: Code Quality
-version: "2.16"
+version: "2.17"
 scope: "Code quality rules: comments, dead code, testing, verification"
 consult_when: "When about to write or change code and tempted to skip the small stuff — 'it's just a quick fix', 'the diff is obvious', 'tests would take longer than the change' — or when a review came back with nits to preempt."
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-09
 ---
 
 # Code Quality
@@ -340,7 +340,7 @@ enforce, not claims it can't.
 adjacent code, don't refactor what isn't broken, match existing style.
 → ENGINEERING_PRINCIPLES.md §6 "Change Safety & Decision Discipline" (smallest change).
 
-If 200 lines could be 50, rewrite it — when the code your task already touches could be much smaller, shrink it as part of the change. Don't go rewriting modules your diff doesn't otherwise need. Minimum code that solves the problem,
+If 200 lines could be 50, rewrite it — when the code your task already touches runs to more than twice the lines the same behavior needs, shrink it as part of the change. Don't go rewriting modules your diff doesn't otherwise need. Minimum code that solves the problem,
 nothing speculative.
 → ENGINEERING_PRINCIPLES.md §1 "Design Principles" (Beck's design rules).
 
