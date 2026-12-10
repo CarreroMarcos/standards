@@ -21,9 +21,9 @@ done
 normalize() {
   # Drop title (line 1), everything from the sacred heading down, whole
   # pointer lines, and inline pointer fragments; collapse blank runs.
-  sed -e '1d' -e '/^## Repo-specific$/,$d' -e '/^→ \(Deep cut: \)\?standards\//d' \
-      -e 's/ → standards\/[A-Za-z0-9_\/-]*\.md\( §[0-9]*\)\?\( (the ≥2-approaches requirement is starter-local)\)\?\.//g' \
-      -e 's/ → standards\/[A-Za-z0-9_\/-]*\.md\( §[0-9]*\)\?$//' "$1" \
+  sed -E -e '1d' -e '/^## Repo-specific$/,$d' -e '/^→ (Deep cut: )?standards\//d' \
+      -e 's/ → standards\/[A-Za-z0-9_\/-]*\.md( §[0-9]*)?( \(the ≥2-approaches requirement is starter-local\))?\.//g' \
+      -e 's/ → standards\/[A-Za-z0-9_\/-]*\.md( §[0-9]*)?$//' "$1" \
     | sed -e '/^---$/d' | cat -s
 }
 # mktemp files (atomic, 0600), never a fixed /tmp path: a predictable path
