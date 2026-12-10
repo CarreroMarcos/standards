@@ -167,7 +167,7 @@ expect 1 "check-values no values file"  bash "$VV" "$FX/does-not-exist.md" "$FX/
 expect 0 "check-fixtures clean fixture" bash "$CF" "$FX/check-fixtures/clean.md"
 expect 1 "check-fixtures violation fixture exit 1" bash "$CF" "$FX/check-fixtures/clean.md" "$FX/check-fixtures/violation.md"
 expect_output "check-fixtures bad prefix reported" "lacks P/F prefix" bash "$CF" "$FX/check-fixtures/violation.md"
-expect_output "check-fixtures bad verdict reported" "not in {CLEAN, PROCEED, CONFIRM, BLOCKING, NEVER-ASKED}" bash "$CF" "$FX/check-fixtures/violation.md"
+expect_output "check-fixtures bad verdict reported" "not in {CLEAN, PROCEED, CONFIRM, BLOCKING, DESIRE, NEVER-ASKED}" bash "$CF" "$FX/check-fixtures/violation.md"
 expect_output "check-fixtures duplicate reported" "duplicate row id 'P1'" bash "$CF" "$FX/check-fixtures/violation.md"
 # Self-hosting: the shipped fixture must be structurally sound, and the
 # router docs must actually reference it (a fixture nobody cites is a wish).

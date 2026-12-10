@@ -38,8 +38,8 @@ for target in "$@"; do
     [ -n "$prompt" ] || { echo "$target:$lineno: empty prompt cell" >&2; fail=1; }
     [ -n "$route" ] || { echo "$target:$lineno: empty route cell" >&2; fail=1; }
     case "$verdict" in
-      CLEAN|PROCEED|CONFIRM|BLOCKING|NEVER-ASKED) ;;
-      *) echo "$target:$lineno: verdict '$verdict' not in {CLEAN, PROCEED, CONFIRM, BLOCKING, NEVER-ASKED}" >&2; fail=1 ;;
+      CLEAN|PROCEED|CONFIRM|BLOCKING|DESIRE|NEVER-ASKED) ;;
+      *) echo "$target:$lineno: verdict '$verdict' not in {CLEAN, PROCEED, CONFIRM, BLOCKING, DESIRE, NEVER-ASKED}" >&2; fail=1 ;;
     esac
     case " $seen " in
       *" $id "*) echo "$target:$lineno: duplicate row id '$id'" >&2; fail=1 ;;

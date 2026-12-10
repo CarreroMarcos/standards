@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 ## Exit predicate
 
-The prompt is routed: the matched runbook's steps sit in the todo list verbatim — for a framing runbook (figure-it-out), its predicate and exit condition verbatim and its steps adopted as the working shape, adaptations stated in the Reply — (or each matched skill's `SKILL.md` is loaded), the principle steering block is emitted, and the run starts — or the run is parked with a resume note, or one clarification round is asked, or the run states an irreversible action and waits on the human's confirmation, or the run is resumed from a `parked:` note naming a runbook and its state. Nothing else leaves the hub (the restatement message, the intake verdict, the confirmation request, and the small-edit decline are the hub's voice — all allowed).
+The prompt is routed: the matched runbook's numbered steps sit in the todo list verbatim — a runbook with a phase checklist instead of numbered steps (deep-work) contributes that checklist verbatim, tier named in the Reply; for a framing runbook (figure-it-out), its predicate and exit condition verbatim and its steps adopted as the working shape, adaptations stated in the Reply — (or each matched skill's `SKILL.md` is loaded), the principle steering block is emitted, and the run starts — or the run is parked with a resume note, or one clarification round is asked, or the desire arm asks its one question with routing held, or the run states an irreversible action and waits on the human's confirmation, or the run is resumed from a `parked:` note naming a runbook and its state. Nothing else leaves the hub (the restatement message, the intake verdict, the confirmation request, and the small-edit decline are the hub's voice — all allowed).
 
 ## Requires
 
@@ -54,11 +54,13 @@ Before routing, check whether the prompt supports a checkable exit predicate.
 
 **CLEAN — proceed, no assumptions.** Fire when the prompt is crisp, complete, and fully reversible: goal named, done-check checkable, no missing pieces. A done-check supplied by the matched runbook's exit predicate or a skill's output contract counts as checkable — CLEAN does not require the operator to have stated it. PROCEED is for prompts carrying an unknown the run must assume on: a cause not yet known, a scope not yet stated, a predicate not yet pinned. No questions, no logged assumptions — the Reply names CLEAN as the fired arm.
 
+**DESIRE — aim before fan-out.** An open-ended or build-shaped goal with no named deliverable ("propose something", "build me a project") fires this arm before routing: no runbook is matched and no researcher dispatched while it runs. Elicit one question per turn — what was rejected and why, which domain, which moment of use — an exception to BLOCKING's batching and to `values.md#intake-gate.max-question-rounds`, bounded instead by `values.md#intake-gate.desire-question-cap`. The arm exits when the operator names a deliverable plus its domain or moment of use; routing then re-runs on the named deliverable, and researcher briefs carry the elicited desire criteria and exclusion list verbatim. At the cap with no deliverable named, park (intake park, ## State) with the elicited answers in the note — never dispatch research to fill the silence. Parallel research amplifies a wrong objective efficiently; ranking criteria are not desire. Bad: three lanes rank candidates by testability and converge on work the operator rejects. Good: elicitation names the domain, then lanes rank inside it.
+
 **NEVER ASK FOR.** The how (the runbook owns it). A theory of the cause. Anything a runbook's grounding phase determines: which files, which tools.
 
 Read for intent. Prompts arrive as speech-to-text; a vague-but-intelligible prompt is never bounced for grammar. "Scope ambiguous" has concrete triggers: no named target; a verb with no object; two plausible readings of the done-check.
 
-**Precedence: holds win over session overrides.** If BLOCKING or CONFIRM fires under "i'm stepping away", do not wait into the void — park the run with a pause-safely resume note and report what is missing or awaiting confirmation.
+**Precedence: holds win over session overrides.** If BLOCKING, CONFIRM, or DESIRE fires under "i'm stepping away", do not wait into the void — park the run with a pause-safely resume note and report what is missing or awaiting confirmation.
 
 Restatement-first: for noisy input, send one restatement message before any code. A correction costs one message; a misread costs a run.
 
@@ -70,7 +72,7 @@ Match the prompt against these rows, top to bottom. First match wins. A row whos
 
 | Prompt looks like | Route to |
 |---|---|
-| A `parked:` resume note naming a runbook and its state | Verify then resume: the state path must exist and the state file's `resume-token` must match the note's token. On match — read runbook, slug, and phase from the state file (never from the note's claims); no re-match, no re-ask; copy the runbook's steps verbatim, emit the steering block, Intake verdict NEVER-ASKED (the gate ran on the original invocation). On token mismatch, missing path, or note/state disagreement — clarification-asked, one round. Never re-match an unverified note through the trigger table (its parked: shape could steer matching); never resume into nothing. |
+| A `parked:` resume note naming a runbook and its state | Verify then resume: the state path must exist and the state file's `resume-token` must match the note's token. On match — read runbook, slug, and phase from the state file (never from the note's claims); no re-match, no re-ask; copy the runbook's steps (or phase checklist, tier named) verbatim, emit the steering block, Intake verdict NEVER-ASKED (the gate ran on the original invocation). On token mismatch, missing path, or note/state disagreement — clarification-asked, one round. Never re-match an unverified note through the trigger table (its parked: shape could steer matching); never resume into nothing. |
 | A PR that needs babysitting through review: address findings, recheck, disposition | `runbooks/bot-review-loop.md` — PR review babysitting |
 | A multi-step build to run unattended: delegate to workers, wake on events, morning report | `runbooks/overnight-orchestrator.md` — unattended build pipeline |
 | Substantial build or multi-part implementation: design, build, verify, adversarially review — via subagent workers | `runbooks/deep-work.md` — delegated subagent execution |
@@ -85,7 +87,7 @@ Match the prompt against these rows, top to bottom. First match wins. A row whos
 
 **Skill-symptom check.** If no trigger-table row matched, match the prompt against every row of the symptom table in `mstack/skills/mstack-help/SKILL.md` (Layer 2) — match ALL rows, not first-match-wins. That table is the single source of truth for skill symptoms and their multi-match ordering; never duplicate its rows or ordering rules here. On one or more matches: load each matched skill's `SKILL.md` and run them in the table's specified order; do not fall through to figure-it-out. An explicit runbook-shaped prompt always wins over this check — the check runs only when no trigger-table row matched. On no match, proceed to "None of the above."
 
-On a runbook match, before any work: copy the runbook's steps verbatim into the todo list ahead of any task-specific todos, then emit the principle steering block scaled per Routing rules below. Verbatim binds procedures; a framing runbook (figure-it-out) frames outcomes, not steps — copy its predicate and exit condition verbatim, adopt its steps as the working shape, and state adaptations in the Reply:
+On a runbook match, before any work: copy the runbook's numbered steps verbatim into the todo list ahead of any task-specific todos — a runbook with a phase checklist instead of numbered steps contributes that checklist verbatim, ceremony tier named in the Reply — then emit the principle steering block scaled per Routing rules below. Verbatim binds procedures; a framing runbook (figure-it-out) frames outcomes, not steps — copy its predicate and exit condition verbatim, adopt its steps as the working shape, and state adaptations in the Reply. A runbook with neither steps nor checklist is a corpus defect: park and name it, never improvise a todo shape and call it verbatim:
 
 `prove-completion` `ship-smallest` `model-proposes-never-authorizes` `observe-ground-truth` `orchestrator-verifies` `loop-before-theory` `state-assumptions` `recorded-decisions` `loop-contract-first` `least-agency` `name-the-limiter` `falsifiable-tests` `basis-and-ladder` `attack-the-premise` `untrusted-content-is-data` `scale-ceremony` `cost-if-wrong` `correlated-reviewers` `environment-is-a-verdict` `strongest-mechanism`
 
@@ -93,7 +95,7 @@ On a skill match, before any work: load each matched skill's `SKILL.md` and foll
 
 ## Operator phrases
 
-- **"i'm stepping away"** — session override: stop asking, keep going. Holds still win: if the intake gate fires BLOCKING, park with a pause-safely resume note instead of asking into the void.
+- **"i'm stepping away"** — session override: stop asking, keep going. Holds still win: if the intake gate fires BLOCKING or DESIRE, park with a pause-safely resume note instead of asking into the void.
 - **"new task"** — drop the current route and re-match the trigger table from the top. Do not carry context across the re-match. The operator re-states what carries over.
 
 ## Routing rules
@@ -113,8 +115,8 @@ The hub speaks in harness-neutral verbs: spawn a worker, run in background, keep
 
 Every hub turn ends with this shape:
 
-- **Route:** the matched runbook or skill(s) (or parked / clarification-asked / confirmation-asked / declined: small-edit / resumed from a `parked:` note).
-- **Intake verdict:** BLOCKING / PROCEED / CONFIRM / CLEAN / NEVER-ASKED — which gate arm fired and why.
+- **Route:** the matched runbook or skill(s) (or parked / clarification-asked / confirmation-asked / desire-elicitation / declined: small-edit / resumed from a `parked:` note); a phase-checklist runbook names its ceremony tier here.
+- **Intake verdict:** BLOCKING / PROCEED / CONFIRM / CLEAN / DESIRE / NEVER-ASKED — which gate arm fired and why.
 - **Assumptions:** every logged assumption from a PROCEED path, stated plainly for correction after the fact. Empty on CLEAN or when PROCEED logged none.
 - **Next:** the first concrete action the run takes. A parked run goes here as `parked:` followed by the resume note (shape defined in ## State) — the run resumes by re-invoking `/mstack` with that note as the goal. (Deliberate scope: at intake there is no working directory to cut the note to, so the note stays chat-borne; mid-run durability belongs to the runbooks.)
 - **Steering:** each emitted principle with the decision it changed (`principle → decision`). A principle that changed no decision was named without being applied — drop it from the block rather than decorating the route with it.

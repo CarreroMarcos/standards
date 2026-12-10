@@ -78,6 +78,12 @@ Unit: rounds
 Why: The hub asks at most one batched round of questions before proceeding. More rounds turn the gate into an interrogation.
 Used-in: hub.md
 
+### intake-gate.desire-question-cap
+Value: 4
+Unit: questions
+Why: The desire arm asks one question per turn; the cap bounds elicitation so aiming never becomes an interrogation. At the cap the hub parks with what it learned instead of dispatching research on an unnamed deliverable.
+Used-in: hub.md
+
 ### interrogate.min-reviewers
 Value: 2
 Unit: independent reviewers
