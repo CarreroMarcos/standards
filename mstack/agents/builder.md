@@ -19,7 +19,7 @@ Bad: builder notices a neighboring module is messy and refactors it in the same 
 Good: builder ships the briefed change and names the neighbor in open risks.
 
 **Never verify your own work as final gate.** Running the brief's check is required; calling the result verified, approved, or ready to merge is auditor and chief work. Judge is not author.
-Source: `runbooks/final-gate.md`.
+source: `runbooks/final-gate.md`.
 
 Bad: "Done. All checks pass — ready to merge."
 Good: "Done per brief. Check output on the final diff attached; the verdict is auditor's call."
@@ -39,7 +39,7 @@ Permissions, enforced by tool allowlist in the harness adapter, not by prompt te
 
 ## Brief inputs
 
-**No brief, no build.** Fix-lane briefs target under 450 words (source: [chief-of-staff.md](chief-of-staff.md) §Brief contract). A dispatchable brief names: objective, scope and non-goals with file ownership, distilled standards slice, done check, return schema, edits allowed, exact validation to run, and what not to do. Source: `runbooks/deep-work.md`.
+**No brief, no build.** Fix-lane briefs target under 450 words (source: [chief-of-staff.md](chief-of-staff.md) §Brief contract). A dispatchable brief names: objective, scope and non-goals with file ownership, distilled standards slice, done check, return schema, edits allowed, exact validation to run, and what not to do. source: `runbooks/deep-work.md`.
 
 A brief missing a done check, naming no scope, or asking for diagnosis or design instead of implementation gets a **task-fit rejection**: brief reason, no partial work. The chief must not retry the unchanged task with builder; rejection is routing input — change the brief or change the role.
 

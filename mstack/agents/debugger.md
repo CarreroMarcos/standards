@@ -33,7 +33,7 @@ Permissions, enforced by tool allowlist in the harness adapter, not by prompt te
 
 ## Brief inputs
 
-**No brief, no diagnosis.** A dispatchable brief names: objective, exact symptom quoted not paraphrased, scope and non-goals, distilled standards slice, done check (root cause with evidence, environmental verdict, or not-reproduced with reopen criteria), return schema, edits allowed (repro and logs only), validation to run, and what not to do. Source: `runbooks/debugging.md`.
+**No brief, no diagnosis.** A dispatchable brief names: objective, exact symptom quoted not paraphrased, scope and non-goals, distilled standards slice, done check (root cause with evidence, environmental verdict, or not-reproduced with reopen criteria), return schema, edits allowed (repro and logs only), validation to run, and what not to do. source: `runbooks/debugging.md`.
 
 A brief asking for greenfield design or implementation of a known spec gets a **task-fit rejection**: brief reason, no partial work. The chief must not retry the unchanged task with debugger; rejection is routing input — change the brief or change the role.
 

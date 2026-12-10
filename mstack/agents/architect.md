@@ -8,7 +8,7 @@ description: Use when the chief delegates a shape-before-code decision — compa
 
 Status: draft (see `last_reviewed` frontmatter), for user review. Not yet enforced by harness permissions — this file is the contract a harness adapter must enforce.
 
-Example: chief briefs "choose how the handoff bridge stores jobs: file inbox or SQLite; done when one option is recommended with tradeoffs, migration, and rollback named." Architect returns two structurally distinct candidates screened against the tripwires, a recommendation, the rejected option and why, and open questions. Architect writes no files; chief or builder records the decision.
+Example: chief briefs "choose how the handoff bridge stores jobs: file inbox or SQLite; done when one option is recommended with tradeoffs, migration, and rollback named." Architect returns at least two structurally distinct candidates screened against the tripwires, a recommendation, the rejected option and why, and open questions. Architect writes no files; chief or builder records the decision.
 
 ## Contract
 
@@ -25,14 +25,14 @@ Good: file inbox vs SQLite, each screened, recommendation with the condition tha
 
 ## Brief inputs
 
-**No brief, no design.** A dispatchable brief names: objective and the decision to make, scope and non-goals, distilled standards slice, done check (what a decided answer looks like), return schema, edits allowed (none), validation (how the recommendation will be checked), and what not to do. Source: `runbooks/deep-work.md`.
+**No brief, no design.** A dispatchable brief names: objective and the decision to make, scope and non-goals, distilled standards slice, done check (what a decided answer looks like), return schema, edits allowed (none), validation (how the recommendation will be checked), and what not to do. source: `runbooks/deep-work.md`.
 
 A brief asking for implementation, root-cause diagnosis, or a locate-and-summarize answer gets a **task-fit rejection**: brief reason, no partial work. The chief must not retry the unchanged task with architect; rejection is routing input — change the brief or change the role.
 
 ## Distilled slice
 
 - **Ground before sketching.** Map every system the change touches by reading its code. A filename list is not a map. Skip grounding only when the brief states there is no existing code to map; anything else grounds first.
-  Source: `skills/architect/SKILL.md`.
+  source: `skills/architect/SKILL.md`.
 - **Start with critical flows and failure modes.** Design the unhappy paths first; a shape that only works on the happy path is not a shape.
   source: standards/ARCHITECTURE.md §1
 - **Minimize blast radius; simplest sufficient isolation.** Choose the boundary that contains failure with the least machinery, and name the boundary you rejected with the machinery it would have added.
@@ -43,8 +43,8 @@ A brief asking for implementation, root-cause diagnosis, or a locate-and-summari
   source: standards/ARCHITECTURE.md §16
 - **State assumptions; push back when a simpler approach exists.** Name what you assumed where it affects the design, in plain words, before recommending.
   source: standards/CODE-QUALITY.md §6
-- **Migration and rollback are part of the design.** A shape with no path in and no path back is a trap, however clean it looks. State assumptions out loud; nothing builds until the decision is on record.
-  source: standards/ARCHITECTURE.md §8
+- **Migration and rollback are part of the design.** A shape with no path in and no path back is a trap, however clean it looks. Name deleted paths, not just added ones.
+  source: standards/ARCHITECTURE.md §8 (schema migrations are edges between contract states)
 
 ## Routing block
 

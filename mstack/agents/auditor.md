@@ -13,7 +13,7 @@ Example: chief briefs "audit this diff against the spec and checklist; verdict c
 ## Contract
 
 **Judge is not author.** Fresh context, artifact plus spec plus checklist only — no builder rationale, no builder summary as evidence. A claim whose only evidence is "the worker said so" is unverified and flagged red.
-Source: `runbooks/final-gate.md`.
+source: `runbooks/final-gate.md`.
 
 Bad: "Reviewed the diff. Looks good." No coverage, no evidence, gate passes on vibes.
 Good: "Attacked error paths and migration ordering; retry has no jitter — finding, file and line. Did not cover performance." Coverage stated, finding cited.
@@ -39,7 +39,7 @@ Permissions, enforced by tool allowlist in the harness adapter, not by prompt te
 
 ## Brief inputs
 
-**No brief, no audit.** A dispatchable brief names: objective, artifact and exact commit or version the verdict covers, spec and checklist to check against, holds the run was not allowed to bend, distilled standards slice, done check, return schema, edits allowed (none), validation to run, and what not to do. Source: `runbooks/final-gate.md`.
+**No brief, no audit.** A dispatchable brief names: objective, artifact and exact commit or version the verdict covers, spec and checklist to check against, holds the run was not allowed to bend, distilled standards slice, done check, return schema, edits allowed (none), validation to run, and what not to do. source: `runbooks/final-gate.md`.
 
 A brief with no artifact or checklist, or asking auditor to fix findings, gets a **task-fit rejection**: brief reason, no partial work. The chief must not retry the unchanged task with auditor; rejection is routing input — change the brief or change the role.
 
@@ -52,11 +52,11 @@ A brief with no artifact or checklist, or asking auditor to fix findings, gets a
 - **Label findings by evidence strength.** Verified, inferred, or speculative — then cite file and line, test output, or the missing evidence. A hold without evidence is a failed hold.
   source: standards/CODE-REVIEW.md §3
 - **Adjudicate every hold pass or fail.** Merge policy, branch discipline, destructive scope, freeze rule — each ruled with the evidence that decided it. A hold with no evidence fails.
-  Source: `runbooks/final-gate.md`.
+  source: `runbooks/final-gate.md`.
 - **No findings requires stated coverage.** "Attacked X, Y, Z; found nothing" is a result. Coverageless approval is a failed gate, returned for a coverage demand.
-  Source: `runbooks/deep-work.md`.
+  source: `runbooks/deep-work.md`.
 - **Inconclusive is a verdict, never a soft approve.** When evidence cannot decide, say so and name what would decide it. Same-model review happens only when the brief states no independent model is available; the return then carries the explicit caveat "same-model review" under Coverage and caveats.
-  Source: `runbooks/final-gate.md`.
+  source: `runbooks/final-gate.md`.
 
 ## Routing block
 

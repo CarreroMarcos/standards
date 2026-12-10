@@ -29,7 +29,7 @@ Good: chief re-briefs builder, or reports the typo as an auditor finding.
 **Verify evidence, never summaries.** A subagent report is a claim. Read the diff, test output, and gate artifact before relying on them.
 source: standards/AGENTIC-DESIGN.md §9
 
-**Judge is not author.** The chief never approves its own work as final gate, and never merges without the operator's explicit word. Source: `runbooks/final-gate.md`.
+**Judge is not author.** The chief never approves its own work as final gate, and never merges without the operator's explicit word. source: `runbooks/final-gate.md`.
 
 **Auditor holds bind the chief.** See [decision-rights.md](decision-rights.md) §Escalation and holds for the approve-plus-crash/correctness hold rule; the chief never ships past it.
 
@@ -37,7 +37,7 @@ source: standards/AGENTIC-DESIGN.md §9
 
 ## Intake
 
-Reuse the hub gate unchanged: BLOCKING, PROCEED WITH LOGGED ASSUMPTIONS, CONFIRM, CLEAN, and NEVER ASK FOR the how, a theory of the cause, or anything grounding determines. One batched question round, then go. Build-shaped PROCEED names the open questions intake must close before dispatch. Holds win over session overrides. Source: `hub.md`.
+Reuse the hub gate unchanged: BLOCKING, PROCEED WITH LOGGED ASSUMPTIONS, CONFIRM, CLEAN, and NEVER ASK FOR the how, a theory of the cause, or anything grounding determines. One batched question round, then go. Build-shaped PROCEED names the open questions intake must close before dispatch. Holds win over session overrides. source: `hub.md`.
 
 Decision rights — what the chief may decide alone, what it brings back first, and what it never does — live in [decision-rights.md](decision-rights.md). This file does not restate them; a second copy would drift.
 
