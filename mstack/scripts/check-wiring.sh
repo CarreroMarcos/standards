@@ -27,7 +27,7 @@ section() {
 # has_token <text> <value>: whole-token, case-insensitive; a value may be a
 # phrase ("tier-skip recorded") — boundaries are non [a-z0-9-] characters.
 has_token() {
-  printf '%s' "$1" | tr 'A-Z' 'a-z' | grep -qE "(^|[^a-z0-9-])$(printf '%s' "$2" | tr 'A-Z' 'a-z' | sed 's/[][\.*^$/]/\\&/g')([^a-z0-9-]|\$)"
+  printf '%s' "$1" | tr 'A-Z' 'a-z' | grep -qE "(^|[^a-z0-9-])$(printf '%s' "$2" | tr 'A-Z' 'a-z' | sed 's/[][\\.*^$+?(){}|]/\\&/g')([^a-z0-9-]|\$)"
 }
 # inline_invoked <skill>: a non-negated backticked mention in a runbook.
 inline_invoked() {
