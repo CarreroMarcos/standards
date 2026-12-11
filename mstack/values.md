@@ -120,6 +120,12 @@ Unit: re-reviews
 Why: A phase gate gets one initial review plus two re-reviews. Past that, the disagreement is about risk tolerance, not evidence — record the residual risk and ask the operator.
 Used-in: runbooks/deep-work.md
 
+### final-gate.test-ratio-tripwire
+Value: 1.5
+Unit: x
+Why: Test code (excl. fixtures/support) past ~1.5x the runtime it covers trips a bloat alarm at the final gate — tripwire, not gate. Evidence n=1 (2.49x bloated vs 1.13x lean, same project); starting heuristic, recalibrate per suite.
+Used-in: runbooks/final-gate.md, principles-distilled.md
+
 ## Allowlist
 
 Structural literals that are not magic numbers. The lint ignores these;

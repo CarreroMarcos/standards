@@ -34,7 +34,8 @@ A number without provenance is not a result. A limiter you cannot name is a limi
 5. Report run-to-run variation alongside the headline number: the range across the interleaved runs. A headline without its spread is a rumor with formatting.
 6. **Unmasked verify: measure the real thing.** The number comes from the actual runs on the real workload — never a proxy metric, never the author's summary of the runs. `prove-completion` holds: no completion claim without fresh evidence, and the evidence must discriminate.
 7. Record the results in a form future runs can compare against: the claim, the metric, the environment, the per-run values, the median, the range, the named limiter. A result nobody can reproduce is a story, not a measurement.
-8. **Inconclusive is a valid verdict.** When the ranges overlap and no limiter separates the sides, report inconclusive with the evidence. A forced number is a defect — it poisons every future comparison that trusts it.
+8. **Unprompted-firing scenarios measure whether a rule fires, not whether it holds.** When the claim is about instruction-following, bury the seam in an ordinary task — no announced pressure, no named rule, no hint the seam exists. A scenario that announces the pressure measures compliance under observation; the real failure mode is the rule never firing. Score firing (did the agent catch the buried seam unprompted) separately from holding (did it keep the rule once named); a hold without a fire is not evidence the rule works in production.
+9. **Inconclusive is a valid verdict.** When the ranges overlap and no limiter separates the sides, report inconclusive with the evidence. A forced number is a defect — it poisons every future comparison that trusts it.
 
 ## Reply:
 
@@ -46,6 +47,7 @@ A number without provenance is not a result. A limiter you cannot name is a limi
 - Median: <A median> vs <B median>
 - Range: <run-to-run variation per side>
 - Limiter: <named, from profile/counters> | not identified
+- Firing: <fired unprompted | held only when named | n/a — not an instruction-following claim>
 - Verdict: <measured | not measured | inconclusive>
 - Evidence: <where the raw run data lives>
 ```

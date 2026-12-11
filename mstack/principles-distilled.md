@@ -185,3 +185,47 @@ Bad: "Added a comment telling agents not to mutate shared state." (the next agen
 Good: "Made the shared state immutable — the wrong code no longer compiles."
 
 source: pstack principle-encode-lessons-in-structure (adapted)
+
+### fail-closed-config
+
+**Safety/privacy config fails closed — unknown keys, wrong shapes, and entries matching nothing are hard errors, never silently ignored.**
+
+*Why: lenient parsing turns operator error into silent exposure; a typo in an exclusion list is a leak with exit 0. Shared/pre-provisioned config declares itself to exempt unmatched entries.*
+
+Bad: unknown key `exclud` ignored; the excluded file indexes and prints, exit 0.
+Good: load refuses, naming the unknown key; nothing indexes.
+
+source: standards/ARCHITECTURE.md §11
+
+### bind-derived-artifacts
+
+**Derived artifacts bind to source state — an index/cache/DB records a content hash of its source manifest + config; privacy/access-bearing reads refuse on mismatch.**
+
+*Why: stale copies fail toward the old state — excluded content stays findable. A failed rebuild leaves no servable stale artifact.*
+
+Bad: quote deleted from the corpus still verifies against the old index.
+Good: read refuses on hash mismatch; failed rebuild deletes the prior artifact.
+
+source: standards/ARCHITECTURE.md §4
+
+### diff-spec-against-invariants
+
+**Before building, list the brief's explicit invariants (or state assumed ones) and diff spec mechanisms against them — a pinned mechanism violating one is a defect.**
+
+*Why: a spec can be internally consistent and still break the brief; nobody catches it by reading the spec alone.*
+
+Bad: spec pins a frontmatter discriminator; a report carrying those keys indexes, breaking "reports never indexed".
+Good: invariant list diffed first; discriminator gains the missing check before code exists.
+
+source: standards/WORKFLOW.md Phase 1–2
+
+### test-budget-tripwire
+
+**Test code (excl. fixtures/support) past `values.md#final-gate.test-ratio-tripwire` × the runtime code it covers trips a bloat alarm — tripwire, not gate: report the ratio.**
+
+*Why: redundant tests tax every future change. Evidence is n=1 (2.49× bloated vs 1.13× lean on the same project) — a starting heuristic, recalibrate per suite; each added test names its unique mutation or merges/deletes.*
+
+Bad: 134 tests at 2.49×, nobody reports the ratio.
+Good: ratio reported at the gate; tests past the tripwire each name a unique mutation.
+
+source: standards/TESTING.md §12
