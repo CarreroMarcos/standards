@@ -150,7 +150,7 @@ Credible = observed, reported in comparable systems, or mechanism-backed — not
 
 ## Repo-specific
 
-*Everything below this line belongs to this repo. The sync never touches it. Fill in the slots when you adopt this file.*
+*Everything below this line belongs to this repo. The sync never touches it. This is a test edit.*
 
 - **Stack:**
 - **Architecture map (where things live):**
