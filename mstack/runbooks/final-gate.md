@@ -6,7 +6,7 @@ description: >
 
 ## Exit predicate
 
-The run ends with exactly one verdict — `approve`, `hold`, or `inconclusive` — and every claim under review carries evidence or a red flag. "Inconclusive" is a valid verdict, never a soft approve. A verdict without per-claim evidence is not a verdict. Budgets are reported or declared none — a silent omission fails the predicate.
+The run ends with exactly one verdict — `approve`, `hold`, or `inconclusive` — and every claim under review carries evidence or a red flag. "Inconclusive" is a valid verdict, never a soft approve. A verdict without per-claim evidence is not a verdict. Budgets are reported or declared none — a silent omission fails the predicate. The external check and the verify-app verdict are reported, or declared n/a with the surfaces touched named as evidence — silence fails the predicate, and a changed, blocked, or absent-but-owed drive without a named residual disposition blocks `approve`.
 
 ## Requires
 
@@ -35,8 +35,9 @@ The run ends with exactly one verdict — `approve`, `hold`, or `inconclusive` �
    Check the tiers in the order listed — first matching tier wins. When in doubt which tier a change is, it is the higher tier.
 7. Where the stakes warrant it, run an adversarial pass per the `interrogate` skill: state the intent first, feed its output into step 1 as claims to check, never auto-apply it. `skip: stakes do not warrant an adversarial pass — <why>`.
 8. Cross-model review degrades to same-model only with an explicit caveat flag: when a single model family is all that's available, the verdict carries `caveat: same-model review` and the Reply names what the second family would have checked.
-9. **Report budgets — tripwires, not gates.** Measure and report the test:runtime LOC ratio (test code excl. fixtures/support vs runtime covered; alarm past `values.md#final-gate.test-ratio-tripwire`) and the spec/design size in lines against the implementation it produced. Past a tripwire the verdict does not fail on the number alone — each added test names its unique mutation, and spec bulk past decisions + acceptance criteria gets named as ceremony — judgment-only, no numeric bound: the line count is reported, the ceremony call is the reviewer's, named either way. An unreported ratio is a red flag; a reported one is a disposition.
-10. Render the verdict: `approve` only when every claim is verified and every hold passes; `hold` naming each blocking item; `inconclusive` when the evidence cannot decide — with what would decide it.
+9. **External check and drive rot.** Ask the sharpen question of every load-bearing claim: what, other than you or me, shows this is right? Name the weakest claim and its external check (test, drive, measurement, exhaustive check) in the Reply — a claim with no witness beyond author and reviewer stays red per step 1. Then check the durable drive. A user-facing surface is a UI, a CLI, an API, an agent tool, or a file format consumed downstream. When the run touched one, a project-local `verify-<app>` skill per the `verify-app` skill either exists and still describes the app (Phase B verdict: clean / changed / blocked), or its absence is named. A changed or blocked drive, or an absent drive that is owed, blocks `approve` until fixed or carried as a named residual disposition — operator-signed accept, or defer with owner and revisit trigger; silence is not a disposition. The n/a form names its evidence: `verify-app: n/a — surfaces touched: <list>, none user-facing because <why>`; a bare n/a fails the exit predicate.
+10. **Report budgets — tripwires, not gates.** Measure and report the test:runtime LOC ratio (test code excl. fixtures/support vs runtime covered; alarm past `values.md#final-gate.test-ratio-tripwire`) and the spec/design size in lines against the implementation it produced. Past a tripwire the verdict does not fail on the number alone — each added test names its unique mutation, and spec bulk past decisions + acceptance criteria gets named as ceremony — judgment-only, no numeric bound: the line count is reported, the ceremony call is the reviewer's, named either way. An unreported ratio is a red flag; a reported one is a disposition.
+11. Render the verdict: `approve` only when every claim is verified, every hold passes, and step 9 is dispositioned — drive clean, n/a with named evidence, or changed/blocked/absent carried as a named residual; `hold` naming each blocking item; `inconclusive` when the evidence cannot decide — with what would decide it.
 
 ## Reply:
 
@@ -50,6 +51,7 @@ The run ends with exactly one verdict — `approve`, `hold`, or `inconclusive` �
   - <hold>: pass — <evidence>
   - <hold>: FAIL — <evidence>
 - Finding ledger: <per-finding rows, dispositioned or open>
+- External check (weakest claim): <claim> — <external check | RED, no witness beyond author/reviewer> | verify-app: <clean | changed — <residual disposition> | blocked — <residual disposition> | absent — <owed: residual disposition | not owed: why> | n/a — surfaces touched: <list>, none user-facing because <why>>
 - Budgets: test:runtime <ratio> (tripwire `values.md#final-gate.test-ratio-tripwire`) | spec <lines> vs implementation <lines> | none — no tests/spec in scope
 - Caveat: <none | same-model review — <what the second family would have checked>>
 - Assumptions: <none | listed>
