@@ -271,6 +271,8 @@ expect 2 "wiring no-hub exits 2" bash "$CW" "$FX/check-wiring/no-hub"
 expect_output "wiring five-principle names bogus token" "bogus-principle" bash "$CW" "$FX/check-wiring/five-principle-bogus"
 expect_output "wiring allowlist-missing names route-only skill" "skill why route-only" bash "$CW" "$FX/check-wiring/allowlist-missing"
 expect_output "wiring enum-metachar literal plus required" "fix+regate" bash "$CW" "$FX/check-wiring/enum-metachar"
+expect 0 "wiring inline-substring negation words whole-word only" bash "$CW" "$FX/check-wiring/inline-substring"
+expect 0 "wiring enum value at predicate end token" bash "$CW" "$FX/check-wiring/enum-end-token"
 expect 0 "wiring clean on shipped tree" bash "$CW"
 expect 0 "wiring no-rg clean on shipped tree" norv bash "$CW"
 

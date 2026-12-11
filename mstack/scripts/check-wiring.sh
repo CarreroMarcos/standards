@@ -32,10 +32,11 @@ has_token() {
 # inline_invoked <skill>: a non-negated backticked mention in a runbook.
 inline_invoked() {
   # A mention counts only if no negation precedes it on the line:
-  # "Never load `x`" is not wiring; "load `x`; never skip it" is.
+  # "Never load `x`" is not wiring; "load `x`; never skip it" is. Negation
+  # words match whole-word only: "knot tying `x`" / "piano `x`" still wire.
   grep -h "\`$1\`" "$root"/runbooks/*.md 2>/dev/null | sed 's/<!--.*-->//g' | awk -v n="\`$1\`" '
     { i = index($0, n); pre = tolower(substr($0, 1, i-1))
-      if (pre !~ /(never|do not|don.t|not|no|without)[^a-z]*$|(never|do not|don.t|not) [a-z]+ $/) found=1 }
+      if (pre !~ /(^|[^a-z])(never|do not|don.t|cannot|can.t|not|no|without)([^a-z]*$| [a-z]+ $)/) found=1 }
     END { exit !found }'
 }
 

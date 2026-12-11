@@ -1,5 +1,7 @@
 name: mstack-lints
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test-lints:
     runs-on: ubuntu-latest
