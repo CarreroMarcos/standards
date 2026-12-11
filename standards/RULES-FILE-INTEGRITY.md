@@ -1,9 +1,9 @@
 ---
 title: Rules-File Integrity
-version: "2.13"
+version: "2.14"
 scope: Integrity rules for AI assistant rules files (AGENTS.md, CLAUDE.md, etc.)
 consult_when: "When writing or modifying agent instruction files (AGENTS.md, CLAUDE.md, rules, skills) — 'it's just a formatting tweak', 'the bot's PR, just merge it'."
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-11
 ---
 
 # Rules-File Integrity
@@ -140,6 +140,11 @@ If you find a violation:
    - Why: the corpus already uses this as house style (starter Thought/Reality tables); required structure means the refutation ships with the rule instead of living in a reviewer's head.
    - Boundary: required only for steps with explicit skip conditions — not every rule needs a table.
 
+7. **A skip is a claim; it carries evidence and a second signer.** Every skip, n/a, or exemption states an observable predicate and named evidence, and someone other than the beneficiary signs off. The party excused by a gate never judges its own excuse.
+   - Why: self-classified predicates ("tiny", "mechanical", "not user-facing") expand to fit the work in front of the agent — the exemption swallows the rule without ever being decided.
+   - Bad: "n/a — no user-facing surface" with no surface list. Good: "surfaces touched: CLI flag only, none user-facing because internal-only; signed by reviewer."
+   - Boundary: predicates a script can check need no signer — the check is the signer. The bar binds judgment-classified skips.
+
 ## §5. Admitting new rules
 
 §§1–4 protect the file and keep it followed. This section is the admission gate: what earns a rule a place in the corpus, and what it gets encoded in. Admit a learning only if it clears the filter; encode it in the strongest mechanism that can carry it.
@@ -152,7 +157,7 @@ If you find a violation:
 2. **Pick the strongest mechanism that can carry the rule.** When more than one mechanism would work, choose the strongest the situation allows: an unrepresentable state that cannot compile, then a lint or banned-API rule that fails CI, then a canonical helper, then a runtime check. Skill prose is the last resort.
    - Why: agents copy whatever the surrounding code already does — a prose instruction beside code that violates it becomes the next template, while a mechanism that fails CI cannot be copied around.
    - Bad: "Never use module X" in AGENTS.md while the codebase imports it in 40 places. Good: a banned-API lint rule failing CI; the prose line is deleted because the checker carries it.
-   - Boundary: judgment calls with no mechanical expression (naming, API-design taste) keep prose — the hierarchy orders the choices, it never eliminates prose.
+   - Boundary: judgment calls with no mechanical expression (naming, API-design taste) keep prose — the hierarchy orders the choices, it never eliminates prose. The same ordering governs repeated mistakes generally (code/types → lint/script → test → prose), bounded by cost: build the mechanism only when it is cheaper than the recurrence (rule 1, smallest solution, still binds).
 
 3. **Ship the structural fix alone — the instruction is the symptom.** When the fix is structural, ship only the structural fix; do not also write the prose instruction.
    - Why: keeping both doubles the maintenance surface and teaches readers that prose is the real rule — the next agent reads the prose, misses the lint, and the drift resumes.

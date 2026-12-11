@@ -1,9 +1,9 @@
 ---
 title: Code Quality
-version: "2.17"
+version: "2.18"
 scope: "Code quality rules: comments, dead code, testing, verification"
 consult_when: "When about to write or change code and tempted to skip the small stuff — 'it's just a quick fix', 'the diff is obvious', 'tests would take longer than the change' — or when a review came back with nits to preempt."
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-11
 ---
 
 # Code Quality
@@ -472,7 +472,12 @@ source.
 each action. Vague tasks become testable goals.
 → §6 "Ground Claims in Verification".
 
-## 7. Dead Code
+## 7. Dead Code and Unregistered Additions
+
+**Register on add.** A new skill, runbook, route, handler, or check is not shipped until its trigger is wired where the work happens, with a reachability check proving it fires. Index-only registration — a catalog row nothing consults at the decision point — is an orphan with paperwork.
+- Why: unwired additions pass review and never fire; the failure is silent because nothing errors.
+- Bad: a new skill listed in an index while the router that claims prompts never consults it. Good: trigger wired at the decision point plus a fixture prompt that reaches it.
+- Boundary: deliberately manual-only tools declare themselves manual-only at registration; the rule bans accidental orphans, not chosen ones.
 
 **Flag freely; delete only with proof.** Flagging suspected dead code is always
 safe — when in doubt, flag. Deleting it requires deterministic proof or explicit

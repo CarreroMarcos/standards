@@ -1,9 +1,9 @@
 ---
 title: Architecture
-version: "1.9"
+version: "1.10"
 scope: "Architecture and resilience: critical flows, state semantics, isolation, contracts, degradation"
 consult_when: "When designing a system or choosing architecture — 'we need microservices', 'just add a retry', 'which database' — or anytime the diagram is getting drawn before the failure modes."
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-11
 ---
 
 # Architecture
@@ -231,6 +231,11 @@ Return errors in a consistent machine-readable format so clients can distinguish
 - Boundary: one recovery attempt (a cache-bypassing refetch) comes first — a body that recovers isn't reported. And the rule fires only for JSON GETs: 204s, `HEAD`, non-GET requests, and empty non-JSON responses keep their empty-body normalization and don't throw. (supabase/supabase `apps/studio/components/interfaces/ErrorHandling/README.md:38`)
 
 **Design the contract before the consumers exist.** This is the deliberate exception to the Rule of Three (ENGINEERING_PRINCIPLES.md §3): a shared envelope, event shape, or agent-call format is agreed up front with its known consumers, not discovered after three copies appear in the wild. Two known consumers and a planned third is sufficient reason to define a contract. See ENGINEERING_PRINCIPLES.md §0.
+
+**Promised slots exist in every implementer — producer/consumer slot parity.** A centrally promised slot (a reply field, state slot, outcome value, exit state) is implemented by every consumer it governs, or the promise is scoped centrally to those that do. Every exit state is representable in the predicate and outcome enum that report it. A schema/enum change greps all producers and consumers in the same diff.
+- Why: a slot promised centrally and missing locally fails silently at the seam — the reader trusts the hub, the implementer never wrote the field, and nothing errors.
+- Bad: a router promises an assumptions field; three of ten handlers omit it. Good: the promise is scoped, or every handler emits it and a check enumerates handlers against the slot list.
+- Boundary: optional slots declare themselves optional; parity binds promised slots, not every field anyone emits.
 
 **Publishing a contract is a commitment.** Once another team or independently deployed component depends on it, changing it is a compatibility event (ENGINEERING_PRINCIPLES.md §6), not an internal refactor.
 
@@ -544,13 +549,13 @@ Circuit-breaker thresholds, rate limits, queue bounds, and concurrency settings 
 
 ### 16.6. Hand-synced list
 
-**Symptom tripwire:** adding one item means editing 2+ lists — event names in code plus docs, supported types in the handler plus the schema, flags in the CLI plus the config reference.
+**Symptom tripwire:** adding one item means editing 2+ lists — or one fact/count restated in 2+ places — event names in code plus docs, supported types in the handler plus the schema, flags in the CLI plus the config reference.
 
 **Why:** whoever sees one list updates only that one. The lists disagree silently until a user hits the gap.
 
 **Bad:** `SUPPORTED = [...]` in code and a matching list maintained by hand in the README — every addition is a two-edit ritual with no enforcement.
 
-**Good:** keep one authoritative list and derive the others from it (codegen, doc build). If a list genuinely can't be derived, add a build/test check that fails when the lists disagree — the check *is* the derivation.
+**Good:** keep one authoritative owner per fact, list, and count; derive the others from it (codegen, doc build), wired where checks run. If a list genuinely can't be derived, add a build/test check that fails when the lists disagree — the check *is* the derivation.
 
 **Boundary:** intentionally redundant lists with a machine-checked consistency test satisfy this. The guarantee matters, not the mechanism.
 
