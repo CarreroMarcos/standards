@@ -16,6 +16,8 @@ The run ends on one of these — never a relaxed version of them:
 
 A predicate bent to fit the run is not an exit. When the run cannot reach either state, it parks with a pause-safely resume note and says so in the Reply (`loop-contract-first`: the contract is fixed before the loop runs).
 
+Reply Gate vocabulary: `pass`, `findings-routed`, `pass-with-caveat`, `residual-risk dispositioned`, or `tier-skip recorded` — every value names a gate outcome above.
+
 Worked example: `runbooks/examples/overnight-pr-reviewer.md` (non-portable instantiation).
 
 ## Requires
@@ -67,7 +69,7 @@ Pause-safely produces the resume note — the contract a new session needs to pi
 - **Lanes:** one line each — complete / open / dead-ended.
 - **Next:** the single most useful next action, concrete.
 - **Blocked on:** the holds waiting for the human.
-- **Token:** a fresh `resume-token` written into the run's state file and this note on every park — a note without the matching token is unverified.
+- **Token:** a fresh token written into the deep-work run state file `.mstack/runs/<slug>/state.md` (slots `runbook:`, `slug:`, `phase:`, `token:`) and this note on every park — a note without the matching token is unverified.
 
 A resume note missing any of these is incomplete — the next session reconstructs nothing from memory.
 
@@ -79,11 +81,11 @@ A resume note missing any of these is incomplete — the next session reconstruc
 - Goal: <goal> — exit predicate: <met | dead-end | parked>
 - Working state: <repo, branch, head — when the run works a repo> + run directory slug
 - Lanes: <n> complete / <n> open / <n> dead-ended
-- Gate: <pass | findings-routed | pass-with-caveat — caveat named | residual-risk recorded>
+- Gate: <pass | findings-routed | pass-with-caveat — caveat named | residual-risk dispositioned | tier-skip recorded>
 - Deliverables: <paths, each re-read from disk>
 - Holds: <each blocking hold — pass/fail + the evidence that decided it>
 - Discoveries: <mid-run surprises + their disposition>
-- Residual risks: <accepted risks + who accepted them>
+- Residual risks: <accepted + who accepted; deferred + owner and trigger>
 - Escalations: <what reached the human overnight and why>
 - Resume: <pause-safely resume note | nothing to resume>
 - Assumptions: <none | listed>

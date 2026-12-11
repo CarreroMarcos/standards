@@ -1,0 +1,5 @@
+# Route-only skills: symptom-routed by design, no inline runbook invocation.
+# Format: <skill> <reason>. check-wiring.sh fails on stale/reasonless entries.
+ketchup session-resume question skill; fires on operator return, not mid-run
+why rationale question skill; answers shape/history, no runbook step owns it
+mstack-help the router itself; hub-required, anti-loop by design

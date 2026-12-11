@@ -23,13 +23,13 @@ Use when the user asks which mstack skill to use, what the skills can do, or ask
 
    | The question sounds like | Skill |
    |---|---|
-   | "prove this before it ships" — a prompt, a runbook step, a skill draft | `validate` |
+   | "prove this before it ships" — a prompt, a runbook step, a skill draft; or standing prose re-justifying itself by ablation | `validate` |
    | "vet this number" — a speedup, a regression, a throughput claim | `measure` |
    | "says it's done, but show me" — a fix, a feature, a test | `prove-it` |
    | "tear this apart" — a change, design, or claim with blind spots | `interrogate` |
    | "I need a trail I can audit" — long or unattended work | `show-work` |
    | "this mistake happened again" — a repeated failure class | `correct` |
-   | "prove the app really does it" — no scripted verification | `verify-app` |
+   | "prove the app really does it" — no scripted verification, or the scripted drive may have rotted | `verify-app` |
    | "shape this before code" — types, boundaries, competing designs; also design ideation and brainstorming (the corpus's deliberate home for it — no separate brainstorm runbook) | `architect` |
    | "how does this work" — a code walkthrough before a change | `how` |
    | "why is it shaped this way" — rationale, regressions, postmortems | `why` |
@@ -42,7 +42,7 @@ Use when the user asks which mstack skill to use, what the skills can do, or ask
    | "make this simpler" — a dedicated simplification pass over working code (behavior must not change), not routine cleanup | `simplify` |
    | "find the lurking bugs" — working code or a diff, no reported symptom yet (a known bug goes to `tdd`) | `hunt-bugs` |
 
-   **Multi-match ordering.** When `hunt-bugs` and `simplify` both match, run `hunt-bugs` first; `simplify` covers only code the hunt declared clean, never code with open findings — "clean" is assessed at function granularity (a finding anywhere in the function excludes the whole function; a fix restructures it). On a solo `simplify` match, scope comes from the skill itself. When ordering defers `simplify` (findings open), it stays parked, not dropped: re-run it only once every finding is `dismissed-with-reason` or `fixed` by the separate fix task — findings left `open — awaiting separate fix task` keep `simplify` deferred and excluded from that code until the fix task closes them (hunt-bugs' Output Contract). `validate` runs before `prove-it`; `verification-planning` (design the evidence path) runs before `validate` (execute the proof).
+   **Multi-match ordering.** When `hunt-bugs` and `simplify` both match, run `hunt-bugs` first; `simplify` covers only code the hunt declared clean, never code with open findings — "clean" is assessed at function granularity (a finding anywhere in the function excludes the whole function; a fix restructures it). On a solo `simplify` match, scope comes from the skill itself. When ordering defers `simplify` (findings open), it stays parked, not dropped: re-run it only once every finding is `dismissed-with-reason` or `fixed` by the separate fix task — findings left `open — awaiting separate fix task` keep `simplify` deferred and excluded from that code until the fix task closes them (hunt-bugs' Output Contract). `validate` runs before `prove-it`; `verification-planning` (design the evidence path) runs before `validate` (execute the proof). Any other multi-match runs in table order — the table's row order is the de facto order, stated here so it is a rule, not an accident.
 
 3. **Layer 3 — full inventory.** Point at the directory: the routable skills in `mstack/skills/`, each in its own `<name>/SKILL.md` directory. Never re-list the table — the directory is the inventory.
 4. **No match → route to the runbook that owns the question.** An open-ended task that needs designing and driving to a finish condition → `figure-it-out`. A merge-readiness gate → `final-gate`. An unattended multi-hour run → `overnight-orchestrator`. Never invent a skill that doesn't exist.

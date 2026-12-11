@@ -1,0 +1,9 @@
+name: mstack-lints
+on: [push, pull_request]
+jobs:
+  test-lints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: mstack lint suite (wiring, refs, values, fixtures, parity)
+        run: bash mstack/scripts/test-lints.sh

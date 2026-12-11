@@ -253,5 +253,22 @@ expect 0 "agents parity multi-section pointer normalized" bash "$AP" "$FX/agents
 expect 2 "agents parity missing inputs exit 2" bash "$AP" "$FX/agents-parity/no-such-a.md" "$FX/agents-parity/no-such-b.md"
 expect 0 "agents parity clean on root pair" bash "$AP"
 
+# Wiring guards (check-wiring.sh): derived routing/contract consistency.
+# Each fixture tree plants one recurrence class; clean must pass, each
+# planted tree must fail — a check that cannot fail proves nothing.
+CW="$dir/check-wiring.sh"
+expect 0 "wiring clean fixture" bash "$CW" "$FX/check-wiring/clean"
+for fx in steering-drift steering-second-block principle-charset orphan-skill route-only inline-negation frontmatter-body unrouted-runbook reply-slot enum enum-zero gate-enum resume-schema park-state fixture-coverage intake-arm stale-allowlist allowlist-redundant allowlist-duplicate allowlist-thin-reason readme-scripts readme-version readme-list; do
+  expect 1 "wiring $fx flagged" bash "$CW" "$FX/check-wiring/$fx"
+done
+expect_output "wiring steering names missing principle" "new-principle" bash "$CW" "$FX/check-wiring/steering-drift"
+expect_output "wiring enum names bogus value" "report-only" bash "$CW" "$FX/check-wiring/enum"
+expect_output "wiring gate-enum names bogus value" "bogus-gate" bash "$CW" "$FX/check-wiring/gate-enum"
+expect_output "wiring enum-zero named" "zero values" bash "$CW" "$FX/check-wiring/enum-zero"
+expect_output "wiring allowlist-redundant named" "redundant" bash "$CW" "$FX/check-wiring/allowlist-redundant"
+expect_output "wiring park-state names owner" "state-owning runbook alpha" bash "$CW" "$FX/check-wiring/park-state"
+expect 0 "wiring clean on shipped tree" bash "$CW"
+expect 0 "wiring no-rg clean on shipped tree" norv bash "$CW"
+
 echo "test-lints: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

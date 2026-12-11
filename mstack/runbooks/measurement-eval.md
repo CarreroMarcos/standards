@@ -28,7 +28,7 @@ A number without provenance is not a result. A limiter you cannot name is a limi
 ## Steps
 
 1. State the claim and the metric before any run. Write down what would falsify the claim (`falsifiable-tests`). A claim you cannot falsify is not a claim — it is a wish.
-2. **Run the `measure` skill's validity checklist before trusting any number.** Limiter: name what caps the result (`name-the-limiter` — answer "why not double?" from a profile or counters, never from reading the code). Parity: both sides run under identical conditions — same machine, same flags, same data, same warm-up. Count: no fewer than `values.md#eval.run-floor` interleaved runs per side. Relevance: the metric measures the end-to-end outcome, not a micro-benchmark that flatters the change.
+2. **Load the `measure` skill and run its validity checklist verbatim before trusting any number** — limiter, parity, interleaved count (`values.md#eval.run-floor` per side), relevance, and the rest of its list. The checklist lives in the skill, never restated here: a compressed copy drops items and then drifts.
 3. **Alternate A and B — never all-A-then-all-B.** Interleave the runs (A B A B …). Machine drift (thermal throttling, noisy neighbors) corrupts a batched comparison and looks exactly like a result.
 4. Report medians, not means. A mean lets one outlier write the headline; a median makes the outlier earn it.
 5. Report run-to-run variation alongside the headline number: the range across the interleaved runs. A headline without its spread is a rumor with formatting.
@@ -50,6 +50,7 @@ A number without provenance is not a result. A limiter you cannot name is a limi
 - Firing: <fired unprompted | held only when named | n/a — not an instruction-following claim>
 - Verdict: <measured | not measured | inconclusive>
 - Evidence: <where the raw run data lives>
+- Assumptions: <none | listed>
 ```
 
 A "not measured" verdict names what blocked the measurement. An inconclusive verdict shows the overlapping ranges. A measured verdict requires a named limiter — "not identified" forces inconclusive, never measured. A forced number is never a verdict.

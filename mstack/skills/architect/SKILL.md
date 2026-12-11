@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Use when non-trivial work needs a shape before code — sketching types, signatures, and module boundaries, comparing structurally distinct candidates, and recording why one won.
+description: Use when non-trivial work needs a shape before code — sketching types, signatures, and module boundaries, comparing structurally distinct candidates, design ideation and brainstorming — and recording why one won.
 ---
 
 ## When to use

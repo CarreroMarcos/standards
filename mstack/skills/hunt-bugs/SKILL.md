@@ -1,6 +1,6 @@
 ---
 name: hunt-bugs
-description: Use when you want latent bugs found in working code or a diff under review — a systematic hunt that reports only bugs it can prove with a concrete trigger.
+description: Use when you want latent bugs found in working code or a diff under review — no reported symptom yet (a known bug goes to tdd) — a systematic hunt that reports only bugs it can prove with a concrete trigger.
 ---
 
 # Hunt Bugs
