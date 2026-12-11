@@ -1,9 +1,9 @@
 ---
 title: Agentic Design
-version: "1.10"
+version: "1.11"
 scope: "Designing agentic systems: autonomy justification, architecture simplicity, human control, evaluation"
 consult_when: "When about to give a system model-directed autonomy — 'let's make it an agent', 'the model can decide this', 'how many agents do we need' — or when setting autonomy boundaries and evaluation."
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-11
 ---
 
 # Agentic Design
@@ -122,6 +122,38 @@ Scope the sandbox to the tool call, not the agent. One sandbox shared across too
 - Why: a paragraph forces inference; fields allow branching. The agent retries, escalates, or repairs from the `code`, not from reading the message — the same lookup-not-inference logic as the safety hints above.
 - Bad: `Error: something went wrong with the diagram. Try checking your input.` Good: `{"code": "input/unknown-node-type", "subject": "nodes[4].type", "evidence": "value 'swimlane' not in schema enum", "supportedFixes": ["node bin/archify.mjs validate architecture candidate.json"]}`.
 - Boundary: governs machine consumers; human-only error surfaces still follow §10's matter-of-fact cause → fix prose. `supportedFixes` lists only fixes the tool can actually verify — never a wishlist.
+
+### CLI surfaces agents drive
+
+**A CLI an agent drives never prompts without a TTY — it exits naming the flag that replaces the prompt.** Non-interactive mode is detected, not requested: with no terminal the command fails fast with the exact flag (`--yes`, `--non-interactive`) the caller must pass, instead of blocking on input nobody will type.
+- Why: a hanging prompt is indistinguishable from slow work to an agent — it burns the timeout, then retries into the same hang. A named-flag error is a one-step self-repair.
+- Bad: `Continue? [y/N]` written to a pipe, run killed at timeout. Good: exit 2, `confirmation required: pass --yes`.
+- Boundary: the general CLI form; destructive schema changes keep ARCHITECTURE.md §8's named-consent form, where each unanswered question lists its own flag. (heygen-com/hyperframes `skills/hyperframes-cli/references/unattended.md:3` — "Nothing prompts there: the CLI exits 2 and names the flag (`--yes`) instead of asking")
+
+**A doctor command separates transport success from the health verdict: it always exits 0 and callers gate on the payload, per check.** The report carries an overall `ok` plus per-check entries, and each caller gates on the subset its operation actually needs — an optional tool failing does not block work that never uses it. The doctor resolves and reports the exact binary the real command will launch; a configured-but-missing path is reported missing, never silently replaced by discovery.
+- Why: exit-code gating on a monolithic doctor either blocks on irrelevant optional tools or hides the full report behind the first failure; and a doctor that validates a different binary than the one that runs manufactures confidence.
+- Bad: `doctor` exits 1 because Docker is absent, so a local render that needs no Docker never starts. Good: `doctor --json | jq -e '.checks.ffmpeg.ok'` gates the render on ffmpeg alone.
+- Boundary: commands that *perform* work keep non-zero exits on failure (the failure-surface rule above) — exit-0-with-payload is for diagnostic commands whose job is the report itself. (heygen-com/hyperframes `skills/hyperframes-cli/references/conventions.md:4`; `references/doctor-browser.md:19,57,68`)
+
+**Partial and unknown results are labelled in-band, never silently omitted or guessed.** When a query cannot resolve part of its input, the row still ships with an explicit status (`pending: <reason>`, `children=unread`); when a status cannot be determined at all, the result is `status: "unknown"` with a machine-readable reason and `null` for the unavailable fields.
+- Why: a consumer of structured output cannot distinguish "absent" from "unreadable" unless the surface marks the gap — unmarked gaps become confident downstream reasoning over incomplete data, and a guessed number drives real budget decisions.
+- Bad: a timeline listing that drops the clip it could not probe; a usage command that estimates remaining allowance from a stale login. Good: the clip listed with `durationSource: "pending"` and `pendingReason`; `{"status": "unknown", "reason": "no_usage_windows"}`.
+- Boundary: query/report surfaces; a mutating command that cannot complete still fails with the structured failure surface above — in-band labelling is not a licence to half-apply a write and call it partial success. (heygen-com/hyperframes `skills/hyperframes-cli/references/upgrade-info-misc.md:49-50,132-134`)
+
+**An unattended run pins the exact CLI version it invokes, and never takes that version from the project being operated on.** The pin comes from the operator or a trusted version query; a foreign project's own scripts, pins, config, and installed modules are never the route an agent executes through.
+- Why: a floating version silently changes what the same command produces between runs, and a project-supplied pin lets untrusted input choose the code that executes on the agent's host.
+- Bad: a scheduled job runs `npx <tool>` bare — latest on every cold cache — inside a cloned repo, through the repo's own wrapper script. Good: the launcher invoked with `--cli-version <exact-version>` sourced from the operator.
+- Boundary: a person's own pipeline on their own project may run its pinned scripts — that is their setup, not an agent route; interactive sessions may float on purpose, unattended jobs pin. (heygen-com/hyperframes `skills/hyperframes-cli/references/unattended.md:14-15,18`)
+
+**A mutating command previews with the same command plus a plan flag, and every applied batch prints a receipt an undo command consumes.** `--plan --json` shows the one edit; re-running without `--plan` applies it. A multi-edit apply prints a receipt file; `undo <receipt>` reverts exactly that batch.
+- Why: preview-through-the-same-command means the preview cannot drift from the apply path the way a separate dry-run implementation does, and a receipt makes reversal a lookup instead of hand-editing state back from memory.
+- Bad: agent applies five timeline edits, result looks wrong, agent hand-edits each clip back and misses one. Good: `apply plan.json --json` prints `receipt`; `undo receipt.json` reverts the batch.
+- Boundary: edits the tool itself models; state the tool cannot represent (a human's concurrent edits) is surfaced for the caller to build on, not silently reverted. (heygen-com/hyperframes `skills/hyperframes-cli/SKILL.md:49,51`)
+
+**Destructive cleanup is scoped and retention-bounded by construction, not by caller care.** A `clean`-style command offers `--dry-run` to list first, deletes only rebuildable or dead artifacts — never outputs, sources, or anything a running job uses — retains recent and in-use evidence, and never wholesale-deletes a state directory that also holds history.
+- Why: encoding the safety boundary in the command (scope + retention + in-use protection) makes the destructive path safe for an agent to run without a human reviewing each path; caller-side care does not survive the next agent.
+- Bad: `rm -rf .tool/` to reclaim disk, taking project history with the caches. Good: `clean --dry-run` lists dead-render leftovers and idle caches; the newest evidence and anything younger than the retention window are protected.
+- Boundary: cleanup of the tool's own managed artifacts; deleting user data keeps the named-consent discipline (ARCHITECTURE.md §8) — retention rules never substitute for consent on irreplaceable state. (heygen-com/hyperframes `skills/hyperframes-cli/references/conventions.md:12`)
 
 Break the lethal trifecta (AGENTIC-SAFETY.md, "Break the lethal trifecta"): never combine private-data access, untrusted content, and external communication in one unattended session.
 
