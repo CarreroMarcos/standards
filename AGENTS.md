@@ -146,7 +146,7 @@ NO COMPLETION CLAIM WITHOUT FRESH EVIDENCE
 *Why: self-classified predicates expand to fit the work; the exemption swallows the rule.*
 → standards/RULES-FILE-INTEGRITY.md §4
 
-**Simplest sufficient isolation.** One deployable until evidence justifies distribution.
+**Simplest sufficient isolation.** One deployable until evidence justifies distribution; contain failure blast radius.
 *Why: distribution multiplies failure modes before it buys scale.*
 → standards/ARCHITECTURE.md §2, §3
 

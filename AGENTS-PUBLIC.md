@@ -119,7 +119,7 @@ NO COMPLETION CLAIM WITHOUT FRESH EVIDENCE
 **A gate skip carries evidence and a second signer.** Judgment-classified skips, n/a, and exemptions state an observable predicate and named evidence and name the signer (reviewer, orchestrator, or human); the beneficiary never judges its own excuse. A script-checkable predicate needs no signer — the check signs. Defined-predicate exemptions (tiny, trivial) need neither.
 *Why: self-classified predicates expand to fit the work; the exemption swallows the rule.*
 
-**Simplest sufficient isolation.** One deployable until evidence justifies distribution.
+**Simplest sufficient isolation.** One deployable until evidence justifies distribution; contain failure blast radius.
 *Why: distribution multiplies failure modes before it buys scale.*
 
 ## When the rules conflict
