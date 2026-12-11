@@ -15,7 +15,7 @@ Give the goal and a checkable finish condition. Leave out the how and your theor
 | Path | What |
 |---|---|
 | `README.md` | This file — what mstack is, usage, install |
-| `VERSION` | Current version (`0.6.0`) |
+| `VERSION` | Current version (`0.7.0`) |
 | `hub.md` | The router: matches your prompt to a runbook, copies its steps (or phase checklist) into the todo list. Thin — it never does the work itself |
 | `values.md` | SSOT for magic numbers. Every number lives here as a named entry; runbooks reference it by name, never inline literals |
 | `principles-distilled.md` | Distilled principle pointers — the named vocabulary the hub cites. Re-distilled on the biweekly sync; no-change is valid |
@@ -36,7 +36,7 @@ Copy the `mstack/` folder into the target repo. Nothing references outside the f
 
 ## Versioning
 
-`mstack/VERSION` holds the version. Patch = wording/fix-level changes. Minor = new runbook, new skill, or new `values.md` entry. Major = hub contract or Reply-contract change. A principles re-distillation alone does not bump.
+`mstack/VERSION` holds the version. Patch = wording/fix-level changes. Minor = new runbook, new skill, or new `values.md` entry. Major = hub contract or Reply-contract change; pre-1.0, contract changes bump minor. A principles re-distillation alone does not bump.
 
 ## Design rationale
 

@@ -104,7 +104,7 @@ On a skill match, before any work: load each matched skill's `SKILL.md` and foll
 - A duration is not a finish condition. "Run for an hour" routes nowhere until the operator names what done looks like.
 - The hub never volunteers skills — except through the skill-symptom check. Otherwise, name a skill only to override a specific choice the runbook makes; the runbook names what it needs.
 - Invocation discipline: the hub is for work that needs rigor.
-- Scale the steering block with blast radius: on routes whose worst case is a reverted edit, emit the five principles the route actually exercises (`prove-completion`, `loop-before-theory`, `ship-smallest`, `state-assumptions`, `scale-ceremony`); the full 20 stay reserved for irreversible-scope routes. Middle tier — external side effects or multi-file scope, nothing irreversible: the five plus every further principle the route actually exercises, named in the Reply.
+- Scale the steering block with blast radius: on routes whose worst case is a reverted edit, emit the five principles the route actually exercises (`prove-completion`, `loop-before-theory`, `ship-smallest`, `state-assumptions`, `scale-ceremony`); the full 24 stay reserved for irreversible-scope routes. Middle tier — external side effects or multi-file scope, nothing irreversible: the five plus every further principle the route actually exercises, named in the Reply.
 - Role-based cost control stays harness-neutral. The hub never names model slugs or per-role models; the harness decides.
 
 ## Harness verbs
