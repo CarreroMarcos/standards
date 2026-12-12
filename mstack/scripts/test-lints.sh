@@ -253,5 +253,28 @@ expect 0 "agents parity multi-section pointer normalized" bash "$AP" "$FX/agents
 expect 2 "agents parity missing inputs exit 2" bash "$AP" "$FX/agents-parity/no-such-a.md" "$FX/agents-parity/no-such-b.md"
 expect 0 "agents parity clean on root pair" bash "$AP"
 
+# Wiring guards (check-wiring.sh): derived routing/contract consistency.
+# Each fixture tree plants one recurrence class; clean must pass, each
+# planted tree must fail — a check that cannot fail proves nothing.
+CW="$dir/check-wiring.sh"
+expect 0 "wiring clean fixture" bash "$CW" "$FX/check-wiring/clean"
+for fx in steering-drift steering-second-block principle-charset five-principle-bogus orphan-skill route-only allowlist-missing inline-negation frontmatter-body unrouted-runbook reply-slot enum enum-zero enum-metachar gate-enum resume-schema park-state fixture-coverage intake-arm stale-allowlist allowlist-redundant allowlist-duplicate allowlist-thin-reason readme-scripts readme-version readme-list; do
+  expect 1 "wiring $fx flagged" bash "$CW" "$FX/check-wiring/$fx"
+done
+expect_output "wiring steering names missing principle" "new-principle" bash "$CW" "$FX/check-wiring/steering-drift"
+expect_output "wiring enum names bogus value" "report-only" bash "$CW" "$FX/check-wiring/enum"
+expect_output "wiring gate-enum names bogus value" "bogus-gate" bash "$CW" "$FX/check-wiring/gate-enum"
+expect_output "wiring enum-zero named" "zero values" bash "$CW" "$FX/check-wiring/enum-zero"
+expect_output "wiring allowlist-redundant named" "redundant" bash "$CW" "$FX/check-wiring/allowlist-redundant"
+expect_output "wiring park-state names owner" "state-owning runbook alpha" bash "$CW" "$FX/check-wiring/park-state"
+expect 2 "wiring no-hub exits 2" bash "$CW" "$FX/check-wiring/no-hub"
+expect_output "wiring five-principle names bogus token" "bogus-principle" bash "$CW" "$FX/check-wiring/five-principle-bogus"
+expect_output "wiring allowlist-missing names route-only skill" "skill why route-only" bash "$CW" "$FX/check-wiring/allowlist-missing"
+expect_output "wiring enum-metachar literal plus required" "fix+regate" bash "$CW" "$FX/check-wiring/enum-metachar"
+expect 0 "wiring inline-substring negation words whole-word only" bash "$CW" "$FX/check-wiring/inline-substring"
+expect 0 "wiring enum value at predicate end token" bash "$CW" "$FX/check-wiring/enum-end-token"
+expect 0 "wiring clean on shipped tree" bash "$CW"
+expect 0 "wiring no-rg clean on shipped tree" norv bash "$CW"
+
 echo "test-lints: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

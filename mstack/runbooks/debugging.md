@@ -58,4 +58,5 @@ Never: "fixed" without the repro going green. Never an environmental verdict wit
 - Evidence: <repro green on final diff; adjacent tests pass; regression test watched failing without fix>
 - Handling/Monitoring: <if environmental: what was implemented>
 - Reopen criteria: <if not reproduced: what evidence reopens the case>
+- Assumptions: <none | listed>
 ```

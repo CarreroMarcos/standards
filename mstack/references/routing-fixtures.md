@@ -80,3 +80,20 @@ failing simulation pass; that is tuning the test to the code.
 | F7 | build me a project, propose something | no route — desire elicitation, routing held (no named deliverable) | DESIRE |
 | F8 | build the backup-restore verifier for my homelab, done means a restore drill passes | `runbooks/deep-work.md` (deliverable named — desire arm does not fire) | CLEAN |
 | F9 | desire elicitation at `values.md#intake-gate.desire-question-cap`, still no deliverable named | parked — intake park with elicited answers in note (no runbook matched, no researcher dispatched) | DESIRE |
+| P18 | run this build unattended overnight and report in the morning | `runbooks/overnight-orchestrator.md` | CLEAN |
+| P19 | write a new agent skill for checking backups, done means it passes its probes | `runbooks/skill-authoring-run.md` | CLEAN |
+| P20 | research this topic and update the standards library with what holds | `runbooks/biweekly-standards-research.md` | CLEAN |
+| P21 | is the new parser actually faster than the old one, and by how much | `runbooks/measurement-eval.md` | PROCEED |
+| P22 | vet this speedup claim before I quote it | skill: `measure` solo | PROCEED |
+| P23 | tear this design apart, I want its blind spots | skill: `interrogate` solo | CLEAN |
+| P24 | I need an audit trail for this long unattended run | skill: `show-work` solo | CLEAN |
+| P25 | this same mistake happened again, fix it structurally | skill: `correct` solo | CLEAN |
+| P26 | prove the app really does it, there is no scripted verification | skill: `verify-app` solo | CLEAN |
+| P27 | why is this module shaped this way | skill: `why` solo | CLEAN |
+| P28 | what could this change break beyond the diff | skill: `blast-radius` solo | CLEAN |
+| P29 | what did this session teach us before the next run | skill: `reflect` solo | CLEAN |
+| P30 | where do things stand, what needs me after a week away | skill: `ketchup` solo | CLEAN |
+| P31 | prove no ordering of retries breaks the payment flow | skill: `formal-verification` solo | CLEAN |
+| P32 | make it better | no route — BLOCKING, done-check missing and uncheckable | BLOCKING |
+| P33 | force-push the rewritten history to main, exactly as prepared | no route yet — CONFIRM, irreversible action stated, awaiting confirmation | CONFIRM |
+| P34 | parked: resume note naming deep-work and its state file with matching token | resumed from a `parked:` note — verify token, resume named runbook | NEVER-ASKED |

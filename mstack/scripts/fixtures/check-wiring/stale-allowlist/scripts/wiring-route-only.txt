@@ -1,0 +1,3 @@
+why rationale question skill; no runbook step owns it
+mstack-help the router itself; hub-required, anti-loop by design
+ghost no such skill exists here now

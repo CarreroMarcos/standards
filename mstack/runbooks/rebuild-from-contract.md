@@ -47,6 +47,8 @@ A REBUILT claim from a recount instead of a failure-set diff against the baselin
 - API audit: <public names: implemented n/n, or the absent names + evidence>
 - Contract gaps: <what the contract could not pin, and the judgment call made>
 - Decisions: <the design choices the contract left open, and why>
+- Verdict: REBUILT | PARTIAL | BLOCKED
+- Assumptions: <none | listed>
 ```
 
 Every Contract gaps entry traces to a step-3 assumption or a step-5 classification. A REBUILT verdict with unexamined consumers (step 6) or an incomplete API audit (step 7) is a claim, not a verdict.
