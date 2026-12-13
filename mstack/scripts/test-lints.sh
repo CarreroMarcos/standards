@@ -253,6 +253,12 @@ expect_no_output "apology mixed.js trailing marker silent" "mixed.js:2:" bash "$
 expect 0 "apology clean.sh identifier and hash-in-code pass" bash "$CA" "$FX/check-apology-comments/clean.sh"
 expect_no_output "apology directory scan silent on clean.sh" "clean.sh:" bash "$CA" "$FX/check-apology-comments"
 expect_output "apology directory scan reports mixed.js" "mixed.js:3: apology comment" bash "$CA" "$FX/check-apology-comments"
+# Documented limitation pinned: heredoc bodies and multi-line string
+# interiors are not stripped, so these flag today by design.
+expect 1 "apology heredoc limitation pinned" bash "$CA" "$FX/check-apology-comments/limitation.sh"
+expect_output "apology heredoc line reported" "limitation.sh:6: apology comment" bash "$CA" "$FX/check-apology-comments/limitation.sh"
+expect 1 "apology docstring limitation pinned" bash "$CA" "$FX/check-apology-comments/limitation.py"
+expect_output "apology docstring line reported" "limitation.py:4: apology comment" bash "$CA" "$FX/check-apology-comments/limitation.py"
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh
