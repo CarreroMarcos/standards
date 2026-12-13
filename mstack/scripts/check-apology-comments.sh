@@ -89,31 +89,32 @@ scan_file() {
   fi
   # Exemption is per-comment: only a comment whose first token is the
   # marker passes; a later mention on the same line does not exempt.
-  local kept="" hit line rest
+  local kept="" hit line rest anchored
   while IFS= read -r hit; do
     [ -n "$hit" ] || continue
     line=${hit#*:}
     # Anchor at the marker that starts the comment: a marker character
     # inside code (an expansion, an identifier) is not the comment start.
+    # No anchored comment start means the hit was code, not a comment.
+    anchored=0
     case "$kind" in
       hash)
-        if [[ $line =~ (^|[^A-Za-z0-9_])#(.*)$ ]]; then rest=${BASH_REMATCH[2]}; else rest=$line; fi
+        if [[ $line =~ (^|[^A-Za-z0-9_])#(.*)$ ]]; then rest=${BASH_REMATCH[2]}; anchored=1; fi
         ;;
       dash)
-        if [[ $line =~ (^|[^A-Za-z0-9_])--(.*)$ ]]; then rest=${BASH_REMATCH[2]}; else rest=$line; fi
+        if [[ $line =~ (^|[^A-Za-z0-9_])--(.*)$ ]]; then rest=${BASH_REMATCH[2]}; anchored=1; fi
         ;;
       slash)
         if [[ $line =~ ^[[:space:]]*\* ]]; then
-          rest=${line#*\*}
+          rest=${line#*\*}; anchored=1
         elif [[ $line =~ (^|[^A-Za-z0-9_])//(.*)$ ]]; then
-          rest=${BASH_REMATCH[2]}
+          rest=${BASH_REMATCH[2]}; anchored=1
         elif [[ $line =~ (^|[^A-Za-z0-9_])/\*(.*)$ ]]; then
-          rest=${BASH_REMATCH[2]}
-        else
-          rest=$line
+          rest=${BASH_REMATCH[2]}; anchored=1
         fi
         ;;
     esac
+    [ "$anchored" -eq 1 ] || continue
     if printf '%s' "$rest" | grep -Eiq '^[[:space:]]*shortcut:'; then
       continue
     fi

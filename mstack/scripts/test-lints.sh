@@ -266,6 +266,7 @@ apology_js_hits_exact() {
   [ "$lines" = "2 4 6 " ]
 }
 expect 0 "apology slash hits exact, deduped" apology_js_hits_exact
+expect_output "apology directory scan recurses nested" "nested/violation.py:2: apology comment" bash "$CA" "$FX/check-apology-comments"
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh
