@@ -240,6 +240,8 @@ chmod +x "$badsedroot/sed"
 badsedv() { PATH="$badsedroot:$PATH" "$@"; }
 expect 2 "apology unreadable file fails closed" badsedv bash "$CA" "$FX/check-apology-comments/clean.py"
 expect_output "apology unreadable file named" "cannot read:" badsedv bash "$CA" "$FX/check-apology-comments/clean.py"
+rm -rf "$badsedroot"
+expect_output "apology violation.sql block line reported" "violation.sql:3: apology comment" bash "$CA" "$FX/check-apology-comments/violation.sql"
 expect 0 "apology clean.c block shortcut exempt" bash "$CA" "$FX/check-apology-comments/clean.c"
 expect_no_output "apology directory scan silent on clean.c" "clean.c:" bash "$CA" "$FX/check-apology-comments"
 expect_output "apology directory scan reports violation.toml" "violation.toml:2: apology comment" bash "$CA" "$FX/check-apology-comments"

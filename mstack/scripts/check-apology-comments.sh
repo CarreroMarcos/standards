@@ -18,8 +18,10 @@
 #   interior lines of multi-line strings (docstrings, template literals)
 #   are not stripped — a marker plus apology phrasing inside one can
 #   false-flag. Stripping also removes quoted spans inside comments, so
-#   an apology that quotes its trigger word can slip through. Both are
-#   known limitations of the line-based scan, pinned by fixtures.
+#   an apology that quotes its trigger word can slip through, and
+#   multi-line dash-kind block comments are only caught on their opening
+#   line. These are known limitations of the line-based scan, pinned by
+#   fixtures where they bite.
 # - A line carrying the shortcut: marker passes. Whether the marker names
 #   a real ceiling and trigger stays a reviewer judgment; this check only
 #   proves the marker is present.
@@ -57,7 +59,7 @@ scan_file() {
   case "$kind" in
     hash) marker='#' ;;
     slash) marker='(//|/\*)' ;;
-    dash) marker='--' ;;
+    dash) marker='(--|/\*)' ;;
   esac
   if ! stripped=$(sed -E "s/(^|[^A-Za-z])'[^']*'/\1/g; s/(^|[^A-Za-z])\"[^\"]*\"/\1/g; s/(^|[^A-Za-z])\`[^\`]*\`/\1/g" "$file"); then
     echo "check-apology-comments.sh: cannot read: $file" >&2
@@ -76,10 +78,13 @@ scan_file() {
     hits=$(printf '%s\n%s\n' "$hits" "$(printf '%s\n' "$stripped" \
       | awk -v pat="$apology" '
           {
-            low = tolower($0)
-            if (depth > 0 && $0 ~ /^[[:space:]]*\*/ &&
-                low ~ ("([^a-z0-9_]|^)(" pat ")([^a-z0-9_]|$)"))
-              print NR ":" $0
+            if (depth > 0) {
+              seg = $0
+              i = index(seg, "*/")
+              if (i) seg = substr(seg, 1, i - 1)
+              if (tolower(seg) ~ ("([^a-z0-9_]|^)(" pat ")([^a-z0-9_]|$)"))
+                print NR ":" $0
+            }
             rest = $0
             if (depth == 0) {
               i = index(rest, "//")
@@ -108,7 +113,11 @@ scan_file() {
         if [[ $line =~ (^|[^A-Za-z0-9_])#(.*)$ ]]; then rest=${BASH_REMATCH[2]}; anchored=1; fi
         ;;
       dash)
-        if [[ $line =~ (^|[^A-Za-z0-9_])--(.*)$ ]]; then rest=${BASH_REMATCH[2]}; anchored=1; fi
+        if [[ $line =~ (^|[^A-Za-z0-9_])--(.*)$ ]]; then
+          rest=${BASH_REMATCH[2]}; anchored=1
+        elif [[ $line =~ (^|[^A-Za-z0-9_])/\*(.*)$ ]]; then
+          rest=${BASH_REMATCH[2]}; anchored=1
+        fi
         ;;
       slash)
         if [[ $line =~ ^[[:space:]]*\* ]]; then
@@ -117,6 +126,9 @@ scan_file() {
           rest=${BASH_REMATCH[2]}; anchored=1
         elif [[ $line =~ (^|[^A-Za-z0-9_])/\*(.*)$ ]]; then
           rest=${BASH_REMATCH[2]}; anchored=1
+        elif [[ $line != *//* && $line != *'/*'* ]]; then
+          # Non-decorated block continuation: the whole line is comment.
+          rest=$line; anchored=1
         fi
         ;;
     esac
