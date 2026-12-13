@@ -139,12 +139,14 @@ scan_file() {
 
 for target in "$@"; do
   if [ -d "$target" ]; then
+    # Unsorted on purpose: NUL sorting is GNU-only, and a sort that errors
+    # would feed zero files and pass clean without scanning anything.
     while IFS= read -r -d '' file; do
       kind=$(classify "$file")
       case "$kind" in
         hash|slash|dash) scan_file "$file" "$kind" ;;
       esac
-    done < <(find "$target" -path '*/.git/*' -prune -o -type f -print0 | sort -z)
+    done < <(find "$target" -path '*/.git/*' -prune -o -type f -print0)
   elif [ -f "$target" ]; then
     kind=$(classify "$target")
     case "$kind" in
