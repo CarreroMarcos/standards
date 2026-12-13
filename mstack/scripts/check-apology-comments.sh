@@ -63,14 +63,14 @@ scan_file() {
     return
   fi
   hits=$(printf '%s\n' "$stripped" \
-    | grep -nEi "($marker).*([^a-z]|^)($apology)([^a-z]|$)" || true)
+    | grep -nEi "($marker).*([^a-z0-9_]|^)($apology)([^a-z0-9_]|$)" || true)
   if [ "$kind" = slash ]; then
     # Block-comment continuation lines get their own anchored pass; a
     # mid-pattern anchor inside the alternation above is not portable ERE.
     # Dedupe key is the line number: both passes report a line in the same
     # format, so one variant per line is the whole report.
     hits=$(printf '%s\n%s\n' "$hits" "$(printf '%s\n' "$stripped" \
-      | grep -nEi "^[[:space:]]*\*.*([^a-z]|^)($apology)([^a-z]|$)" || true)" \
+      | grep -nEi "^[[:space:]]*\*.*([^a-z0-9_]|^)($apology)([^a-z0-9_]|$)" || true)" \
       | grep -v '^$' | sort -t: -k1,1n -u || true)
   fi
   # Exemption is per-comment: only a comment whose first token is the
@@ -79,16 +79,24 @@ scan_file() {
   while IFS= read -r hit; do
     [ -n "$hit" ] || continue
     line=${hit#*:}
+    # Anchor at the marker that starts the comment: a marker character
+    # inside code (an expansion, an identifier) is not the comment start.
     case "$kind" in
-      hash) rest=${line#*#} ;;
-      dash) rest=${line#*--} ;;
+      hash)
+        if [[ $line =~ (^|[^A-Za-z0-9_])#(.*)$ ]]; then rest=${BASH_REMATCH[2]}; else rest=$line; fi
+        ;;
+      dash)
+        if [[ $line =~ (^|[^A-Za-z0-9_])--(.*)$ ]]; then rest=${BASH_REMATCH[2]}; else rest=$line; fi
+        ;;
       slash)
         if [[ $line =~ ^[[:space:]]*\* ]]; then
           rest=${line#*\*}
-        elif [[ $line == *//* ]]; then
-          rest=${line#*//}
+        elif [[ $line =~ (^|[^A-Za-z0-9_])//(.*)$ ]]; then
+          rest=${BASH_REMATCH[2]}
+        elif [[ $line =~ (^|[^A-Za-z0-9_])/\*(.*)$ ]]; then
+          rest=${BASH_REMATCH[2]}
         else
-          rest=${line#*'/*'}
+          rest=$line
         fi
         ;;
     esac

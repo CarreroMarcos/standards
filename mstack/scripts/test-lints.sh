@@ -246,6 +246,13 @@ expect_output "apology directory scan reports violation.toml" "violation.toml:2:
 expect_output "apology directory scan reports violation.lua" "violation.lua:2: apology comment" bash "$CA" "$FX/check-apology-comments"
 expect_output "apology directory scan reports mixed.py" "mixed.py:4: apology comment" bash "$CA" "$FX/check-apology-comments"
 expect_no_output "apology directory scan silent on mixed marked line" "mixed.py:2:" bash "$CA" "$FX/check-apology-comments"
+expect 1 "apology mixed.js late marker flagged" bash "$CA" "$FX/check-apology-comments/mixed.js"
+expect_output "apology mixed.js late line reported" "mixed.js:3: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.js"
+expect_no_output "apology mixed.js leading marker silent" "mixed.js:1:" bash "$CA" "$FX/check-apology-comments/mixed.js"
+expect_no_output "apology mixed.js trailing marker silent" "mixed.js:2:" bash "$CA" "$FX/check-apology-comments/mixed.js"
+expect 0 "apology clean.sh identifier and hash-in-code pass" bash "$CA" "$FX/check-apology-comments/clean.sh"
+expect_no_output "apology directory scan silent on clean.sh" "clean.sh:" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports mixed.js" "mixed.js:3: apology comment" bash "$CA" "$FX/check-apology-comments"
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh
