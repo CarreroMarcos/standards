@@ -73,10 +73,10 @@ scan_file() {
   hits=$(printf '%s\n' "$hits" \
     | grep -Eiv '(#|//|--|/\*|\*)[[:space:]]*shortcut:' || true)
   if [ -n "$hits" ]; then
-    printf '%s\n' "$hits" | while IFS= read -r hit; do
-      echo "$file:${hit%%:*}: apology comment — fix it, or mark shortcut: with ceiling + upgrade trigger" >&2
-    done
     fail=1
+    while IFS= read -r hit; do
+      echo "$file:${hit%%:*}: apology comment — fix it, or mark shortcut: with ceiling + upgrade trigger" >&2
+    done <<< "$hits"
   fi
 }
 
