@@ -12,11 +12,12 @@
 # is unknown (fail closed — never silently skip what was named).
 #
 # Scope and exemptions:
-# - Only the comment portion of a source line is scanned; quoted strings
-#   (single, double, backtick) are stripped first, so user-facing text in
-#   those forms never flags. Heredoc bodies are not stripped — a marker
-#   plus apology phrasing inside one can false-flag; that is the known
-#   limitation of the line-based scan.
+# - Only the comment portion of a source line is scanned; single-line
+#   quoted strings (single, double, backtick) are stripped first, so
+#   user-facing text in those forms never flags. Heredoc bodies and the
+#   interior lines of multi-line strings (docstrings, template literals)
+#   are not stripped — a marker plus apology phrasing inside one can
+#   false-flag; that is the known limitation of the line-based scan.
 # - A line carrying the shortcut: marker passes. Whether the marker names
 #   a real ceiling and trigger stays a reviewer judgment; this check only
 #   proves the marker is present.
@@ -82,11 +83,13 @@ scan_file() {
       hash) rest=${line#*#} ;;
       dash) rest=${line#*--} ;;
       slash)
-        case "$line" in
-          *//*) rest=${line#*//} ;;
-          *'/*'*) rest=${line#*'/*'} ;;
-          *) rest=${line#*\*} ;;
-        esac
+        if [[ $line =~ ^[[:space:]]*\* ]]; then
+          rest=${line#*\*}
+        elif [[ $line == *//* ]]; then
+          rest=${line#*//}
+        else
+          rest=${line#*'/*'}
+        fi
         ;;
     esac
     if printf '%s' "$rest" | grep -Eiq '^[[:space:]]*shortcut:'; then

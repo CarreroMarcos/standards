@@ -242,6 +242,10 @@ expect 2 "apology unreadable file fails closed" badsedv bash "$CA" "$FX/check-ap
 expect_output "apology unreadable file named" "cannot read:" badsedv bash "$CA" "$FX/check-apology-comments/clean.py"
 expect 0 "apology clean.c block shortcut exempt" bash "$CA" "$FX/check-apology-comments/clean.c"
 expect_no_output "apology directory scan silent on clean.c" "clean.c:" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.toml" "violation.toml:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.lua" "violation.lua:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports mixed.py" "mixed.py:4: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan silent on mixed marked line" "mixed.py:2:" bash "$CA" "$FX/check-apology-comments"
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh
