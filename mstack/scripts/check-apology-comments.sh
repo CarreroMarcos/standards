@@ -88,7 +88,8 @@ scan_file() {
             rest = $0
             if (depth == 0) {
               i = index(rest, "//")
-              if (i) rest = substr(rest, 1, i - 1)
+              j = index(rest, "/*")
+              if (i && (j == 0 || i < j)) rest = substr(rest, 1, i - 1)
             }
             while (match(rest, /\/\*|\*\//)) {
               if (substr(rest, RSTART, 2) == "/*") depth++

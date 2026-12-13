@@ -271,6 +271,17 @@ expect 0 "apology slash hits exact, deduped" apology_js_hits_exact
 expect_output "apology directory scan recurses nested" "nested/violation.py:2: apology comment" bash "$CA" "$FX/check-apology-comments"
 expect_output "apology directory scan reports limitation.sh" "limitation.sh:6: apology comment" bash "$CA" "$FX/check-apology-comments"
 expect_output "apology directory scan reports limitation.py" "limitation.py:4: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan skips unknown types" "unsupported.txt:" bash "$CA" "$FX/check-apology-comments"
+apology_unknown_only_dir() {
+  local root rc
+  root=$(mktemp -d)
+  printf 'not source, never scanned\n' > "$root/notes.txt"
+  bash "$CA" "$root"
+  rc=$?
+  rm -rf "$root"
+  return "$rc"
+}
+expect 0 "apology unknown-only directory passes" apology_unknown_only_dir
 apology_dir_sed_failure() {
   local root stub rc out
   root=$(mktemp -d)
