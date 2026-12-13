@@ -15,7 +15,7 @@ Give the goal and a checkable finish condition. Leave out the how and your theor
 | Path | What |
 |---|---|
 | `README.md` | This file — what mstack is, usage, install |
-| `VERSION` | Current version (`0.9.0`) |
+| `VERSION` | Current version (`0.9.1`) |
 | `hub.md` | The router: matches your prompt to a runbook, copies its steps (or phase checklist) into the todo list. Thin — it never does the work itself |
 | `values.md` | SSOT for magic numbers. Every number lives here as a named entry; runbooks reference it by name, never inline literals |
 | `principles-distilled.md` | Distilled principle pointers — the named vocabulary the hub cites. Re-distilled on the biweekly sync; no-change is valid |
@@ -23,7 +23,7 @@ Give the goal and a checkable finish condition. Leave out the how and your theor
 | `runbooks/` | Loop procedures: bot-review-loop, overnight-orchestrator, skill-authoring-run, biweekly-standards-research, measurement-eval, final-gate, figure-it-out (fallback), deep-work, debugging, rebuild-from-contract |
 | `runbooks/examples/` | Worked examples — concrete instantiations of a portable runbook, labeled non-portable |
 | `skills/` | Situational tools invoked by runbook steps, one directory per skill (`skills/<name>/SKILL.md`, the standard Agent Skills layout): validate, measure, prove-it, interrogate, show-work, correct, verify-app, architect, how, why, blast-radius, reflect, mstack-help, tdd, verification-planning, simplify, hunt-bugs, formal-verification, ketchup |
-| `scripts/` | `check-values.sh` (magic-number lint), `check-refs.sh` (self-containment lint), `check-frontmatter.sh` (YAML frontmatter lint), `check-fixtures.sh` (routing-fixtures structural lint), `check-matrix.sh` (HARNESS capability-matrix totals), `check-wiring.sh` (routing/wiring consistency, derived from the tree), `check-agents-parity.sh` (AGENTS twin parity — guards repo-root files, inert in a standalone copy), `test-lints.sh` (asserts the lints behave) |
+| `scripts/` | `check-values.sh` (magic-number lint), `check-refs.sh` (self-containment lint), `check-frontmatter.sh` (YAML frontmatter lint), `check-fixtures.sh` (routing-fixtures structural lint), `check-matrix.sh` (HARNESS capability-matrix totals), `check-wiring.sh` (routing/wiring consistency, derived from the tree), `check-agents-parity.sh` (AGENTS twin parity — guards repo-root files, inert in a standalone copy), `check-apology-comments.sh` (apology-comment lint), `test-lints.sh` (asserts the lints behave) |
 | `references/` | `eval-protocol.md` — how a runbook or skill earns its place; `routing-fixtures.md` — the router's expected-route fixtures; `2026-10-09-mstack-design.md` — the design record |
 
 ## Dependencies

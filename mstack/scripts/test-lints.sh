@@ -175,6 +175,24 @@ expect 0 "check-fixtures clean on routing-fixtures" bash "$CF" "$dir/../referenc
 expect 0 "fixture referenced in hub" grep -q "routing-fixtures" "$dir/../hub.md"
 expect 0 "fixture referenced in skill-authoring-run" grep -q "routing-fixtures" "$dir/../runbooks/skill-authoring-run.md"
 expect 0 "fixture referenced in values" grep -q "routing-fixtures" "$dir/../values.md"
+# Apology-comment check (CODE-QUALITY section 4): planted apologies flag,
+# shortcut:-marked and why-comments pass, quoted examples in docs pass,
+# unknown or missing targets fail closed.
+CA="$dir/check-apology-comments.sh"
+expect 1 "apology violation.py flagged" bash "$CA" "$FX/check-apology-comments/violation.py"
+expect_output "apology violation.py line reported" "violation.py:2: apology comment" bash "$CA" "$FX/check-apology-comments/violation.py"
+expect 1 "apology violation.js flagged" bash "$CA" "$FX/check-apology-comments/violation.js"
+expect 0 "apology clean fixture" bash "$CA" "$FX/check-apology-comments/clean.py"
+expect 0 "apology quoted examples exempt" bash "$CA" "$FX/check-apology-comments/quoted.md"
+expect 2 "apology unsupported type fails closed" bash "$CA" "$FX/check-apology-comments/unsupported.txt"
+expect 2 "apology missing target fails closed" bash "$CA" "$FX/check-apology-comments/nope.py"
+expect 2 "apology no args usage" bash "$CA"
+expect 1 "apology directory scan derived" bash "$CA" "$FX/check-apology-comments"
+# Self-hosting + reachability: the shipped scripts pass their own check,
+# and the rule's home and the README both name the check.
+expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh
+expect 0 "apology check named in CODE-QUALITY" grep -q "check-apology-comments" "$dir/../../standards/CODE-QUALITY.md"
+expect 0 "apology check named in README" grep -q "check-apology-comments" "$dir/../README.md"
 expect_output "check-values zero args usage" "usage:" bash "$VV"
 expect 1 "check-refs tmp-mixed flagged" bash "$RV" "$FX/check-refs/tmp-mixed.md"
 expect 0 "decades allowlisted" bash "$VV" "$FX/check-values/values-allow-1970s.md" "$FX/check-values/decades.md"

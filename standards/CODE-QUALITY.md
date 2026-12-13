@@ -328,6 +328,10 @@ allowed.
 *Bad:* `# hacky but works for now` above code you could fix in this diff.
 *Good:* the fix itself — or `shortcut:` naming the limit and the condition
 that forces the real fix.
+Detection: `mstack/scripts/check-apology-comments.sh <path>...` flags
+apology phrasing in source comments; `shortcut:`-marked lines pass, and
+documentation quoting bad examples is exempt. Run it on changed source —
+a hit means fix or mark, never reword to dodge the pattern.
 
 **Encode the constraint, then delete the comment.** A constraint comment
 ("do not remove", "do not change wording", "talk to X before changing") is a

@@ -1,0 +1,7 @@
+# Planted-fail fixture: every comment below must flag.
+# hacky but works for now
+value = parse(raw)
+# sorry, clean this up someday
+other = parse(more)
+# TODO: handle the empty case
+third = parse(rest)

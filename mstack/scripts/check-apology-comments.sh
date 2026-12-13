@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# check-apology-comments.sh — mechanical signal for the apology-comment
+# ban (standards/CODE-QUALITY.md section 4): a comment that justifies a
+# shortcut or excuses a known defect is banned; fix the code, or mark the
+# deliberate shortcut with the shortcut: marker, its ceiling, and its
+# upgrade trigger.
+#
+# Usage: check-apology-comments.sh <path>...
+# Targets are explicit: files, or directories scanned recursively with the
+# file list derived from the tree. Exit 1 on a flagged comment, exit 2 on
+# a usage error, a missing target, or an explicitly named file whose type
+# is unknown (fail closed — never silently skip what was named).
+#
+# Scope and exemptions:
+# - Only the comment portion of a source line is scanned; quoted strings
+#   are stripped first, so user-facing text never flags.
+# - A line carrying the shortcut: marker passes. Whether the marker names
+#   a real ceiling and trigger stays a reviewer judgment; this check only
+#   proves the marker is present.
+# - Markdown is documentation: quoted bad examples in fences, blockquotes,
+#   and inline code are how the rule is taught, so .md targets are exempt.
+#   In directory scans, unknown file types are not source and are skipped;
+#   naming one explicitly is the exit-2 case above.
+# - The pattern list is derived from section 4's own examples. It is a
+#   detection signal, not a definition: rewording a banned comment to dodge
+#   a pattern is still banned, and reviewers still judge the rest.
+set -u
+
+if [ "$#" -eq 0 ]; then
+  echo "usage: check-apology-comments.sh <path>..." >&2
+  exit 2
+fi
+
+apology='sorry|hacky|quick[ -]hack|quick[ -]fix|temporary workaround|workaround for now|fix later|clean (this|it) up (later|someday)|someday|for now|todo|fixme'
+
+classify() {
+  case "$1" in
+    *.md) echo doc ;;
+    *.py|*.sh|*.bash|*.rb|*.pl|*.yaml|*.yml|*.toml) echo hash ;;
+    *.js|*.ts|*.tsx|*.jsx|*.java|*.c|*.h|*.cpp|*.cc|*.go|*.rs|*.swift|*.kt|*.php|*.css) echo slash ;;
+    *.sql|*.lua) echo dash ;;
+    *) echo unknown ;;
+  esac
+}
+
+fail=0
+err=0
+
+scan_file() {
+  local file=$1 kind=$2 marker hits
+  case "$kind" in
+    hash) marker='#' ;;
+    slash) marker='(//|/\*|^[[:space:]]*\*)' ;;
+    dash) marker='--' ;;
+  esac
+  hits=$(sed -E "s/'[^']*'//g; s/\"[^\"]*\"//g" "$file" \
+    | grep -nEi "($marker).*([^a-z]|^)($apology)([^a-z]|$)" \
+    | grep -v 'shortcut:' || true)
+  if [ -n "$hits" ]; then
+    printf '%s\n' "$hits" | while IFS= read -r hit; do
+      echo "$file:${hit%%:*}: apology comment — fix it, or mark shortcut: with ceiling + upgrade trigger" >&2
+    done
+    fail=1
+  fi
+}
+
+for target in "$@"; do
+  if [ -d "$target" ]; then
+    while IFS= read -r -d '' file; do
+      kind=$(classify "$file")
+      case "$kind" in
+        hash|slash|dash) scan_file "$file" "$kind" ;;
+      esac
+    done < <(find "$target" -path '*/.git/*' -prune -o -type f -print0 | sort -z)
+  elif [ -f "$target" ]; then
+    kind=$(classify "$target")
+    case "$kind" in
+      doc) ;;
+      hash|slash|dash) scan_file "$target" "$kind" ;;
+      *)
+        echo "check-apology-comments.sh: unsupported file type: $target" >&2
+        err=1
+        ;;
+    esac
+  else
+    echo "check-apology-comments.sh: not found: $target" >&2
+    err=1
+  fi
+done
+
+[ "$err" -eq 0 ] || exit 2
+exit "$fail"
