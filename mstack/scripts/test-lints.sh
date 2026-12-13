@@ -200,6 +200,27 @@ expect_output "apology directory scan reports violation.js" "violation.js:2: apo
 expect_output "apology directory scan reports violation.sql" "violation.sql:2: apology comment" bash "$CA" "$FX/check-apology-comments"
 expect_no_output "apology directory scan silent on clean.py" "clean.py:" bash "$CA" "$FX/check-apology-comments"
 expect_no_output "apology directory scan silent on quoted.md" "quoted.md:" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology block comment reported" "violation.js:4: apology comment" bash "$CA" "$FX/check-apology-comments/violation.js"
+expect_output "apology block continuation reported" "violation.js:6: apology comment" bash "$CA" "$FX/check-apology-comments/violation.js"
+expect_output "apology trailing comment reported" "violation.py:10: apology comment" bash "$CA" "$FX/check-apology-comments/violation.py"
+expect 2 "apology mixed targets exit 2 wins" bash "$CA" "$FX/check-apology-comments/violation.py" "$FX/check-apology-comments/nope.py"
+apology_all_hits() {
+  local out n
+  out=$(bash "$CA" "$FX/check-apology-comments/violation.py" 2>&1)
+  for n in 2 4 6 8 10; do
+    printf '%s\n' "$out" | grep -q "violation.py:$n: apology comment" || return 1
+  done
+}
+expect 0 "apology single run reports every hit" apology_all_hits
+apology_git_prune() {
+  local root
+  root=$(mktemp -d)
+  mkdir -p "$root/.git"
+  printf '# hacky but works\n' > "$root/.git/planted.py"
+  printf '# The vendor returns an error body with a 200 status.\n' > "$root/clean.py"
+  bash "$CA" "$root"
+}
+expect 0 "apology directory scan prunes .git" apology_git_prune
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh

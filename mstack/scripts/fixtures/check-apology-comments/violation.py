@@ -7,3 +7,4 @@ other = parse(more)
 third = parse(rest)
 # isn't hacky, it's just unpolished
 fourth = parse(last)
+fifth = parse(tail)  # quick fix
