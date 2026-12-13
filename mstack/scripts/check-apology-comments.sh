@@ -53,9 +53,9 @@ scan_file() {
     slash) marker='(//|/\*|^[[:space:]]*\*)' ;;
     dash) marker='--' ;;
   esac
-  hits=$(sed -E "s/'[^']*'//g; s/\"[^\"]*\"//g" "$file" \
+  hits=$(sed -E "s/(^|[^A-Za-z])'[^']*'/\1/g; s/(^|[^A-Za-z])\"[^\"]*\"/\1/g" "$file" \
     | grep -nEi "($marker).*([^a-z]|^)($apology)([^a-z]|$)" \
-    | grep -v 'shortcut:' || true)
+    | grep -Eiv '(#|//|--|/\*|\*)[[:space:]]*shortcut:' || true)
   if [ -n "$hits" ]; then
     printf '%s\n' "$hits" | while IFS= read -r hit; do
       echo "$file:${hit%%:*}: apology comment — fix it, or mark shortcut: with ceiling + upgrade trigger" >&2

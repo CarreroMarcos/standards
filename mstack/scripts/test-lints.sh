@@ -187,7 +187,19 @@ expect 0 "apology quoted examples exempt" bash "$CA" "$FX/check-apology-comments
 expect 2 "apology unsupported type fails closed" bash "$CA" "$FX/check-apology-comments/unsupported.txt"
 expect 2 "apology missing target fails closed" bash "$CA" "$FX/check-apology-comments/nope.py"
 expect 2 "apology no args usage" bash "$CA"
+expect_output "apology contraction line reported" "violation.py:8: apology comment" bash "$CA" "$FX/check-apology-comments/violation.py"
+expect 1 "apology mixed marked and unmarked flagged" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect_output "apology mixed prose mention reported" "mixed.py:3: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect_output "apology mixed bare line reported" "mixed.py:4: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect_no_output "apology mixed marked line silent" "mixed.py:2:" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect 1 "apology violation.sql flagged" bash "$CA" "$FX/check-apology-comments/violation.sql"
+expect_output "apology violation.sql line reported" "violation.sql:2: apology comment" bash "$CA" "$FX/check-apology-comments/violation.sql"
 expect 1 "apology directory scan derived" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.py" "violation.py:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.js" "violation.js:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.sql" "violation.sql:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan silent on clean.py" "clean.py:" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan silent on quoted.md" "quoted.md:" bash "$CA" "$FX/check-apology-comments"
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh
