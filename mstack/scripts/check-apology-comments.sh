@@ -13,7 +13,10 @@
 #
 # Scope and exemptions:
 # - Only the comment portion of a source line is scanned; quoted strings
-#   are stripped first, so user-facing text never flags.
+#   (single, double, backtick) are stripped first, so user-facing text in
+#   those forms never flags. Heredoc bodies are not stripped — a marker
+#   plus apology phrasing inside one can false-flag; that is the known
+#   limitation of the line-based scan.
 # - A line carrying the shortcut: marker passes. Whether the marker names
 #   a real ceiling and trigger stays a reviewer judgment; this check only
 #   proves the marker is present.
@@ -53,7 +56,11 @@ scan_file() {
     slash) marker='(//|/\*)' ;;
     dash) marker='--' ;;
   esac
-  stripped=$(sed -E "s/(^|[^A-Za-z])'[^']*'/\1/g; s/(^|[^A-Za-z])\"[^\"]*\"/\1/g" "$file")
+  if ! stripped=$(sed -E "s/(^|[^A-Za-z])'[^']*'/\1/g; s/(^|[^A-Za-z])\"[^\"]*\"/\1/g; s/(^|[^A-Za-z])\`[^\`]*\`/\1/g" "$file"); then
+    echo "check-apology-comments.sh: cannot read: $file" >&2
+    err=1
+    return
+  fi
   hits=$(printf '%s\n' "$stripped" \
     | grep -nEi "($marker).*([^a-z]|^)($apology)([^a-z]|$)" || true)
   if [ "$kind" = slash ]; then

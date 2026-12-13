@@ -228,6 +228,17 @@ expect 0 "apology clean.js shortcut exempt" bash "$CA" "$FX/check-apology-commen
 expect 0 "apology clean.sql shortcut exempt" bash "$CA" "$FX/check-apology-comments/clean.sql"
 expect_no_output "apology directory scan silent on clean.js" "clean.js:" bash "$CA" "$FX/check-apology-comments"
 expect_no_output "apology directory scan silent on clean.sql" "clean.sql:" bash "$CA" "$FX/check-apology-comments"
+expect 1 "apology violation.toml flagged" bash "$CA" "$FX/check-apology-comments/violation.toml"
+expect_output "apology violation.toml line reported" "violation.toml:2: apology comment" bash "$CA" "$FX/check-apology-comments/violation.toml"
+expect 1 "apology violation.lua flagged" bash "$CA" "$FX/check-apology-comments/violation.lua"
+expect_output "apology violation.lua line reported" "violation.lua:2: apology comment" bash "$CA" "$FX/check-apology-comments/violation.lua"
+# Unreadable-file branch: a sed that fails must exit 2, never pass clean.
+badsedroot=$(mktemp -d)
+printf '#!/usr/bin/env bash\nexit 1\n' > "$badsedroot/sed"
+chmod +x "$badsedroot/sed"
+badsedv() { PATH="$badsedroot:$PATH" "$@"; }
+expect 2 "apology unreadable file fails closed" badsedv bash "$CA" "$FX/check-apology-comments/clean.py"
+expect_output "apology unreadable file named" "cannot read:" badsedv bash "$CA" "$FX/check-apology-comments/clean.py"
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh
