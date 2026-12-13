@@ -3,3 +3,6 @@
  * shortcut: same ceiling for now — see https://example.invalid // spec
  */
 int value;
+int todo;
+int *result;
+*result = todo;

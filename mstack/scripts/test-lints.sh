@@ -259,6 +259,13 @@ expect 1 "apology heredoc limitation pinned" bash "$CA" "$FX/check-apology-comme
 expect_output "apology heredoc line reported" "limitation.sh:6: apology comment" bash "$CA" "$FX/check-apology-comments/limitation.sh"
 expect 1 "apology docstring limitation pinned" bash "$CA" "$FX/check-apology-comments/limitation.py"
 expect_output "apology docstring line reported" "limitation.py:4: apology comment" bash "$CA" "$FX/check-apology-comments/limitation.py"
+apology_js_hits_exact() {
+  local out lines
+  out=$(bash "$CA" "$FX/check-apology-comments/violation.js" 2>&1)
+  lines=$(printf '%s\n' "$out" | sed -n 's/.*violation\.js:\([0-9]*\):.*/\1/p' | tr '\n' ' ')
+  [ "$lines" = "2 4 6 " ]
+}
+expect 0 "apology slash hits exact, deduped" apology_js_hits_exact
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh

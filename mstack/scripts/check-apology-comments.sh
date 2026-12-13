@@ -65,12 +65,26 @@ scan_file() {
   hits=$(printf '%s\n' "$stripped" \
     | grep -nEi "($marker).*([^a-z0-9_]|^)($apology)([^a-z0-9_]|$)" || true)
   if [ "$kind" = slash ]; then
-    # Block-comment continuation lines get their own anchored pass; a
-    # mid-pattern anchor inside the alternation above is not portable ERE.
-    # Dedupe key is the line number: both passes report a line in the same
-    # format, so one variant per line is the whole report.
+    # Block-comment continuation lines get their own pass with block state
+    # tracked across lines, so a code line starting with a dereference
+    # never matches; a mid-pattern anchor in the alternation above would
+    # not be portable ERE either. Dedupe key is the line number: both
+    # passes report a line in the same format, so one variant per line is
+    # the whole report.
     hits=$(printf '%s\n%s\n' "$hits" "$(printf '%s\n' "$stripped" \
-      | grep -nEi "^[[:space:]]*\*.*([^a-z0-9_]|^)($apology)([^a-z0-9_]|$)" || true)" \
+      | awk -v pat="$apology" '
+          {
+            low = tolower($0)
+            if (in_block && $0 ~ /^[[:space:]]*\*/ &&
+                low ~ ("([^a-z0-9_]|^)(" pat ")([^a-z0-9_]|$)"))
+              print NR ":" $0
+            rest = $0
+            while (match(rest, /\/\*|\*\//)) {
+              if (substr(rest, RSTART, 2) == "/*") in_block = 1
+              else in_block = 0
+              rest = substr(rest, RSTART + 2)
+            }
+          }')" \
       | grep -v '^$' | sort -t: -k1,1n -u || true)
   fi
   # Exemption is per-comment: only a comment whose first token is the
