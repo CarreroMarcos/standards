@@ -213,14 +213,21 @@ apology_all_hits() {
 }
 expect 0 "apology single run reports every hit" apology_all_hits
 apology_git_prune() {
-  local root
+  local root rc
   root=$(mktemp -d)
   mkdir -p "$root/.git"
   printf '# hacky but works\n' > "$root/.git/planted.py"
   printf '# The vendor returns an error body with a 200 status.\n' > "$root/clean.py"
   bash "$CA" "$root"
+  rc=$?
+  rm -rf "$root"
+  return "$rc"
 }
 expect 0 "apology directory scan prunes .git" apology_git_prune
+expect 0 "apology clean.js shortcut exempt" bash "$CA" "$FX/check-apology-comments/clean.js"
+expect 0 "apology clean.sql shortcut exempt" bash "$CA" "$FX/check-apology-comments/clean.sql"
+expect_no_output "apology directory scan silent on clean.js" "clean.js:" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan silent on clean.sql" "clean.sql:" bash "$CA" "$FX/check-apology-comments"
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh

@@ -47,14 +47,23 @@ fail=0
 err=0
 
 scan_file() {
-  local file=$1 kind=$2 marker hits
+  local file=$1 kind=$2 marker hits stripped
   case "$kind" in
     hash) marker='#' ;;
-    slash) marker='(//|/\*|^[[:space:]]*\*)' ;;
+    slash) marker='(//|/\*)' ;;
     dash) marker='--' ;;
   esac
-  hits=$(sed -E "s/(^|[^A-Za-z])'[^']*'/\1/g; s/(^|[^A-Za-z])\"[^\"]*\"/\1/g" "$file" \
-    | grep -nEi "($marker).*([^a-z]|^)($apology)([^a-z]|$)" \
+  stripped=$(sed -E "s/(^|[^A-Za-z])'[^']*'/\1/g; s/(^|[^A-Za-z])\"[^\"]*\"/\1/g" "$file")
+  hits=$(printf '%s\n' "$stripped" \
+    | grep -nEi "($marker).*([^a-z]|^)($apology)([^a-z]|$)" || true)
+  if [ "$kind" = slash ]; then
+    # Block-comment continuation lines get their own anchored pass; a
+    # mid-pattern anchor inside the alternation above is not portable ERE.
+    hits=$(printf '%s\n%s\n' "$hits" "$(printf '%s\n' "$stripped" \
+      | grep -nEi "^[[:space:]]*\*.*([^a-z]|^)($apology)([^a-z]|$)" || true)" \
+      | grep -v '^$' | sort -t: -k1,1n -u || true)
+  fi
+  hits=$(printf '%s\n' "$hits" \
     | grep -Eiv '(#|//|--|/\*|\*)[[:space:]]*shortcut:' || true)
   if [ -n "$hits" ]; then
     printf '%s\n' "$hits" | while IFS= read -r hit; do
