@@ -17,7 +17,9 @@
 #   user-facing text in those forms never flags. Heredoc bodies and the
 #   interior lines of multi-line strings (docstrings, template literals)
 #   are not stripped — a marker plus apology phrasing inside one can
-#   false-flag; that is the known limitation of the line-based scan.
+#   false-flag. Stripping also removes quoted spans inside comments, so
+#   an apology that quotes its trigger word can slip through. Both are
+#   known limitations of the line-based scan, pinned by fixtures.
 # - A line carrying the shortcut: marker passes. Whether the marker names
 #   a real ceiling and trigger stays a reviewer judgment; this check only
 #   proves the marker is present.
@@ -75,13 +77,17 @@ scan_file() {
       | awk -v pat="$apology" '
           {
             low = tolower($0)
-            if (in_block && $0 ~ /^[[:space:]]*\*/ &&
+            if (depth > 0 && $0 ~ /^[[:space:]]*\*/ &&
                 low ~ ("([^a-z0-9_]|^)(" pat ")([^a-z0-9_]|$)"))
               print NR ":" $0
             rest = $0
+            if (depth == 0) {
+              i = index(rest, "//")
+              if (i) rest = substr(rest, 1, i - 1)
+            }
             while (match(rest, /\/\*|\*\//)) {
-              if (substr(rest, RSTART, 2) == "/*") in_block = 1
-              else in_block = 0
+              if (substr(rest, RSTART, 2) == "/*") depth++
+              else if (depth > 0) depth--
               rest = substr(rest, RSTART + 2)
             }
           }')" \

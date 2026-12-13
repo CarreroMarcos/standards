@@ -267,6 +267,20 @@ apology_js_hits_exact() {
 }
 expect 0 "apology slash hits exact, deduped" apology_js_hits_exact
 expect_output "apology directory scan recurses nested" "nested/violation.py:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+apology_dir_sed_failure() {
+  local root stub rc out
+  root=$(mktemp -d)
+  stub=$(mktemp -d)
+  printf '# clean\n' > "$root/unreadable.py"
+  printf '# hacky but works\n' > "$root/sibling.py"
+  printf '#!/usr/bin/env bash\ncase " $* " in *unreadable*) exit 1 ;;\nesac\nexec /usr/bin/sed "$@"\n' > "$stub/sed"
+  chmod +x "$stub/sed"
+  out=$(PATH="$stub:$PATH" bash "$CA" "$root" 2>&1)
+  rc=$?
+  rm -rf "$root" "$stub"
+  [ "$rc" -eq 2 ] && printf '%s\n' "$out" | grep -q 'sibling.py:1: apology comment'
+}
+expect 0 "apology dir scan sed failure exits 2, sibling still reported" apology_dir_sed_failure
 # Self-hosting + reachability: the shipped scripts pass their own check,
 # and the rule's home and the README both name the check.
 expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh
