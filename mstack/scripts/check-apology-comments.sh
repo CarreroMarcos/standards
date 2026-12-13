@@ -66,15 +66,40 @@ scan_file() {
   if [ "$kind" = slash ]; then
     # Block-comment continuation lines get their own anchored pass; a
     # mid-pattern anchor inside the alternation above is not portable ERE.
+    # Dedupe key is the line number: both passes report a line in the same
+    # format, so one variant per line is the whole report.
     hits=$(printf '%s\n%s\n' "$hits" "$(printf '%s\n' "$stripped" \
       | grep -nEi "^[[:space:]]*\*.*([^a-z]|^)($apology)([^a-z]|$)" || true)" \
       | grep -v '^$' | sort -t: -k1,1n -u || true)
   fi
-  hits=$(printf '%s\n' "$hits" \
-    | grep -Eiv '(#|//|--|/\*|\*)[[:space:]]*shortcut:' || true)
+  # Exemption is per-comment: only a comment whose first token is the
+  # marker passes; a later mention on the same line does not exempt.
+  local kept="" hit line rest
+  while IFS= read -r hit; do
+    [ -n "$hit" ] || continue
+    line=${hit#*:}
+    case "$kind" in
+      hash) rest=${line#*#} ;;
+      dash) rest=${line#*--} ;;
+      slash)
+        case "$line" in
+          *//*) rest=${line#*//} ;;
+          *'/*'*) rest=${line#*'/*'} ;;
+          *) rest=${line#*\*} ;;
+        esac
+        ;;
+    esac
+    if printf '%s' "$rest" | grep -Eiq '^[[:space:]]*shortcut:'; then
+      continue
+    fi
+    kept="${kept}${hit}
+"
+  done <<< "$hits"
+  hits=$kept
   if [ -n "$hits" ]; then
     fail=1
     while IFS= read -r hit; do
+      [ -n "$hit" ] || continue
       echo "$file:${hit%%:*}: apology comment — fix it, or mark shortcut: with ceiling + upgrade trigger" >&2
     done <<< "$hits"
   fi

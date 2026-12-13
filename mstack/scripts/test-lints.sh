@@ -192,6 +192,7 @@ expect 1 "apology mixed marked and unmarked flagged" bash "$CA" "$FX/check-apolo
 expect_output "apology mixed prose mention reported" "mixed.py:3: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.py"
 expect_output "apology mixed bare line reported" "mixed.py:4: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.py"
 expect_no_output "apology mixed marked line silent" "mixed.py:2:" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect_output "apology mixed late marker still reported" "mixed.py:5: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.py"
 expect 1 "apology violation.sql flagged" bash "$CA" "$FX/check-apology-comments/violation.sql"
 expect_output "apology violation.sql line reported" "violation.sql:2: apology comment" bash "$CA" "$FX/check-apology-comments/violation.sql"
 expect 1 "apology directory scan derived" bash "$CA" "$FX/check-apology-comments"
