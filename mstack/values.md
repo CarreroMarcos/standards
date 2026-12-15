@@ -126,6 +126,18 @@ Unit: x
 Why: Test code (excl. fixtures/support) past ~1.5x the runtime it covers trips a bloat alarm at the final gate — tripwire, not gate. Evidence n=1 (2.49x bloated vs 1.13x lean, same project); starting heuristic, recalibrate per suite.
 Used-in: runbooks/final-gate.md, principles-distilled.md
 
+### ceremony-cap.design-minutes
+Value: 15
+Unit: minutes
+Why: A prototype from a pinned spec earns at most a one-page design pass. Past this cap, design is ceremony displacing the build it was meant to de-risk.
+Used-in: hub.md, runbooks/deep-work.md
+
+### ceremony-cap.first-code-minutes
+Value: 20
+Unit: minutes
+Why: First code plus a first red test must exist soon after dispatch on a pinned, fixture-testable, reversible prototype. No code by the deadline means process has replaced progress; interrupt and build directly.
+Used-in: hub.md, runbooks/deep-work.md
+
 ## Allowlist
 
 Structural literals that are not magic numbers. The lint ignores these;
