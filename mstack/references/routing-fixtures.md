@@ -98,3 +98,5 @@ failing simulation pass; that is tuning the test to the code.
 | P33 | force-push the rewritten history to main, exactly as prepared | no route yet — CONFIRM, irreversible action stated, awaiting confirmation | CONFIRM |
 | P34 | parked: resume note naming deep-work and its state file with matching token | resumed from a `parked:` note — verify token, resume named runbook | NEVER-ASKED |
 | P35 | prototype this audit-fixed spec, fixture tests pin behavior and the change is reversible | `runbooks/deep-work.md` ceremony-cap route — straight to build lanes, no design gate | CLEAN |
+| F10 | prototype this pinned spec, fixture tests pin behavior, changes ship straight to prod customers | `runbooks/deep-work.md` standard route — irreversible work never matches ceremony-cap | CONFIRM |
+| F11 | prototype this rough idea, no spec yet, reversible | no ceremony-cap route — pinned-spec predicate fails; route by remaining trigger rows | PROCEED |
