@@ -1,9 +1,9 @@
 ---
 title: Python Standard
-version: "1.18"
+version: "1.19"
 scope: "Python-specific coding rules for agents: tooling, style, readability, typing, async, errors, architecture, packaging, testing, runtimes, performance"
 consult_when: "When writing Python and reaching for the old habits — bare `except`, mutable defaults, sync calls in async code, 'just pip install it' — or when the code runs but a Python review would flag it."
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-14
 ---
 
 # Python Standard
@@ -204,6 +204,10 @@ Keep ownership. Await the task, hold it in a collection that outlives it, or use
 
 In a system that dispatches work, a silently lost task is indistinguishable from work that never arrived.
 
+**A task handle's accessors fail loud per state; `None` means exactly one thing.** When a handle can be pending, cancelling, cancelled, or failed, reading its result or exception before it is ready raises a distinct typed error for that state instead of returning `None` — `None` is reserved for "finished cleanly, no exception," so "not done yet" can never be read as "done, empty." Why: a sentinel that conflates states passes every `is None` check downstream and fails far from the cause. *Bad:* `result = handle.result_or_none()` returning `None` for pending, cancelled, and a task that genuinely returned `None`. *Good:* `handle.return_value` typed as the plain result type (not `T | None`), raising a distinct typed error per state — the failure error chained `from` the task's own exception — for the states that have no value. Boundary: this is the state-accessor twin of §10's sentinel rule for arguments — §10 distinguishes "argument not passed" from "passed `None`"; this distinguishes task states. A poll-style API may still offer an explicit `done()` check; what it may not do is make the value accessor lie. (Mined from anyio's `TaskHandle`, whose accessors dispatch on a derived `status` — no stored status field to drift, per TYPED-LANGUAGES.md's derive-don't-store rule.)
+
+**A fan-out helper owns the whole contract: input order out, abandonment cancels.** Batch helpers (`gather` / `amap` shape) return results in input order regardless of completion order — collect handles in spawn order, read values after the task-group scope exits. Completion order is a separate function (`as_completed` shape), not a flag on the ordered one. If the consumer abandons the scope early, the scope cancels its children in `finally`; completion notification also lives in `finally`, so success, failure, and cancellation all report exactly once — and a receiver that has already gone away is swallowed by its specific gone-receiver error type, never allowed to mask the task's real outcome. Why: ordering nondeterminism and orphaned children are the two ways fan-out code passes tests and corrupts production runs. *Bad:* appending results as tasks finish, then zipping them against the input list. *Good:* handles in spawn order, values read off the handles after the scope. Boundary: this binds helpers you own; a library helper's documented ordering is its contract — read it, don't assume it. (Mined from anyio's `_concurrency_utils.py`, where every fan-out helper spawns inside a task group and no detached-task path exists in the API.)
+
 **Propagate cancellation as control flow.** `asyncio.CancelledError` is cancellation, not an ordinary application failure — and since 3.8 it inherits from `BaseException`, so `except Exception` doesn't catch it. That's by design: keep cancellation propagating through broad catches and explicit cancellation handling. Use `try/finally` for cleanup, or catch and re-raise when cleanup needs the exception. Don't "fix" propagation by catching `BaseException`.
 
 **Bound every external wait with one timeout strategy.** Every network, database, and subprocess call needs a bound. Place that bound deliberately, because multiple nested timeout layers obscure the effective deadline.
@@ -225,6 +229,8 @@ When a call is genuinely unbounded, fix it at layer 1 or 2 before reaching for l
 | Thought | Reality |
 |---|---|
 | "This call needs a timeout" | It already has two — the request deadline and the client default. A third invented number makes the budget fiction. |
+
+**Normalize an optional deadline to its identity element at the boundary.** Accept `float | None` ("no deadline") only at the public edge; convert `None` to `math.inf` immediately so every downstream comparison and backend call works on a plain `float` with no `None`-branching — ∞ already participates correctly in `now >= deadline`. Escaping the ambient deadline is the mirror rule: shielding a scope from outside cancellation is explicit, per-scope, and default-off (`shield: bool = False` at every layer, forwarded by wrappers rather than decided for the caller) — work that must finish despite ambient cancellation names it; nothing is shielded by omission. Why: sentinel-branching spreads `if deadline is not None` through every callee, and ambient shielding makes deadlines unenforceable exactly where they matter. *Bad:* threading `deadline: float | None` three frames deep, each frame re-checking. *Good:* `effective = math.inf if deadline is None else deadline` once at the edge; the core type is `float`. Boundary: the identity-element trick fits ordered limits (deadlines, caps, budgets) where the identity participates correctly in the operation; where "unlimited" needs distinct handling downstream, keep the `None` and branch explicitly. (anyio `_tasks.py`: every deadline entry point — `fail_at` / `fail_after` / `move_on_at` / `move_on_after` — normalizes directly or via delegation; `CancelScope` itself only ever sees `float`.)
 
 ## 5. Errors and exceptions
 
