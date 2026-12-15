@@ -175,6 +175,132 @@ expect 0 "check-fixtures clean on routing-fixtures" bash "$CF" "$dir/../referenc
 expect 0 "fixture referenced in hub" grep -q "routing-fixtures" "$dir/../hub.md"
 expect 0 "fixture referenced in skill-authoring-run" grep -q "routing-fixtures" "$dir/../runbooks/skill-authoring-run.md"
 expect 0 "fixture referenced in values" grep -q "routing-fixtures" "$dir/../values.md"
+# Apology-comment check (CODE-QUALITY section 4): planted apologies flag,
+# shortcut:-marked and why-comments pass, quoted examples in docs pass,
+# unknown or missing targets fail closed.
+CA="$dir/check-apology-comments.sh"
+expect 1 "apology violation.py flagged" bash "$CA" "$FX/check-apology-comments/violation.py"
+expect_output "apology violation.py line reported" "violation.py:2: apology comment" bash "$CA" "$FX/check-apology-comments/violation.py"
+expect 1 "apology violation.js flagged" bash "$CA" "$FX/check-apology-comments/violation.js"
+expect 0 "apology clean fixture" bash "$CA" "$FX/check-apology-comments/clean.py"
+expect 0 "apology quoted examples exempt" bash "$CA" "$FX/check-apology-comments/quoted.md"
+expect 2 "apology unsupported type fails closed" bash "$CA" "$FX/check-apology-comments/unsupported.txt"
+expect 2 "apology missing target fails closed" bash "$CA" "$FX/check-apology-comments/nope.py"
+expect 2 "apology no args usage" bash "$CA"
+expect_output "apology contraction line reported" "violation.py:8: apology comment" bash "$CA" "$FX/check-apology-comments/violation.py"
+expect 1 "apology mixed marked and unmarked flagged" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect_output "apology mixed prose mention reported" "mixed.py:3: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect_output "apology mixed bare line reported" "mixed.py:4: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect_no_output "apology mixed marked line silent" "mixed.py:2:" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect_output "apology mixed late marker still reported" "mixed.py:5: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.py"
+expect 1 "apology violation.sql flagged" bash "$CA" "$FX/check-apology-comments/violation.sql"
+expect_output "apology violation.sql line reported" "violation.sql:2: apology comment" bash "$CA" "$FX/check-apology-comments/violation.sql"
+expect 1 "apology directory scan derived" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.py" "violation.py:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.js" "violation.js:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.sql" "violation.sql:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan silent on clean.py" "clean.py:" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan silent on quoted.md" "quoted.md:" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology block comment reported" "violation.js:4: apology comment" bash "$CA" "$FX/check-apology-comments/violation.js"
+expect_output "apology block continuation reported" "violation.js:6: apology comment" bash "$CA" "$FX/check-apology-comments/violation.js"
+expect_output "apology trailing comment reported" "violation.py:10: apology comment" bash "$CA" "$FX/check-apology-comments/violation.py"
+expect 2 "apology mixed targets exit 2 wins" bash "$CA" "$FX/check-apology-comments/violation.py" "$FX/check-apology-comments/nope.py"
+apology_all_hits() {
+  local out n
+  out=$(bash "$CA" "$FX/check-apology-comments/violation.py" 2>&1)
+  for n in 2 4 6 8 10; do
+    printf '%s\n' "$out" | grep -q "violation.py:$n: apology comment" || return 1
+  done
+}
+expect 0 "apology single run reports every hit" apology_all_hits
+apology_git_prune() {
+  local root rc
+  root=$(mktemp -d)
+  mkdir -p "$root/.git"
+  printf '# hacky but works\n' > "$root/.git/planted.py"
+  printf '# The vendor returns an error body with a 200 status.\n' > "$root/clean.py"
+  bash "$CA" "$root"
+  rc=$?
+  rm -rf "$root"
+  return "$rc"
+}
+expect 0 "apology directory scan prunes .git" apology_git_prune
+expect 0 "apology clean.js shortcut exempt" bash "$CA" "$FX/check-apology-comments/clean.js"
+expect 0 "apology clean.sql shortcut exempt" bash "$CA" "$FX/check-apology-comments/clean.sql"
+expect_no_output "apology directory scan silent on clean.js" "clean.js:" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan silent on clean.sql" "clean.sql:" bash "$CA" "$FX/check-apology-comments"
+expect 1 "apology violation.toml flagged" bash "$CA" "$FX/check-apology-comments/violation.toml"
+expect_output "apology violation.toml line reported" "violation.toml:2: apology comment" bash "$CA" "$FX/check-apology-comments/violation.toml"
+expect 1 "apology violation.lua flagged" bash "$CA" "$FX/check-apology-comments/violation.lua"
+expect_output "apology violation.lua line reported" "violation.lua:2: apology comment" bash "$CA" "$FX/check-apology-comments/violation.lua"
+# Unreadable-file branch: a sed that fails must exit 2, never pass clean.
+badsedroot=$(mktemp -d)
+printf '#!/usr/bin/env bash\nexit 1\n' > "$badsedroot/sed"
+chmod +x "$badsedroot/sed"
+badsedv() { PATH="$badsedroot:$PATH" "$@"; }
+expect 2 "apology unreadable file fails closed" badsedv bash "$CA" "$FX/check-apology-comments/clean.py"
+expect_output "apology unreadable file named" "cannot read:" badsedv bash "$CA" "$FX/check-apology-comments/clean.py"
+rm -rf "$badsedroot"
+expect_output "apology violation.sql block line reported" "violation.sql:3: apology comment" bash "$CA" "$FX/check-apology-comments/violation.sql"
+expect 0 "apology clean.c block shortcut exempt" bash "$CA" "$FX/check-apology-comments/clean.c"
+expect_no_output "apology directory scan silent on clean.c" "clean.c:" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.toml" "violation.toml:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports violation.lua" "violation.lua:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports mixed.py" "mixed.py:4: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan silent on mixed marked line" "mixed.py:2:" bash "$CA" "$FX/check-apology-comments"
+expect 1 "apology mixed.js late marker flagged" bash "$CA" "$FX/check-apology-comments/mixed.js"
+expect_output "apology mixed.js late line reported" "mixed.js:3: apology comment" bash "$CA" "$FX/check-apology-comments/mixed.js"
+expect_no_output "apology mixed.js leading marker silent" "mixed.js:1:" bash "$CA" "$FX/check-apology-comments/mixed.js"
+expect_no_output "apology mixed.js trailing marker silent" "mixed.js:2:" bash "$CA" "$FX/check-apology-comments/mixed.js"
+expect 0 "apology clean.sh identifier and hash-in-code pass" bash "$CA" "$FX/check-apology-comments/clean.sh"
+expect_no_output "apology directory scan silent on clean.sh" "clean.sh:" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports mixed.js" "mixed.js:3: apology comment" bash "$CA" "$FX/check-apology-comments"
+# Documented limitation pinned: heredoc bodies and multi-line string
+# interiors are not stripped, so these flag today by design.
+expect 1 "apology heredoc limitation pinned" bash "$CA" "$FX/check-apology-comments/limitation.sh"
+expect_output "apology heredoc line reported" "limitation.sh:6: apology comment" bash "$CA" "$FX/check-apology-comments/limitation.sh"
+expect 1 "apology docstring limitation pinned" bash "$CA" "$FX/check-apology-comments/limitation.py"
+expect_output "apology docstring line reported" "limitation.py:4: apology comment" bash "$CA" "$FX/check-apology-comments/limitation.py"
+apology_js_hits_exact() {
+  local out lines
+  out=$(bash "$CA" "$FX/check-apology-comments/violation.js" 2>&1)
+  lines=$(printf '%s\n' "$out" | sed -n 's/.*violation\.js:\([0-9]*\):.*/\1/p' | tr '\n' ' ')
+  [ "$lines" = "2 4 6 " ]
+}
+expect 0 "apology slash hits exact, deduped" apology_js_hits_exact
+expect_output "apology directory scan recurses nested" "nested/violation.py:2: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports limitation.sh" "limitation.sh:6: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_output "apology directory scan reports limitation.py" "limitation.py:4: apology comment" bash "$CA" "$FX/check-apology-comments"
+expect_no_output "apology directory scan skips unknown types" "unsupported.txt:" bash "$CA" "$FX/check-apology-comments"
+apology_unknown_only_dir() {
+  local root rc
+  root=$(mktemp -d)
+  printf 'not source, never scanned\n' > "$root/notes.txt"
+  bash "$CA" "$root"
+  rc=$?
+  rm -rf "$root"
+  return "$rc"
+}
+expect 0 "apology unknown-only directory passes" apology_unknown_only_dir
+apology_dir_sed_failure() {
+  local root stub rc out
+  root=$(mktemp -d)
+  stub=$(mktemp -d)
+  printf '# clean\n' > "$root/unreadable.py"
+  printf '# hacky but works\n' > "$root/sibling.py"
+  printf '#!/usr/bin/env bash\ncase " $* " in *unreadable*) exit 1 ;;\nesac\nexec /usr/bin/sed "$@"\n' > "$stub/sed"
+  chmod +x "$stub/sed"
+  out=$(PATH="$stub:$PATH" bash "$CA" "$root" 2>&1)
+  rc=$?
+  rm -rf "$root" "$stub"
+  [ "$rc" -eq 2 ] && printf '%s\n' "$out" | grep -q 'sibling.py:1: apology comment'
+}
+expect 0 "apology dir scan sed failure exits 2, sibling still reported" apology_dir_sed_failure
+# Self-hosting + reachability: the shipped scripts pass their own check,
+# and the rule's home and the README both name the check.
+expect 0 "apology clean on shipped scripts" bash "$CA" "$dir"/*.sh
+expect 0 "apology check named in CODE-QUALITY" grep -q "check-apology-comments" "$dir/../../standards/CODE-QUALITY.md"
+expect 0 "apology check named in README" grep -q "check-apology-comments" "$dir/../README.md"
 expect_output "check-values zero args usage" "usage:" bash "$VV"
 expect 1 "check-refs tmp-mixed flagged" bash "$RV" "$FX/check-refs/tmp-mixed.md"
 expect 0 "decades allowlisted" bash "$VV" "$FX/check-values/values-allow-1970s.md" "$FX/check-values/decades.md"

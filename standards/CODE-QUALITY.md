@@ -1,9 +1,9 @@
 ---
 title: Code Quality
-version: "2.18"
+version: "2.19"
 scope: "Code quality rules: comments, dead code, testing, verification"
 consult_when: "When about to write or change code and tempted to skip the small stuff — 'it's just a quick fix', 'the diff is obvious', 'tests would take longer than the change' — or when a review came back with nits to preempt."
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-13
 ---
 
 # Code Quality
@@ -319,6 +319,20 @@ trigger are rot: greppable, and the debt scan's mechanical signal.
 Boundary: for genuinely throwaway code, the trigger can be "delete with the
 experiment."
 
+**Never comment an apology for code that should be fixed.** A comment that
+justifies a shortcut or excuses a known defect — `# hacky but works`,
+`# sorry, clean this up someday` — is banned. Fix the code now, or use the
+`shortcut:` marker above with its ceiling and upgrade trigger. This bans the
+escape hatch, not comments: why, constraint, and invariant comments stay
+allowed.
+*Bad:* `# hacky but works for now` above code you could fix in this diff.
+*Good:* the fix itself — or `shortcut:` naming the limit and the condition
+that forces the real fix.
+Detection: `mstack/scripts/check-apology-comments.sh <path>...` flags
+apology phrasing in source comments; `shortcut:`-marked lines pass, and
+documentation quoting bad examples is exempt. Run it on changed source —
+a hit means fix or mark, never reword to dodge the pattern.
+
 **Encode the constraint, then delete the comment.** A constraint comment
 ("do not remove", "do not change wording", "talk to X before changing") is a
 claim the code should enforce — so enforce it: as a type, a lint rule, or a
@@ -540,6 +554,11 @@ process(order)
 extracting — premature abstraction locks in the wrong shape. The deliberate
 exception: a shared contract at a published boundary is designed up front; see
 `ARCHITECTURE.md` §8.
+
+**Lint never lowers the threshold.** Never add or tighten a lint rule to force
+earlier abstraction, and never extract only to satisfy one. Lint enforces
+mechanical rules; the third concrete occurrence — or an
+`ENGINEERING_PRINCIPLES.md` §3 exception — decides extraction.
 
 **Model the domain; don't scatter it across booleans and branches.** When the
 code branches on state — lifecycle phases, feature flags, modes — encode the
