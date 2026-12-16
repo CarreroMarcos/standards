@@ -264,11 +264,11 @@ Full review vocabulary and procedure: `CODE-REVIEW.md`.
 - Why: scratch files left behind become mystery files the next agent has to read, trust, or clean up.
 - Boundary: if the scratch earned permanence (a real helper, a regression test), promote it deliberately — don't let it drift into the tree unreviewed.
 
-Update the changelog with the change — in the same commit (multi-commit changes: the entry lands in the change's last commit), or as a per-PR fragment (`changelog.d/<number>.<type>.md`, orphan form `+<slug>.<type>.md`) where concurrent PRs would collide on the shared file and the release assembles fragments into it. Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, curated prose. Users decide whether to upgrade by reading the changelog, not the diff. Skipping is explicit — a template checkbox plus a `skip-changelog` label, never silent omission; contributors never run the assembler. (mvanhorn/last30days-skill `AGENTS.md:14,57-59`)
+Update the changelog with the change — in the same commit (multi-commit changes: the entry lands in the change's last commit), or as a per-PR fragment (`changelog.d/<number>.<type>.md` — e.g. `changelog.d/123.fixed.md`; orphan form `+<slug>.<type>.md` when no PR/issue number exists yet, the assembler links it by slug) where concurrent PRs would collide on the shared file and the release assembles fragments into it. Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, curated prose. Users decide whether to upgrade by reading the changelog, not the diff. Skipping is explicit — a template checkbox plus a `skip-changelog` label, never silent omission; contributors never run the assembler. (mvanhorn/last30days-skill `AGENTS.md:14,57-59`)
 
 - Boundary: fragments earn their keep only where PR concurrency is real (many agent-opened PRs); a single-writer repo keeps the same-commit entry — the fragment directory is machinery, not ceremony.
 
-Deprecating a published contract: three phases — warn (name the replacement and the removal version) → document (changelog entry in the same commit; multi-commit changes: the last commit) → remove in a major version after a real warning window. Principle: `ENGINEERING_PRINCIPLES.md` §6 "Preserve Backward Compatibility".
+Deprecating a published contract: three phases — warn (name the replacement and the removal version) → document (changelog entry with the change — same commit, or per-PR fragment assembled at release) → remove in a major version after a real warning window. Principle: `ENGINEERING_PRINCIPLES.md` §6 "Preserve Backward Compatibility".
 
 ## Migrating a system
 

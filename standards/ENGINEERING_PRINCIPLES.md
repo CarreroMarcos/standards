@@ -451,7 +451,7 @@ Backward compatibility is not an excuse to accumulate accidental behavior foreve
 
 **Evolve in three phases: warn → document → remove.** (1) Warn — the deprecation message names the replacement and the removal version, and points at the *caller's* code. (2) Document — changelog entry with the change (same commit, or per-PR fragment where the repo assembles fragments at release). (3) Remove in a major version, after a real warning window. Prefer additive change: new parameters arrive with defaults and keyword-only, so existing callers keep working. Never silently change what an existing argument *means* — changed semantics break downstream silently, which is worse than a loud rename.
 
-**Changelog as contract.** Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, updated with the change (same commit, or per-PR fragment assembled at release where concurrent PRs collide), curated by hand. Users decide whether to upgrade by reading the changelog, not the diff; auto-generated commit lists are noise, curated entries are a migration guide.
+**Changelog as contract.** Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, updated with the change (same commit, or per-PR fragment assembled at release where concurrent PRs collide), curated by hand; skipping is explicit, never silent (WORKFLOW Phase 7). Users decide whether to upgrade by reading the changelog, not the diff; auto-generated commit lists are noise, curated entries are a migration guide.
 
 ### Validate Changes
 
