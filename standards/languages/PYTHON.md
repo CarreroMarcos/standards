@@ -1,9 +1,9 @@
 ---
 title: Python Standard
-version: "1.19"
+version: "1.20"
 scope: "Python-specific coding rules for agents: tooling, style, readability, typing, async, errors, architecture, packaging, testing, runtimes, performance"
 consult_when: "When writing Python and reaching for the old habits — bare `except`, mutable defaults, sync calls in async code, 'just pip install it' — or when the code runs but a Python review would flag it."
-last_reviewed: 2026-12-14
+last_reviewed: 2026-12-16
 ---
 
 # Python Standard
@@ -615,7 +615,7 @@ assert svc.balance(u) == 90
 
 ## 17. Evolving code
 
-**Deprecate in three phases: warn → document → remove.** (1) Warn with `warnings.warn(msg, DeprecationWarning, stacklevel=2)` — `stacklevel=2` points at the *caller's* code, and the message names the replacement and the removal version. (2) Document: changelog entry in the same commit. (3) Remove in a major version, after ≥2 minor versions of warning. `FutureWarning` (visible by default) for user-facing *behavior* changes; `DeprecationWarning` (hidden by default) for developer-facing API removals. Silent removals break downstream with no migration path; warnings without a named replacement leave users stuck; the default `stacklevel=1` blames your library instead of the call site.
+**Deprecate in three phases: warn → document → remove.** (1) Warn with `warnings.warn(msg, DeprecationWarning, stacklevel=2)` — `stacklevel=2` points at the *caller's* code, and the message names the replacement and the removal version. (2) Document: changelog entry with the change (same commit, or per-PR fragment where the repo assembles fragments at release). (3) Remove in a major version, after ≥2 minor versions of warning. `FutureWarning` (visible by default) for user-facing *behavior* changes; `DeprecationWarning` (hidden by default) for developer-facing API removals. Silent removals break downstream with no migration path; warnings without a named replacement leave users stuck; the default `stacklevel=1` blames your library instead of the call site.
 
 ```python
 warnings.warn(
@@ -626,4 +626,4 @@ warnings.warn(
 
 **Backward compatibility is additive.** New functions, new parameters with defaults, new keyword-only parameters (backward-compatible by construction). Moving a name? Re-export a shim from the old location for the whole deprecation window. Never silently change what an existing argument *means* — changed semantics break downstream silently, which is worse than a loud rename.
 
-**Changelog as contract.** Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, updated in the same commit. Users decide whether to upgrade by reading the changelog, not your diff; auto-generated commit lists are noise, curated entries are a migration guide.
+**Changelog as contract.** Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, updated with the change (same commit, or per-PR fragment assembled at release where concurrent PRs collide). Users decide whether to upgrade by reading the changelog, not your diff; auto-generated commit lists are noise, curated entries are a migration guide. Skipping is explicit, never silent (WORKFLOW Phase 7).

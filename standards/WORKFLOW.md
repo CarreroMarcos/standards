@@ -1,9 +1,9 @@
 ---
 title: Workflow Standard
-version: "3.13"
+version: "3.14"
 scope: The seven-phase development workflow
 consult_when: "When starting or planning a unit of work, from idea through clean commit — especially when tempted to skip straight to code ('I already know what to build')."
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-16
 ---
 
 # Workflow Standard
@@ -264,9 +264,11 @@ Full review vocabulary and procedure: `CODE-REVIEW.md`.
 - Why: scratch files left behind become mystery files the next agent has to read, trust, or clean up.
 - Boundary: if the scratch earned permanence (a real helper, a regression test), promote it deliberately — don't let it drift into the tree unreviewed.
 
-Update the changelog in the same commit (multi-commit changes: the entry lands in the change's last commit) — Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, curated prose. Users decide whether to upgrade by reading the changelog, not the diff.
+Update the changelog with the change — in the same commit (multi-commit changes: the entry lands in the change's last commit), or as a per-PR fragment (`changelog.d/<number>.<type>.md` — e.g. `changelog.d/123.fixed.md`; orphan form `+<slug>.<type>.md` when no PR/issue number exists yet, the assembler links it by slug) where concurrent PRs would collide on the shared file and the release assembles fragments into it. Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, curated prose. Users decide whether to upgrade by reading the changelog, not the diff. Skipping is explicit — a template checkbox plus a `skip-changelog` label, never silent omission; contributors never run the assembler. (mvanhorn/last30days-skill `AGENTS.md:14,57-59`)
 
-Deprecating a published contract: three phases — warn (name the replacement and the removal version) → document (changelog entry in the same commit; multi-commit changes: the last commit) → remove in a major version after a real warning window. Principle: `ENGINEERING_PRINCIPLES.md` §6 "Preserve Backward Compatibility".
+- Boundary: fragments earn their keep only where PR concurrency is real (many agent-opened PRs); a single-writer repo keeps the same-commit entry — the fragment directory is machinery, not ceremony.
+
+Deprecating a published contract: three phases — warn (name the replacement and the removal version) → document (changelog entry with the change — same commit, or per-PR fragment assembled at release) → remove in a major version after a real warning window. Principle: `ENGINEERING_PRINCIPLES.md` §6 "Preserve Backward Compatibility".
 
 ## Migrating a system
 
@@ -336,6 +338,17 @@ Pushing the tag is the release action — everything around it is choosing, gati
 
 - Why: an unclassified rerun treats a defect like weather. Rerunning a defect wastes the run and can turn a clean failure into a partial publish; rerunning everything republishes surfaces that were already correct.
 - Bad: "the release failed, rerunning the whole workflow" — three times, on a compile error. Good: classified as defect in one read of the log; fix on main; next tag.
+
+**Duplicated version strings bump only in the release PR, in lockstep.** When one version is copied across manifests (package file, plugin/marketplace JSON, lockfile), feature PRs never edit any copy — one release automation bumps every surface in its own PR, a CI guard rejects version edits outside it, and a contract test asserts all manifests agree.
+
+- Why: per-PR bumps to duplicated strings guarantee drift and merge conflicts; the release PR is the one place the number is decided, so it is the one place it changes.
+- Bad: a feature PR bumps the package version but not the plugin manifest; installers disagree about what shipped. Good: the feature PR carries a changelog fragment only; the release PR moves every surface together, guard green.
+- Boundary: a single-source version (one `VERSION` file, one doc stamp) keeps its per-PR bump — the rule targets duplication, not versioning. The guard and contract test are adopted with the rule; without them it is convention, not enforcement — don't cite enforcement a repo hasn't wired. (mvanhorn/last30days-skill `AGENTS.md:58,60-61`)
+
+**A distributed beta is a parallel install, not a flag on the stable one.** Experimental builds ship under a distinct name users install beside stable; beta-only changes reach the public channel only through a review PR, never by promoting the beta tree wholesale.
+
+- Why: a shared name makes "which build am I running" unanswerable and lets unreviewed beta work leak into stable by merge accident.
+- Boundary: only when a beta is actually distributed — an internal candidate tag (above) needs no parallel identity. (mvanhorn/last30days-skill `AGENTS.md:119`)
 
 **Verify the published artifacts before reporting success.** The release is not done when the pipeline goes green; it is done when the published surfaces check out: the release carries exactly the expected asset list plus checksums, a downloaded archive verifies against its checksum line, the extracted binary reports the tag as its version, and every published image lists every architecture the project publishes for. For a stable tag, any alias tags the project moves (such as `stable` or a period tag) resolve to the same digest as the release tag.
 
