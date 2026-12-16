@@ -343,7 +343,7 @@ Pushing the tag is the release action — everything around it is choosing, gati
 
 - Why: per-PR bumps to duplicated strings guarantee drift and merge conflicts; the release PR is the one place the number is decided, so it is the one place it changes.
 - Bad: a feature PR bumps the package version but not the plugin manifest; installers disagree about what shipped. Good: the feature PR carries a changelog fragment only; the release PR moves every surface together, guard green.
-- Boundary: a single-source version (one `VERSION` file, one doc stamp) keeps its per-PR bump — the rule targets duplication, not versioning. (mvanhorn/last30days-skill `AGENTS.md:58,60-61`)
+- Boundary: a single-source version (one `VERSION` file, one doc stamp) keeps its per-PR bump — the rule targets duplication, not versioning. The guard and contract test are adopted with the rule; without them it is convention, not enforcement — don't cite enforcement a repo hasn't wired. (mvanhorn/last30days-skill `AGENTS.md:58,60-61`)
 
 **A distributed beta is a parallel install, not a flag on the stable one.** Experimental builds ship under a distinct name users install beside stable; beta-only changes reach the public channel only through a review PR, never by promoting the beta tree wholesale.
 
