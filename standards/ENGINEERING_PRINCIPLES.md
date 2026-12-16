@@ -1,8 +1,8 @@
 ---
 title: Engineering Principles
-version: "1.16"
+version: "1.17"
 scope: Core engineering principles and practices
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-16
 consult_when: "When making a judgment call no specific standard covers — 'the rules point both ways', 'this feels over-engineered but I can't say why', 'which principle wins here'."
 ---
 
@@ -449,9 +449,9 @@ Version or deprecate published contracts deliberately, with a migration path and
 
 Backward compatibility is not an excuse to accumulate accidental behavior forever. Remove obsolete behavior through an intentional migration rather than silently breaking consumers or preserving ambiguity indefinitely.
 
-**Evolve in three phases: warn → document → remove.** (1) Warn — the deprecation message names the replacement and the removal version, and points at the *caller's* code. (2) Document — changelog entry in the same commit. (3) Remove in a major version, after a real warning window. Prefer additive change: new parameters arrive with defaults and keyword-only, so existing callers keep working. Never silently change what an existing argument *means* — changed semantics break downstream silently, which is worse than a loud rename.
+**Evolve in three phases: warn → document → remove.** (1) Warn — the deprecation message names the replacement and the removal version, and points at the *caller's* code. (2) Document — changelog entry with the change (same commit, or per-PR fragment where the repo assembles fragments at release). (3) Remove in a major version, after a real warning window. Prefer additive change: new parameters arrive with defaults and keyword-only, so existing callers keep working. Never silently change what an existing argument *means* — changed semantics break downstream silently, which is worse than a loud rename.
 
-**Changelog as contract.** Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, updated in the same commit as the change, curated by hand. Users decide whether to upgrade by reading the changelog, not the diff; auto-generated commit lists are noise, curated entries are a migration guide.
+**Changelog as contract.** Keep-a-Changelog sections (Added/Changed/Deprecated/Removed/Fixed/Security), one entry per user-visible change, updated with the change (same commit, or per-PR fragment assembled at release where concurrent PRs collide), curated by hand. Users decide whether to upgrade by reading the changelog, not the diff; auto-generated commit lists are noise, curated entries are a migration guide.
 
 ### Validate Changes
 

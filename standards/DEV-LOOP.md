@@ -1,9 +1,9 @@
 ---
 title: Dev Loop — the agentic build loop, as operated
-version: "2.7"
+version: "2.8"
 scope: Runbook for the agentic build loop (PR reviewer dev loop)
 consult_when: "When running the ticket → implement → verify → review → gate → merge loop — especially when tempted to treat a bot verdict or green CI as the merge decision."
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-16
 ---
 
 # Dev Loop — the agentic build loop, as operated
@@ -221,6 +221,11 @@ the credentials were. Scrub traces and audit logs with a check independent of th
 ## Test discipline
 
 **Tests run against the installed package** (src layout) — a test that passes against repo-root files but fails against the packaged artifact is a release-day surprise. Test discipline lives in languages/PYTHON.md §16 — the loop enforces it, doesn't restate it.
+
+**A copy-installed artifact is a second source of truth — refresh it, then prove the runtime loads the edited copy.** Installers that copy (skills, plugins, extensions) freeze the artifact at install time; working-tree edits do not propagate. After editing, re-run the installer or symlink deliberately, and confirm the loaded copy is the new one before claiming the change is live.
+
+- Why: verifying against the working tree while the runtime executes the frozen copy is false verification — green checks, stale behavior.
+- Bad: `ln -sfn <tree> <install-dir>` against an existing real directory exits 0 but creates the link *inside* it, leaving the stale copy active. Good: move the installed directory aside first, link, then check the runtime resolves the link. (mvanhorn/last30days-skill `AGENTS.md:65`)
 
 ## Environment
 
