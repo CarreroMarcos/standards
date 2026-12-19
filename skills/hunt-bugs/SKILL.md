@@ -1,6 +1,6 @@
 ---
 name: hunt-bugs
-description: Use when you want latent bugs found in working code or a diff under review — a systematic hunt that reports only bugs it can prove with a concrete trigger.
+description: Use when you want latent bugs found in working code or a diff under review — no reported symptom yet (a known bug goes to tdd) — a systematic hunt that reports only bugs it can prove with a concrete trigger.
 ---
 
 # Hunt Bugs
@@ -8,7 +8,7 @@ description: Use when you want latent bugs found in working code or a diff under
 ## Purpose
 Find real bugs hiding in working code — every finding proven, none speculative.
 
-Canonical copy; the `mstack/skills/hunt-bugs/` copy is a declared self-contained delta. Behavior changes mirror to the delta in the same PR (paths adjusted).
+Canonical copy; the `mstack/skills/hunt-bugs/` copy is a declared self-contained delta. Declared deltas: the Output Contract disposition lines (`open — awaiting separate fix task` / `dismissed-with-reason`, regression-test handoff) — mstack routing depends on that vocabulary. Everything else mirrors to the delta in the same PR (paths adjusted).
 
 ## Workflow
 1. **Charter.** State the scope (files or diff) and the bug classes under hunt. Time-box the hunt — if the box expires mid-lens, report the remaining classes as "not examined", never as clean.

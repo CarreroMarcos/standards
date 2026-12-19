@@ -367,6 +367,44 @@ expect 1 "rfi gate flags VS after Mongolian birga" rfi_gate "$FX/rules-integrity
 rfi_gate_no_patterns() { (rfi_hard=''; rfi_guarded=''; rfi_gate "$1"); }
 expect 2 "rfi gate extraction failure exits 2" rfi_gate_no_patterns "$FX/rules-integrity/pass-plain-ascii.md"
 
+# Shipped instruction surface: rule 1 applies to this repo's own rules
+# files, not only fixtures. Rule 3 (bypass phrases) stays human-review:
+# quoted security-education examples would ship red.
+rfi_shipped() {
+  local f bad=0
+  for f in "$dir/../../AGENTS.md" "$dir/../../AGENTS-PUBLIC.md" \
+           "$dir/../../standards/"*.md "$dir/../../standards/languages/"*.md \
+           "$dir/../../skills/"*/SKILL.md "$dir/../../skills/"*/references/*.md \
+           "$dir/"*.md "$dir/skills/"*/SKILL.md \
+           "$dir/skills/"*/references/*.md "$dir/runbooks/"*.md \
+           "$dir/runbooks/examples/"*.md "$dir/references/"*.md; do
+    rfi_gate "$f" || { echo "rfi flagged: $f"; bad=1; }
+  done
+  return $bad
+}
+expect 0 "rfi gate clean on shipped instruction surface" rfi_shipped
+
+# Root<->mstack copy parity (hunt-bugs, simplify): root is canonical, the
+# mstack copy is a declared delta. Normalized diff must be empty outside
+# path prefixes, declaration lines, and the declared disposition lines.
+copy_norm() {
+  sed -E 's#skills/(hunt-bugs|simplify|demo)/references/#references/#g' "$1" \
+    | grep -vE 'Canonical copy|Declared self-contained delta|^- Disposition: |^- Keep a trigger that takes the form' \
+    | sed -e 's/[[:space:]]*$//' | grep -v '^$'
+}
+copy_parity() { diff <(copy_norm "$1") <(copy_norm "$2") >/dev/null; }
+expect 0 "copy parity clean fixture" copy_parity "$FX/copy-parity/clean-root.md" "$FX/copy-parity/clean-mstack.md"
+expect 1 "copy parity planted drift flagged" copy_parity "$FX/copy-parity/clean-root.md" "$FX/copy-parity/planted-mstack.md"
+for pair in \
+  "skills/hunt-bugs/SKILL.md mstack/skills/hunt-bugs/SKILL.md" \
+  "skills/hunt-bugs/references/bug-classes.md mstack/skills/hunt-bugs/references/bug-classes.md" \
+  "skills/simplify/SKILL.md mstack/skills/simplify/SKILL.md" \
+  "skills/simplify/references/signals.md mstack/skills/simplify/references/signals.md" \
+  "skills/simplify/references/checklist.md mstack/skills/simplify/references/checklist.md"; do
+  set -- $pair
+  expect 0 "copy parity $1" copy_parity "$dir/../../$1" "$dir/../../$2"
+done
+
 # AGENTS twin parity: root AGENTS.md / AGENTS-PUBLIC.md must not drift.
 AP="$dir/check-agents-parity.sh"
 expect 0 "agents parity clean fixture" bash "$AP" "$FX/agents-parity/clean-a.md" "$FX/agents-parity/clean-b.md"

@@ -4,6 +4,8 @@
 
 ## The rules
 
+→ standards/README.md — the routing table: before any non-trivial task, match it against the table and read every row whose when matches.
+
 ### 1. Ship the smallest solution that actually works
 
 **Solve the stated problem at its stated scale.** No speculative generality, no framework for a script. Generalize for callers that exist, not the one you imagine — count is a heuristic, not a trigger. **Evidence and simpler code decide:** extract when real callers prove the shared shape *and* the abstraction beats the duplication — duplication beats the wrong abstraction. 1000 lines where 300 would do is bug surface.
@@ -152,7 +154,7 @@ NO COMPLETION CLAIM WITHOUT FRESH EVIDENCE
 
 ## When the rules conflict
 
-**Rules bow to context.** Defaults with strong priors, not laws. A rule that doesn't fit gets set aside explicitly — stated before acting, or named in the report.
+**Rules bow to context.** Defaults with strong priors, not laws. A rule that doesn't fit gets set aside explicitly — stated before acting, or named in the report. Never set aside: secrets handling, authorization boundaries, dedupe on non-idempotent writes, evidence for completion claims.
 
 **Your limits are not arguments.** "Can't verify it from here" is about you, not the option. Convenience never counts as a design reason.
 → standards/CODE-QUALITY.md §9.

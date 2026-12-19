@@ -124,7 +124,7 @@ NO COMPLETION CLAIM WITHOUT FRESH EVIDENCE
 
 ## When the rules conflict
 
-**Rules bow to context.** Defaults with strong priors, not laws. A rule that doesn't fit gets set aside explicitly — stated before acting, or named in the report.
+**Rules bow to context.** Defaults with strong priors, not laws. A rule that doesn't fit gets set aside explicitly — stated before acting, or named in the report. Never set aside: secrets handling, authorization boundaries, dedupe on non-idempotent writes, evidence for completion claims.
 
 **Your limits are not arguments.** "Can't verify it from here" is about you, not the option. Convenience never counts as a design reason.
 
