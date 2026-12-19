@@ -36,6 +36,12 @@ Unit: rounds
 Why: Hard cap on rechecks in one bot-review run. At the cap the loop stops polling, dispositions what has arrived, and ends as a confident-stop with the recheck log as evidence — the loop never runs unbounded.
 Used-in: bot-review-loop.md
 
+### bot-loop.class-floor-cap
+Value: 8
+Unit: fix rounds
+Why: Class floor for bot-review fix loops (ruled 2026-12-19): after round 1, fix only real-defect/HIGH/MEDIUM findings and batch LOWs instead of chasing them round by round; 8 fix rounds is the hard backstop, then stop and report. The floor stops LOW-chasing; the cap only bounds the loop.
+Used-in: bot-review-loop.md
+
 ### heartbeat.interval
 Value: 300
 Unit: seconds

@@ -15,7 +15,7 @@ Give the goal and a checkable finish condition. Leave out the how and your theor
 | Path | What |
 |---|---|
 | `README.md` | This file — what mstack is, usage, install |
-| `VERSION` | Current version (`0.10.1`) |
+| `VERSION` | Current version (`0.11.0`) |
 | `hub.md` | The router: matches your prompt to a runbook, copies its steps (or phase checklist) into the todo list. Thin — it never does the work itself |
 | `values.md` | SSOT for magic numbers. Every number lives here as a named entry; runbooks reference it by name, never inline literals |
 | `principles-distilled.md` | Distilled principle pointers — the named vocabulary the hub cites. Re-distilled on the biweekly sync; no-change is valid |
@@ -40,7 +40,7 @@ Copy the `mstack/` folder into the target repo. Nothing references outside the f
 
 ## Enforcement
 
-`scripts/test-lints.sh` is the gate: wiring, refs, values, fixtures, parity. In this repo CI runs it on every push and PR (`.github/workflows/mstack-lints.yml` at the repo root). Locally, wire it as a pre-commit hook so a recurrence fails before it commits:
+`scripts/test-lints.sh` is the gate (full check list in the table above). In this repo CI runs it on every push and PR (`.github/workflows/mstack-lints.yml` at the repo root). Locally it also works as a pre-commit hook where commits are made locally — API-committed repos never fire hooks, so CI is the enforcement there:
 
 ```
 # .git/hooks/pre-commit
