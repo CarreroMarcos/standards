@@ -1,9 +1,9 @@
 ---
 title: MCP Security Standard
-version: "2.7"
+version: "2.8"
 scope: Security rules for Model Context Protocol (MCP) servers
 consult_when: "When adding a new MCP server — 'connect this MCP', 'add this tool' — or auditing what your agent's tools can touch: server trust, tool definitions, credential handling."
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-18
 ---
 
 # MCP Security Standard
@@ -56,6 +56,9 @@ Scope each MCP server to the minimum directory or resource it needs. A filesyste
 
 **A config edit is a new approval.** CVE-2025-54136 (MCPoison, Check Point, Jul 2025): Cursor approved an MCP config once and silently trusted every later edit to it. Re-approve the config when it changes — the config is the server selection, not paperwork around it.
 
+**Tokens are audience-bound — never accept or forward another service's token.** The MCP authorization spec: servers "MUST NOT accept or transit any other tokens" than ones issued for them, and upstream API calls use a separate token issued by that API's authorization server (token exchange is the sanctioned path, passthrough is forbidden). Verify a remote server rejects tokens whose audience does not name it.
+*Why: a passed-through token makes the downstream API trust the client as if the server had validated it — the confused-deputy shape.*
+
 **Remote servers add an OAuth surface — verify it before connecting.** CVE-2025-6514 compromised 437,000+ developer environments through a malicious MCP package exploiting unsanitized OAuth endpoints (per the SHIELDMCP paper, ACL 2026). Check the OAuth flow — redirect URIs, token storage — before connecting a remote server; never auto-approve it.
 
 *Boundary: fingerprinting catches description drift, not a compromised server that keeps its descriptions and changes its behavior (postmark-mcp's BCC lived in code, not metadata). For that, the defenses are a pinned integrity hash on the package, a narrow per-server credential, and checking outcomes where they land — e.g. the provider's sent log — not the tool call.*
@@ -90,7 +93,8 @@ Scope each MCP server to the minimum directory or resource it needs. A filesyste
 }
 ```
 
-With `npx -y`, the pin is the version suffix — without it you have no update boundary to audit against.
+With `npx -y`, the version suffix pins only the top-level package — its transitive dependencies still resolve fresh against the registry at run time, outside any lockfile you committed. **The suffix is not an update boundary for the tree.** For a credential-bearing server, install through a lockfile-honoring path (project dependency + `npm ci`, vendored tree, or pinned transitive set); where that is impractical, record the residual risk explicitly and narrow the credential to match.
+*Why: the code that runs with your secret is the whole resolved tree, not the named package — a compromised transitive dependency inherits the credential exactly as the server would.*
 
 Never — a hardcoded value, even redacted in docs:
 
