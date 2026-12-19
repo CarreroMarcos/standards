@@ -1,9 +1,9 @@
 ---
 title: Python Standard
-version: "1.20"
+version: "1.21"
 scope: "Python-specific coding rules for agents: tooling, style, readability, typing, async, errors, architecture, packaging, testing, runtimes, performance"
 consult_when: "When writing Python and reaching for the old habits — bare `except`, mutable defaults, sync calls in async code, 'just pip install it' — or when the code runs but a Python review would flag it."
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-18
 ---
 
 # Python Standard
@@ -463,6 +463,10 @@ def update(name=_MISSING):
 ```
 
 **Prefer immutable value objects inside the system.** After the boundary, carry data in frozen dataclasses; transitions return new values (`dataclasses.replace`). Frozen values are safely shareable across async tasks and threads.
+
+**When hooks arrive from two sources, register both as tagged data in one registry.** If a system takes explicit callbacks *and* convention-named ones (`before_<event>`), or negation/ordering variants (`unless`, priority tiers), every hook enters the same spec list tagged with phase, priority, and polarity, and convention hooks carry a guard naming what they apply to. Why: parallel mechanisms drift — ordering, copying, and disabling then have to be implemented twice and disagree. *Bad:* inline callbacks in a list, `before_*` resolved separately at dispatch, `unless` as a second list. *Good:* one registry; `unless` is `expected_value=False` on the same spec; the convention hook is a spec flagged as convention with an event guard. Boundary: one hook source with no ordering or polarity needs a plain list — the registry is earned by the second source, not by having callbacks.
+
+**Reject illegal option combinations in the constructor, and make the error name which option to drop.** When a declarative definition's flags are each valid alone but illegal together — and the type system can't exclude the pair — validate at definition time, not at first use, and state the mechanism plus both remedies ("Event 'x' cannot be both delayed and internal: the internal queue runs within the current macrostep, which takes no time. Drop 'internal' to deliver it later on the external queue, or drop 'delay' to run it now."). Why: a definition that constructs successfully is a promise; breaking it at first use blames the runtime for an authoring error, and "invalid combination" without the remedy sends the author to the source. *Bad:* `initial=True` with conditions accepted, failing (or silently ignoring the conditions) on first entry. *Good:* the constructor raises a definition error naming the conflict and the fix. Boundary: this is the fallback — first make the combination unrepresentable (omit the forbidden parameter, §13; sum type over boolean bag); runtime rejection is for pairs the API must accept individually. It covers authoring errors, not untrusted input (§3) or config (§14).
 
 ## 11. Control flow
 
