@@ -1,9 +1,9 @@
 ---
 title: Dev Loop — the agentic build loop, as operated
-version: "2.8"
+version: "2.9"
 scope: Runbook for the agentic build loop (PR reviewer dev loop)
 consult_when: "When running the ticket → implement → verify → review → gate → merge loop — especially when tempted to treat a bot verdict or green CI as the merge decision."
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-21
 ---
 
 # Dev Loop — the agentic build loop, as operated
@@ -95,8 +95,10 @@ main. Repo-specific names are marked; the shape is the reusable part.
    fixer never saw (the fixer iterates against the visible suite; the gate
    adds checks the maker never saw — anti curve-fitting). APPROVE →
    eligible to merge; squash-merge only on the operator's explicit word
-   (green CI required — green CI gates the merge, never a bot verdict),
-   then post "Oracle: APPROVE. Merged \<sha\>."
+   naming the reviewed head SHA — a moved head voids the word, exactly
+   as it voids the verdict (green CI required — green CI gates the
+   merge, never a bot verdict), then post "Oracle: APPROVE. Merged
+   \<sha\>."
    CHANGES_REQUESTED → fix on the branch → push → the bot re-reviews on
    every push, including gate-ordered remediations → focused re-gate
    embedding the fresh round. **A change never edits its own judge.** Gate
@@ -159,8 +161,13 @@ The loop's shape generalizes beyond this repo:
 - **Spec PRs** (e.g. #114): human-side by law, outside the ticket-PR gate
   law. Marcos merges these himself.
 - **Simple doc edits** may skip PRs entirely on his verbal go-ahead (a chat
-  message — nothing more formal). Usually no code; typically a self-review,
-  and most of the time still Oracle-gated even without a PR.
+  message — nothing more formal). Never instruction files — `AGENTS.md`,
+  `standards/`, skills, runbooks, the hub — and never `values.md`: those
+  are behavior changes, reviewed like code
+  (`RULES-FILE-INTEGRITY.md` item 4), and ship by PR. The go-ahead is a
+  separate yes after the change is described, not the original request.
+  Usually no code; typically a self-review, and most of the time still
+  Oracle-gated even without a PR.
 - **Deploy tags (`tf-*`)** are never pushed by the orchestrator. They need
   his explicit approval (asked at ≥90% confidence); pushing one
   auto-applies.
