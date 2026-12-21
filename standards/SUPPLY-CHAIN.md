@@ -1,9 +1,9 @@
 ---
 title: Supply Chain Security
-version: "2.11"
+version: "2.12"
 scope: "Supply chain security: dependencies, provenance, SBOM"
 consult_when: "When adding, upgrading, or reviewing a dependency, package, skill, or any third-party code — 'it's just a patch bump', 'the model recommended this package'."
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-21
 ---
 
 # Supply Chain Security
@@ -27,8 +27,9 @@ Applies to: adding, upgrading, or regenerating dependencies in AI-assisted devel
 - **The artifact your gates measure against is a trust root** — eval corpora and ground-truth sets get lockfile treatment
 - **The agent never adds a dependency on its own** — propose; human approves
 - **Deny install-time execution by default** — scripts off, sandboxed installs
+- **Repo config is an outbound channel** — repo-controlled config must not expand your secrets into requests or bind your credentials to its endpoints
 - **Treat agent config and skill supply chain as executable** — MCP servers and skills are supply-chain artifacts
-- **Scan what you pull in** — what to scan and when
+- **Scan what you pull in** — what to scan, when, and how to triage what it returns
 - **References**
 
 ## The attack: slopsquatting
@@ -84,6 +85,10 @@ Pins of model outputs record the model identity that produced them: model name, 
 
 Route every new dependency through the manifest — `requirements*.txt`, `package.json`, lockfiles — so it arrives as a reviewed diff, never as a transcript of an `install` command. Pin versions; the lockfile records what actually resolved.
 
+**Non-registry dependencies pin content, not names.** Lockfile entries for git, tarball, URL, and other remote/dynamic deps must carry immutable integrity data (commit SHA, content hash) sufficient to reject changed content — and a missing integrity field fails closed, never bypasses. A mutable ref plus an absent hash pins a familiar name to whatever it resolves to today.
+- Why: this is the "familiar name, new artifact" attack at the lockfile layer; the registry path gets integrity from the registry, the non-registry path gets it only from what the lockfile preserved.
+- Boundary: opaque dependency identities (git/URL/tarball/file/patch/alias locators) stay byte-for-byte exact wherever they feed a trust decision — never strip or normalize a suffix; normalization silently re-binds a trusted name to attacker-chosen content. And lockfile fields and git metadata (commit, refs, URLs) are untrusted input to any tooling that consumes them: validate before use, never pass them as executable flags or shell text, and never embed shell-expandable attacker-controlled keys in suggested copy-paste commands. (pnpm/pnpm `.agents/skills/review-code/references/REVIEW_GUIDE.md:77-85`, `:99-101`, `:107`)
+
 - **Large artifacts that exceed the repo's size gate live out-of-band with a tracked manifest** (pointer + sha256 + provenance); consumers verify before use and fail loudly on mismatch. Worked example: an eval pin manifest (`multi-pin-manifest.json`) whose scoring driver verifies the pin's sha256 + byte length before scoring.
 
 ## Adding a dependency is a last resort
@@ -93,6 +98,8 @@ Route every new dependency through the manifest — `requirements*.txt`, `packag
 - Why: every dependency is a trust and maintenance surface you carry forever. An agent defaults to the new-package solution because it minimizes *its* thinking, not your carried cost.
 - Bad: `pip install <helper>` for a 20-line utility. Good: inline the helper, or use the stdlib and keep the surface yours.
 - Boundary: the justification test — this rule decides whether an addition is warranted. The approval gate still applies ("The agent never adds a dependency on its own"). A platform-API-only rewrite that dwarfs the dependency's weight is not the cheaper option; compare total carried cost, not line counts.
+- Boundary (carve-out): parsing, serialization, and shell escaping are never hand-rolled when a proven implementation exists — stdlib first (`shlex`, `json`, `urllib.parse`), then a maintained package or existing repo helper. Bespoke escapers and parsers are where injection and semantic-mismatch bugs live; the dependency cost is smaller than the audit cost. Custom code only when no suitable implementation exists or candidates are too heavy/unmaintained — and that claim gets the same justification as a dependency addition. (pnpm/pnpm `.agents/skills/review-code/references/REVIEW_GUIDE.md:243-244`, `:285-288`; `AGENTS.md:98`)
+- **Placement is part of the addition.** In a workspace/monorepo, a new dependency goes to the most specific package that consumes it — not the workspace root or a shared package — unless multiple packages actually depend on it; check whether the workspace already declares a suitable dependency first. Root placement silently widens every consumer's trust and update surface to include a dep only one package uses. (pnpm/pnpm `AGENTS.md:99`; `pnpm/AGENTS.md:368-373`; `.agents/skills/review-code/references/REVIEW_GUIDE.md:285-287`)
 
 ## A dependency bump is a repo-wide, verified operation
 
@@ -142,7 +149,17 @@ Most 2026 supply-chain payloads fire at install time (preinstall/postinstall scr
 
 - Install with scripts off by default (npm v12+ behavior; `--ignore-scripts` where the manager supports it). Note: `--ignore-scripts` alone is bypassable — prefer a manager version that defaults scripts off, or block git/remote/file deps explicitly.
 - Run installs sandboxed and credential-free: no secrets in the install step's environment, no network beyond the registry.
+- **Know what the gate actually gates.** A build-script approval prompt gates *dependencies'* scripts, not the project's own `preinstall`/`install`/`postinstall`/`prepare`, which a plain install runs by default — and `--ignore-scripts` is not a trust boundary: it doesn't make an untrusted repo safe, and whatever scripts a published package carries reach every consumer whose settings don't block them. Any approval gate you configure or build must cover every dependency source (registry, git, tarball, file) and phase (fetch/prepare/prepack/prepublish), report ignored builds, and honor explicit denials — gates fail at the unenumerated cell.
+- **Approval is not isolation.** An approved build script can run or load code from other installed packages (e.g. through their bins on `PATH`); approving one package's script approves the installed set as one execution domain. (pnpm/pnpm `SECURITY.md:53-70`, `:85-88`; `.agents/skills/review-code/references/REVIEW_GUIDE.md:74-76`, `:110`)
 - Some payloads fire at tool launch, not install — no install-time defense catches those. That is what the approval gate and config vetting below are for.
+- **A store or cache writable by a less-trusted party is code execution by that party.** Never restore a package store or CI cache that an untrusted job, fork, or workspace could write into a job that installs or executes from it; restrict write access to trusted identities. Integrity hashes stored inside the store detect accidental corruption, not tampering — whoever can modify a file there can modify its recorded hash. (pnpm/pnpm `SECURITY.md:37-51`)
+
+## Repo config is an outbound channel
+
+**Configuration that ships with a repository must not expand the operator's environment secrets into outbound requests, and user-level credentials must not be sent to a repository-selected endpoint unless the scope and trust boundary are explicit.** Review `.npmrc`, workspace config, and tool config diffs for secret expansion into registry URLs, auth headers, proxy settings, and token helpers — token helpers are executable code and come only from trusted/user config, never from the repo.
+- Why: a one-line config diff draws less review than a new `postinstall` script, yet exfiltrates on a plain install — even with scripts off. The existing rules cover config as *executable* (below) and installs as credential-free; this is the other direction of flow, repo config reaching out with the victim's secrets.
+- Bad: a cloned repo's `.npmrc` expands `${NPM_TOKEN}` into a registry URL the repo chose; the install "worked" and the token left. Good: the repo names a static endpoint if it must; credentials bind only where the operator scoped them.
+- Boundary: static repo config for transport/TLS (`strict-ssl=false`, `cafile`, `registry`, proxies) is legitimate enterprise configuration, not a finding per se — the ban is on secret *expansion* and credential *binding*, not on naming an endpoint. And credentials bind to an **origin** (scheme+host+port), not a path: never carry them across origins on redirect, and don't rely on path-scoped keys to separate mutually-untrusting services on one origin — separate origins are the separation. (pnpm/pnpm `.agents/skills/review-code/references/REVIEW_GUIDE.md:70-73`, `:105-107`; `SECURITY.md:90-100`, `:102-107`, `:109-123`; translation: npm registry config → any repo-controlled tool config and any credentialed fetch)
 
 ## Treat agent config and skill supply chain as executable
 
@@ -164,6 +181,8 @@ npm audit  # Node
 **Minimum CI requirement:** SCA scan (`pip-audit` or `npm audit`) on every change — merge request or direct push — that modifies `requirements*.txt`, `package*.json`, or `*.lock` files.
 
 Run SCA from a pinned, trusted scanner version — scanners sit in the blast radius too, and a compromised scanner passed malware through in 2026.
+
+**Triage advisories by exploitability before acting.** An advisory on dev-only/non-runtime code, or on functions the project doesn't call, may be safe to ignore — record the reachability reasoning where the next reviewer looks (CODE-REVIEW.md's scanner-dismissal rule) and revisit when the code path changes. Don't force a semver-breaking bump to silence a non-exploitable warning; scanner output is a count, not a risk, and breaking-bump churn trades real regression risk for cosmetic cleanliness. (pnpm/pnpm `.agents/skills/review-code/references/REVIEW_GUIDE.md:43`, `:112-114`)
 
 **Enterprise environments:** route installs through an approved internal mirror (Artifactory, Nexus) — packages not in the mirror require explicit security review.
 
