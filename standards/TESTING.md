@@ -1,9 +1,9 @@
 ---
 title: Testing Discipline
-version: "1.10"
+version: "1.11"
 scope: "Test creation for agents: what to measure, seam agreement, when tests are required, anti-cheating, cost placement, suppression guards, mocking design, test shape, red-first discipline, dead-test detection, suite redundancy, verification runs, evaluating agents"
 consult_when: "When writing tests and tempted to test everything or nothing — 'do I need a test for this?', 'what should I mock?', 'is this test actually proving anything?' — or when a suite is slow, flaky, or green-but-meaningless."
-last_reviewed: 2026-12-10
+last_reviewed: 2026-12-22
 ---
 
 # Testing Discipline
@@ -250,6 +250,55 @@ number; a single run per task is a sample, not a measurement.
 rate, pass^3 is ≈42% while pass@3 is ≈98%. Reporting the flattering one,
 or one trial, hides exactly the unreliability the eval exists to expose.*
 
+**Name the suite's purpose: capability or regression — and graduate
+saturated cases.** A capability suite targets behavior the agent still
+struggles with; a regression suite protects behavior it already has.
+When a capability case passes reliably, move it to the regression suite
+— its ratchet baseline moves with it, never reset or double-counted —
+and replace it with harder ground: a suite everything passes tracks
+backsliding but gives no signal for improvement. Pass rates describe a
+suite's purpose; they are not gates — ratchet them per §1, never copy a
+target rate from another team's suite.
+*Why: one undifferentiated suite does both jobs badly — saturated cases
+dilute the improvement signal, and hard cases make every regression run
+look broken. (Anthropic, "Demystifying evals for AI agents.")*
+
+**Prove the task is solvable before blaming the agent.** Every eval
+task ships with a reference solution — a known-good output that passes
+its graders, stored inside the rubric's trust boundary:
+candidate-inaccessible, never in a path, prompt, or repo the candidate
+can read — an unguarded reference solution is a leak channel. A task at 0%
+across many trials is a broken task or grader until proven otherwise:
+check the spec for what the grader assumes but never states. After the
+run, read transcripts before trusting the score; a failure a reader
+cannot call fair is an eval defect, not data.
+*Why: ambiguity and grader bugs manufacture agent failures at scale,
+and only the reference solution plus transcript audit separates those
+from real ones. This validates the grader; §4's watched-it-fail
+validates the test.*
+
+**Test both directions of a behavior.** Where over-triggering is a
+plausible failure, the suite carries cases where the behavior should
+happen and near-miss cases where it should not — skill trigger probes
+with neighbor regression are the local instance. No fixed ratio: cover
+the near-misses the behavior actually confuses.
+*Why: one-sided evals create one-sided optimization — test only that
+the agent searches, ships, or escalates when it should, and it learns
+to do so almost always.*
+
+**Reset every trial to its declared starting fixture.** State a trial
+creates stays inside that trial; nothing undeclared — leftover files,
+caches, history, warmed resources — carries into the next one. A
+stateful task declares its starting state as part of the fixture.
+Assert the fixture state before each trial starts; an unasserted reset
+is an assumed one.
+*Why: shared state correlates failures that look independent and can
+inflate scores when a later trial reads an earlier trial's work; either
+way the trials stop measuring the agent.*
+- Bad: trial 2 passes by finding trial 1's output file still on disk.
+- Good: each trial starts from the same declared fixture, and the
+  grader checks only state that trial produced.
+
 ---
 
 ## Before you commit the test
@@ -263,4 +312,4 @@ or one trial, hides exactly the unreliability the eval exists to expose.*
 - [ ] No dead-test shape — it would fail if every import returned nothing (§10)
 - [ ] No other kept test asserts the same thing — it names a unique mutation or was merged (§12)
 - [ ] Verification runs: drove the real user path; dry-run's skips observed, not assumed; proof survives cleanup (§11)
-- [ ] Agent evals: final state graded, deterministic grader first, judge calibrated, k and trial count stated (§13)
+- [ ] Agent evals: final state graded, deterministic grader first, judge calibrated, k and trial count stated; suite purpose named, reference solution passes graders, both directions tested, trials reset to fixture (§13)
