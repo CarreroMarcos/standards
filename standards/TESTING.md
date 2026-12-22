@@ -254,6 +254,7 @@ or one trial, hides exactly the unreliability the eval exists to expose.*
 saturated cases.** A capability suite targets behavior the agent still
 struggles with; a regression suite protects behavior it already has.
 When a capability case passes reliably, move it to the regression suite
+— its ratchet baseline moves with it, never reset or double-counted —
 and replace it with harder ground: a suite everything passes tracks
 backsliding but gives no signal for improvement. Pass rates describe a
 suite's purpose; they are not gates — ratchet them per §1, never copy a
@@ -264,7 +265,9 @@ look broken. (Anthropic, "Demystifying evals for AI agents.")*
 
 **Prove the task is solvable before blaming the agent.** Every eval
 task ships with a reference solution — a known-good output that passes
-its graders, held back from candidates like the rubric. A task at 0%
+its graders, stored inside the rubric's trust boundary:
+candidate-inaccessible, never in a path, prompt, or repo the candidate
+can read — an unguarded reference solution is a leak channel. A task at 0%
 across many trials is a broken task or grader until proven otherwise:
 check the spec for what the grader assumes but never states. After the
 run, read transcripts before trusting the score; a failure a reader
@@ -287,6 +290,8 @@ to do so almost always.*
 creates stays inside that trial; nothing undeclared — leftover files,
 caches, history, warmed resources — carries into the next one. A
 stateful task declares its starting state as part of the fixture.
+Assert the fixture state before each trial starts; an unasserted reset
+is an assumed one.
 *Why: shared state correlates failures that look independent and can
 inflate scores when a later trial reads an earlier trial's work; either
 way the trials stop measuring the agent.*
