@@ -1,9 +1,9 @@
 ---
 title: Architecture
-version: "1.10"
+version: "1.11"
 scope: "Architecture and resilience: critical flows, state semantics, isolation, contracts, degradation"
 consult_when: "When designing a system or choosing architecture — 'we need microservices', 'just add a retry', 'which database' — or anytime the diagram is getting drawn before the failure modes."
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-23
 ---
 
 # Architecture
@@ -153,7 +153,7 @@ Write queries the index can answer: filter on indexed columns, and check the que
 **Before adding retries, circuit breakers, fallbacks, queues, caches, or similar mechanisms, define the dependency contract:**
 
 - **Timeout budget:** set the total time the caller is willing to wait, including retries, rather than the dependency's response time alone.
-- **Retryability and idempotency:** classify which failures are retryable and whether repeating the operation can duplicate side effects.
+- **Retryability and idempotency:** classify which outcomes are retryable — failures, and successful-but-unacceptable results — and whether repeating the operation can duplicate side effects.
 - **Retry ownership:** avoid uncontrolled retries at multiple layers; identify which layer owns retry behavior.
 - **Retry budget:** bound the total attempts or retry volume so a distressed dependency does not receive an expanding wave of retries.
 - **Capacity and overload behavior:** define useful concurrency limits, queue bounds, admission control, backpressure, or load shedding where the dependency can be saturated.
@@ -167,6 +167,8 @@ Require deduplication safeguards before automatically retrying non-idempotent wr
 Use randomized exponential backoff for distributed automatic retries where synchronized retries could amplify an outage. Do not retry permanent failures merely because retry infrastructure exists.
 
 Retry what can self-heal; never *blind*-retry 4xx. Retry when the retry changes the condition: 429/5xx/timeouts, one refresh-then-retry on 401, bounded settle on 404-after-write. A 400/403 with no changed condition doesn't self-heal — don't hammer it; retrying auth failures without a changed condition is at best wasteful, at worst a lockout trigger. Honor `Retry-After`; jitter spreads retry timing so synchronized clients don't stampede the recovering service.
+
+**Retryability is a predicate over the outcome, and "until" is not "if not".** A successful-but-unacceptable result is retryable: a job still `pending`, a `202` whose work is not done, a read that has not caught up. Name the success branch explicitly when you define the policy — "retry until X" retries on success, "retry if not X" stops on success — because the two read as negations of each other and differ exactly where polling lives. Bad: wiring "retry if not failed" and expecting it to poll until the job completes; the first `pending` success ends the loop. Good: "retry until status is terminal," with the unacceptable-success predicate stated next to the failure predicate. Boundary: success-branch retry obeys the same stop, budget, and deadline rules above — an unacceptable success with no bound is an infinite poll, not a retry policy. (jd/tenacity `tenacity/retry.py:137-164,200-228` @ `72a0d432`)
 
 **The common failure:** adding a retry loop because "the call sometimes fails" while leaving idempotency, capacity, timeout budget, and failure behavior undefined. Contract-free retries amplify load during outages: the recovering service receives the original traffic plus retry traffic, turning a transient problem into a sustained one.
 
