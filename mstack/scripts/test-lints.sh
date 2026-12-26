@@ -409,6 +409,8 @@ expect 0 "declared-delta parity real tree" bash "$DP"
 expect 0 "declared-delta parity clean fixture" bash "$DP" "$FX/check-declared-delta-parity/clean"
 expect 1 "declared-delta parity drift fixture" bash "$DP" "$FX/check-declared-delta-parity/drift"
 expect 2 "declared-delta parity missing root exit 2" bash "$DP" "$FX/check-declared-delta-parity/no-such"
+expect 1 "declared-delta parity file-set drift fixture" bash "$DP" "$FX/check-declared-delta-parity/extra-file"
+expect 2 "declared-delta parity missing skill tree exit 2" bash "$DP" "$FX/check-declared-delta-parity/missing-tree"
 
 # AGENTS twin parity: root AGENTS.md / AGENTS-PUBLIC.md must not drift.
 AP="$dir/check-agents-parity.sh"
@@ -429,6 +431,8 @@ expect 1 "help parity duplicate row flagged" bash "$HP" "$FX/check-help-parity/d
 expect 1 "help parity bad frontmatter flagged" bash "$HP" "$FX/check-help-parity/bad-frontmatter/skills"
 expect_output "help parity names unrouted skill" "beta has 0 routing rows" bash "$HP" "$FX/check-help-parity/missing-row/skills"
 expect 2 "help parity missing dir exit 2" bash "$HP" "$FX/check-help-parity/no-such/skills"
+expect 1 "help parity missing SKILL.md flagged" bash "$HP" "$FX/check-help-parity/missing-skillmd/skills"
+expect 1 "help parity empty description flagged" bash "$HP" "$FX/check-help-parity/empty-description/skills"
 expect 0 "help parity clean on shipped tree" bash "$HP"
 expect 0 "agents parity clean on root pair" bash "$AP"
 
