@@ -32,9 +32,9 @@ Targets — verify with `wc -w`:
 
 | Skill | Budget |
 |---|---|
-| Getting-started workflows | ≤ 150 words each |
-| Frequently-loaded skills | ≤ 200 words total |
-| Other skills | ≤ 500 words |
+| Always-loaded | < 150 words |
+| Frequently triggered | < 200 words |
+| Other (incl. SKILL.md) | < 500 words |
 
 Techniques: move flag-level detail to tool `--help`; cross-reference instead of repeating (never force-load a reference — link it by name); compress examples to the smallest runnable form; delete anything obvious from the command itself or covered by a referenced skill.
 **Overage gate:** split into `references/` first; remaining overage needs a named justification or blocks the ship.

@@ -22,7 +22,7 @@ Match evidence to kind; a universal RED-first law was retired — every real shi
 | GREEN (passes) | Agent complies with the skill present |
 | REFACTOR | New rationalization found → add explicit counter → re-verify |
 
-Test on the weakest model tier the skill will run on.
+Test on the weakest model tier the skill will run on (the cheapest model in its deployment roster; unscoped → the tier that will load it most). *Why: a skill that only binds a frontier model fails silently everywhere else.*
 
 ## Micro-test wording first
 
