@@ -1,6 +1,6 @@
 ---
 name: prove-it
-description: Use when someone claims work is done — a fix landed, a feature works, a test passes — and the evidence so far is their word for it.
+description: Use when someone claims work is done — a fix landed, a feature works, a test passes — and the evidence so far is their word for it. Not for planning verification — verification-planning.
 ---
 
 ## When to use

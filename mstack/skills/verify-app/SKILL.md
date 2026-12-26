@@ -1,6 +1,6 @@
 ---
 name: verify-app
-description: Use when an app has no scripted way to prove its real behavior — or when the scripted way it has may have rotted. This skill generates project-local verification skills and keeps them honest.
+description: Use when an app has no scripted way to prove its real behavior — or when the scripted way it has may have rotted. This skill generates project-local verification skills and keeps them honest. Not for one-off manual checking — prove-it.
 ---
 
 ## When to use

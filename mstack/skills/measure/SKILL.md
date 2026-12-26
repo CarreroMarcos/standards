@@ -1,6 +1,6 @@
 ---
 name: measure
-description: Use when a headline number needs vetting before anyone trusts it — a speedup, a regression, a throughput claim — and the runs behind it might be lying.
+description: Use when a headline number needs vetting before anyone trusts it — a speedup, a regression, a throughput claim — and the runs behind it might be lying. Not for proving a change works — prove-it.
 ---
 
 ## When to use
@@ -41,8 +41,8 @@ trusting any number.
    did the work. **Lazy work nobody awaited and timeouts both print numbers
    for work that did not happen.** A check that cannot fail does not count
    (`falsifiable-tests`). Detail: `references/suspects.md`.
-6. **Report the uncertainty with the headline.** Every number ships with its
-   run count, its range, and its limiter. **A number without a limiter is a
+6. **Report the uncertainty with the headline.** Every number ships with
+   run count, range, limiter. **A number without a limiter is a
    rumor.**
 
 **Inconclusive is a valid verdict.** Call it when the limiter stays
