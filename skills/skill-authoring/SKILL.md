@@ -5,11 +5,7 @@ description: "Use when creating or editing a workspace skill — or when a skill
 
 # Skill Authoring
 
-**Core principle:** An untested skill is a rumor. Ship smallest triggering core that loads cheaply and passes a failing test first.
-
-## Purpose
-
-Create/edit self-contained, symptom-triggered skills under budget that survive rationalizations.
+**Core principle:** An untested skill is a rumor. Ship smallest triggering core that loads cheaply and passes its evidence bar.
 
 ## Workflow
 
@@ -20,7 +16,7 @@ Create/edit self-contained, symptom-triggered skills under budget that survive r
 
 ### 2. Draft: the smallest core that teaches
 
-**Use your kind's template** (`references/authoring_guide.md`). Keep `SKILL.md` **≤ 500 words** (`wc -w`); move detail to `references/`, outputs to `assets/`, protocol/parsing to `bin/`. Link references by name; never force-load.
+**Use your kind's template** (`references/authoring_guide.md`). Budget by load frequency (`wc -w`): always-loaded **<150**, frequent **<200**, other (incl. this SKILL.md) **<500**; overage splits to `references/` first, remainder needs named justification or blocks ship (SkillsBench compact +18.9pp vs comprehensive +5.7pp, arXiv:2602.12670); move detail to `references/`, outputs to `assets/`, protocol/parsing to `bin/`. Link references by name; never force-load.
 *Why: loads every trigger; extra tokens compete with task.*
 
 **Write trigger descriptions** (symptoms + capability-as-outcome). Never summarize steps.
@@ -34,12 +30,12 @@ description: "Use when executing implementation plans with independent tasks" # 
 
 **Delete Test:** cut paragraphs agents obey unprompted.
 
-### 3. Verify: RED-GREEN-REFACTOR
+### 3. Verify: tiered evidence bar
 
-**Iron Law: no skill or behavioral/trigger edit ships without a failing test first.** Untested? Delete it.
-- **Exempt:** one-word spelling / one-path correction only — exact predicate in `references/testing_method.md`; any non-exempt change voids it.
+**Match evidence to kind** (`references/testing_method.md`): discipline = RED-GREEN pressure scenario, verbatim rationalizations; workflow = dry-run/eval report before or after ship, deviations named; reference = trigger probe only. *Why: SkillsBench — self-generated skills no benefit, curated +16.2pp; a bar every ship violates trains silent non-compliance.*
+- **Exempt:** one-word spelling / one-path correction only — exact predicate in `references/testing_method.md`.
 
-**Micro-test wording first:** fresh-context sample, no-guidance control, 5+ reps, read every match. Control passes? Stop. Discipline skills: pressure scenarios (3+ pressures), 3–5 trigger probes, neighbor checks (`references/testing_method.md`). Log tokens; drop a tier when testing costs exceed lifetime use.
+**Trigger probe (default):** positive queries (expect this skill first/near-first) + negative neighbor queries (expect neighbor to win); record rankings; collision → fresh-agent probe. *Why: positive-only probes miss interference.*
 
 ### 4. Harden the wording
 
@@ -53,7 +49,7 @@ description: "Use when executing implementation plans with independent tasks" # 
 
 ### 5. Deploy
 
-**Pass the deploy gate** (`references/authoring_guide.md`); untested behavioral edits never go to main.
+**Pass the deploy gate** (`references/authoring_guide.md`); behavioral edits without their tier's evidence never go to main.
 
 ## Output Contract
 
@@ -66,4 +62,4 @@ description: "Use when executing implementation plans with independent tasks" # 
 2. **Scaffold connector auth.** Generate Tooling/Auth from runtime scaffold; never hand-write it. No scaffold available → stop and report; do not hand-write auth.
 3. **Compile Python helpers.** Run `python3 -m py_compile` on `bin/*.py` before reporting success.
 
-**Start now:** Name the job, run fresh-context RED baseline, draft `SKILL.md` after watching it fail.
+**Start now:** Name the job, name its kind and evidence tier, then draft.

@@ -142,3 +142,9 @@ Machinery from the analyzed library that is specific to skills-as-executable-wor
 - **Multiple reps.** Single samples lie; run 5+ reps per wording arm. Variance is a metric.
 - **Manual review of every flagged match.** Automated grep for compliance markers produces false positives; read the outputs.
 - **Measure the right thing.** Compliance on a fixed task battery, or whether the agent can reproduce the rule's rationale when challenged — not whether the doc "reads well."
+
+The wording tests show the prohibition arm producing *more* of the unwanted content than the recipe arm on shaping problems — worse than no guidance. Scope note: a pre-registered Nov 2026 counter-study found discipline bans do not backfire on frontier models (0/2,100 violations); backfire is shaping/small-model scoped — see T1 in techniques.md. Separately, the analyzed library uses prohibitions heavily (dozens per file). Both true: every observed prohibition targets a **discipline failure** (skipping reviews, dispatching conflicting agents, piling fixes) — exactly the failure type the doctrine prescribes prohibitions for. The eval bans *defaulting* to prohibition for **shaping** problems (output form, verbosity, structure), where all shaping is done with positive recipes.
+
+**T19 — Density / non-inferability.**
+- Before: a 900-word SKILL.md restating its references, plus rules CI already enforces.
+- After: ≤500-word SKILL.md carrying workflow + pointers; lint-restating rules deleted; detail lives once, in references. Every surviving line is something the reader could not infer.
