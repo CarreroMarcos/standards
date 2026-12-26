@@ -6,7 +6,9 @@
 # entry names its ruling in the comment above it. Scan: every *.md in
 # the repo except .git, fixtures (planted fails live there), and the
 # denylist itself. A ruling that supersedes a greppable pattern adds a
-# line here in the same diff.
+# line here in the same diff. Historical prose that must name a pattern
+# (decision records) marks the line with 'superseded-ok:' — those hits
+# are exempt; unmarked mentions still fail.
 # Usage: check-superseded-patterns.sh [REPO_ROOT] [DENYLIST]
 # Exit: 0 clean, 1 superseded pattern found, 2 operational error.
 set -u
@@ -23,7 +25,7 @@ fail=0
 while IFS= read -r pat; do
   [ -n "$pat" ] || continue
   hits=$(grep -rnF --include='*.md' --exclude-dir=.git --exclude-dir=fixtures \
-           --exclude="$(basename "$denylist")" -e "$pat" "$root" || true)
+           --exclude="$(basename "$denylist")" -e "$pat" "$root" | grep -v 'superseded-ok:' || true)
   if [ -n "$hits" ]; then
     echo "check-superseded-patterns: superseded pattern '$pat' found:"
     printf '%s\n' "$hits" | sed "s#^$root/##"

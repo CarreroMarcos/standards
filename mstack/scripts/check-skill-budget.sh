@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # check-skill-budget.sh — SKILL.md is always-on context tax; detail lives
 # in references/. Every skills/*/SKILL.md and mstack/skills/*/SKILL.md
-# stays <=500 words (wc -w). 9 of 19 mstack skills drifted over budget
+# stays <=500 words (wc -w, frontmatter counts against the budget). 9 of 19 mstack skills drifted over budget
 # before anything counted (2026-12-26 audit); this counts.
 # Exempt by name: mstack-help — its Layer-2 routing table is the product,
 # parity-linted by check-help-parity.sh instead of word-counted.

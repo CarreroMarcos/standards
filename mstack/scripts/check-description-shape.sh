@@ -33,11 +33,11 @@ for f in "${files[@]}"; do
   # Description: inline value, or block scalar (description: > then
   # indented lines) joined into one line; surrounding quotes stripped.
   desc=$(printf '%s\n' "$fm" | awk '
-    /^description:[[:space:]]*[>|][[:space:]]*$/ {block=1; next}
+    /^description:[[:space:]]*[>|][0-9+-]*[[:space:]]*$/ {block=1; next}
     /^description:/ {sub(/^description:[[:space:]]*/,""); print; exit}
     block && /^[[:space:]]+/ {sub(/^[[:space:]]+/,""); printf "%s ", $0; next}
     block {exit}')
-  desc=$(printf '%s' "$desc" | sed -E 's/^"//; s/"[[:space:]]*$//')
+  desc=$(printf '%s' "$desc" | sed -E "s/^[\"']//; s/[\"'][[:space:]]*$//")
   case "$desc" in
     "Use when"*) ;;
     *) echo "check-description-shape: $rel: description must start 'Use when' (got: ${desc%% *} ${desc#* } )" | cut -c1-120; fail=1 ;;

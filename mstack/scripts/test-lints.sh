@@ -491,6 +491,7 @@ expect 0 "description shape clean on shipped tree" bash "$DS"
 expect 0 "superseded patterns clean fixture" bash "$SP" "$FX/check-superseded-patterns/clean" "$FX/check-superseded-patterns/denylist.txt"
 expect 1 "superseded patterns violation flagged" bash "$SP" "$FX/check-superseded-patterns/violation" "$FX/check-superseded-patterns/denylist.txt"
 expect_output "superseded patterns names hit" "docs/plan.md" bash "$SP" "$FX/check-superseded-patterns/violation" "$FX/check-superseded-patterns/denylist.txt"
+expect 0 "superseded patterns historical marked line exempt" bash "$SP" "$FX/check-superseded-patterns/historical" "$FX/check-superseded-patterns/denylist.txt"
 expect 2 "superseded patterns empty denylist exit 2" bash "$SP" "$FX/check-superseded-patterns/clean" "$FX/check-superseded-patterns/empty-denylist.txt"
 expect 0 "superseded patterns clean on shipped tree" bash "$SP"
 
