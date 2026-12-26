@@ -1,6 +1,6 @@
 ---
 name: why
-description: Use when "why does X work this way" needs evidence, not a guess — design rationale, regressions, postmortems, data-backed thresholds. Investigates the forces behind a shape and converts them into constraints before anyone changes it.
+description: Use when "why does X work this way" needs evidence, not a guess — design rationale, regressions, postmortems, data-backed thresholds. Investigates the forces behind a shape and converts them into constraints before anyone changes it. Not for how it works (how) or adversarial review (interrogate).
 ---
 
 ## When to use
@@ -27,7 +27,7 @@ respect or deliberately break them.
    incident record, runtime signals, product/data reality — search
    each, and record the result. **A searched-and-absent factor is a
    finding, not a gap:** an unchecked row is a hole; a checked-empty
-   row is a result. Load `skills/why/references/coverage-map.md` when
+   row is a result. Load `references/coverage-map.md` when
    building the map or grading tiers.
 3. **Grade every factor into a confidence tier:** **Found** (direct
    evidence; quote the source), **Infer** (shape suggests a cause, no

@@ -1,6 +1,6 @@
 ---
 name: measure
-description: Use when a headline number needs vetting before anyone trusts it — a speedup, a regression, a throughput claim — and the runs behind it might be lying.
+description: Use when a headline number needs vetting before anyone trusts it — a speedup, a regression, a throughput claim — and the runs behind it might be lying. Not for proving a change works — prove-it.
 ---
 
 ## When to use

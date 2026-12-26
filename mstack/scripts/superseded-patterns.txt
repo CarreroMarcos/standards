@@ -1,0 +1,5 @@
+# Superseded patterns — literal strings a ruling replaced. One per line;
+# comment above each names the ruling. Scanned by
+# check-superseded-patterns.sh across repo *.md (fixtures excluded).
+# Plan naming YYYY-MM-DD-slug, ruled 2026-12-13 (was YYYY-MM-topic-slug):
+YYYY-MM-topic-slug

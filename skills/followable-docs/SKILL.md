@@ -1,6 +1,6 @@
 ---
 name: followable-docs
-description: "Use when writing, auditing, or optimizing agent-facing docs (AGENTS.md, CLAUDE.md, skills, standards) when agents ignore rules, overtrigger on shouting, or drown in bloat, or when sizing, splitting, or choosing SSoT vs. hybrid."
+description: "Use when writing, auditing, or optimizing agent-facing docs (AGENTS.md, CLAUDE.md, skills, standards) when agents ignore rules, overtrigger on shouting, or drown in bloat, or when sizing, splitting, or choosing SSoT vs. hybrid. Not for repo doc layout/naming — that is repo-docs."
 ---
 
 # Followable Docs

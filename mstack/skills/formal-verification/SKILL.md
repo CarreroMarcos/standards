@@ -1,6 +1,6 @@
 ---
 name: formal-verification
-description: "Use when the risk is ordering — races, retries, duplicate delivery, stale writes, state machines — and example-based tests cannot reach the interleavings that break it. Builds and maintains an optional exhaustive check of one stated property; ordinary behavior stays with tdd and verify-app."
+description: "Use when the risk is ordering — races, retries, duplicate delivery, stale writes, state machines — and example-based tests cannot reach the interleavings that break it. Builds and maintains an optional exhaustive check of one stated property; ordinary behavior stays with tdd and verify-app. Not for ordinary behavior tests."
 ---
 
 # formal-verification

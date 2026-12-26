@@ -464,5 +464,35 @@ expect 0 "wiring enum value at predicate end token" bash "$CW" "$FX/check-wiring
 expect 0 "wiring clean on shipped tree" bash "$CW"
 expect 0 "wiring no-rg clean on shipped tree" norv bash "$CW"
 
+# Deterministic shape lints (2026-12-26 bundle): budget, pointers,
+# description shape, superseded patterns. Planted-fail fixtures per
+# defect class + clean on shipped tree.
+SB="$dir/check-skill-budget.sh"; RP="$dir/check-reference-pointers.sh"
+DS="$dir/check-description-shape.sh"; SP="$dir/check-superseded-patterns.sh"
+expect 0 "skill budget clean fixture (help exempt)" bash "$SB" "$FX/check-skill-budget/clean"
+expect 1 "skill budget over flagged" bash "$SB" "$FX/check-skill-budget/over"
+expect_output "skill budget names count" "is 5[0-9][0-9] words" bash "$SB" "$FX/check-skill-budget/over"
+expect 2 "skill budget missing root exit 2" bash "$SB" "$FX/check-skill-budget/no-such"
+expect 0 "skill budget clean on shipped tree" bash "$SB"
+expect 0 "reference pointers clean fixture" bash "$RP" "$FX/check-reference-pointers/clean"
+expect 1 "reference pointers dangling flagged" bash "$RP" "$FX/check-reference-pointers/dangling"
+expect 1 "reference pointers ambiguous flagged" bash "$RP" "$FX/check-reference-pointers/ambiguous"
+expect_output "reference pointers ambiguous named" "ambiguous pointer" bash "$RP" "$FX/check-reference-pointers/ambiguous"
+expect 1 "reference pointers bad anchor flagged" bash "$RP" "$FX/check-reference-pointers/bad-anchor"
+expect 2 "reference pointers missing root exit 2" bash "$RP" "$FX/check-reference-pointers/no-such"
+expect 0 "reference pointers clean on shipped tree" bash "$RP"
+expect 0 "description shape clean fixture" bash "$DS" "$FX/check-description-shape/clean"
+expect 1 "description shape bad name flagged" bash "$DS" "$FX/check-description-shape/bad-name"
+expect 1 "description shape bad start flagged" bash "$DS" "$FX/check-description-shape/bad-start"
+expect 1 "description shape missing Not-for flagged" bash "$DS" "$FX/check-description-shape/missing-notfor"
+expect_output "description shape missing Not-for named" "lacks 'Not for'" bash "$DS" "$FX/check-description-shape/missing-notfor"
+expect 2 "description shape missing root exit 2" bash "$DS" "$FX/check-description-shape/no-such"
+expect 0 "description shape clean on shipped tree" bash "$DS"
+expect 0 "superseded patterns clean fixture" bash "$SP" "$FX/check-superseded-patterns/clean" "$FX/check-superseded-patterns/denylist.txt"
+expect 1 "superseded patterns violation flagged" bash "$SP" "$FX/check-superseded-patterns/violation" "$FX/check-superseded-patterns/denylist.txt"
+expect_output "superseded patterns names hit" "docs/plan.md" bash "$SP" "$FX/check-superseded-patterns/violation" "$FX/check-superseded-patterns/denylist.txt"
+expect 2 "superseded patterns empty denylist exit 2" bash "$SP" "$FX/check-superseded-patterns/clean" "$FX/check-superseded-patterns/empty-denylist.txt"
+expect 0 "superseded patterns clean on shipped tree" bash "$SP"
+
 echo "test-lints: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

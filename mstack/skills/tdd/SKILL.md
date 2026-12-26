@@ -1,7 +1,7 @@
 ---
 name: tdd
 description: >
-  Use when a known bug or new behavior has a cheap, local test path — write the failing test first, confirm it fails for the intended reason, then fix. Latent bugs with no reported symptom go to hunt-bugs.
+  Use when a known bug or new behavior has a cheap, local test path — write the failing test first, confirm it fails for the intended reason, then fix. Not for latent bugs with no reported symptom — those go to hunt-bugs.
 ---
 
 ## When to use
@@ -42,7 +42,7 @@ contract below instead.
 **A bad test is worse than no test** — kill or rewrite on sight. The
 criteria: cannot fail, tests the mock, encodes implementation, flaky
 by construction, expensive for a small fix, redundant with a kept
-test's assertion. Load `skills/tdd/references/bad-tests.md` when
+test's assertion. Load `references/bad-tests.md` when
 judging whether a test earns its place.
 
 The license covers bad tests by those criteria only. Deleting

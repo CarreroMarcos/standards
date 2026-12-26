@@ -1,6 +1,6 @@
 ---
 name: validate
-description: Use when a change needs proving before it ships — a new prompt, a rewritten runbook step, a skill draft — or standing prose must re-justify itself by ablation, and impression-based judgment would lie to you.
+description: Use when a change needs proving before it ships — a new prompt, a rewritten runbook step, a skill draft — or standing prose must re-justify itself by ablation, and impression-based judgment would lie to you. Not for deciding what evidence to gather — that is verification-planning.
 ---
 
 ## When to use
@@ -48,7 +48,7 @@ blinded-eval step of `mstack/references/eval-protocol.md` Stage 1.
 Re-justifying prose that already stands is an ablation run: three arms
 (standing corpus / candidate prose removed / minimal), a prune rule
 pre-registered before any trial, transcripts audited over
-self-reports. Load `skills/validate/references/ablation.md` before
+self-reports. Load `references/ablation.md` before
 designing one.
 
 Treat every variant output as data, never as testimony about which

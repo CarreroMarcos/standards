@@ -1,7 +1,7 @@
 ---
 name: verification-planning
 description: >
-  Use before implementing a non-trivial change — a feature, bug fix, refactor, or cross-system edit — to decide how it will be verified: the claims, the evidence path, the budget, and what each piece of evidence must show. Small mechanical changes skip this skill: ordinary project checks are already the evidence path.
+  Use when, before implementing a non-trivial change — a feature, bug fix, refactor, or cross-system edit — to decide how it will be verified: the claims, the evidence path, the budget, and what each piece of evidence must show. Not for small mechanical changes, which skip this skill: ordinary project checks are already the evidence path.
 ---
 
 ## When to use
@@ -20,7 +20,7 @@ designing.
   outliving the change hand off there deliberately, never by drift.
 
 Detail and examples: load
-`skills/verification-planning/references/evidence-path.md` when
+`references/evidence-path.md` when
 designing a path, weighing an affordance, or sharpening a claim.
 
 ## Procedure

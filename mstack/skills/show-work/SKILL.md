@@ -1,6 +1,6 @@
 ---
 name: show-work
-description: "Use when a run needs a reviewable trail — long-running or unattended work, anything a human reviews after stepping away — and 'trust me' is not evidence."
+description: "Use when a run needs a reviewable trail — long-running or unattended work, anything a human reviews after stepping away — and 'trust me' is not evidence. Not for capturing lessons — reflect."
 ---
 
 # show-work

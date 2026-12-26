@@ -1,11 +1,11 @@
 ---
 name: "skill-authoring"
-description: "Use when creating or editing a workspace skill — or when a skill isn't triggering, SKILL.md is bloated past 500 words, or you're tempted to ship an untested edit."
+description: "Use when creating or editing a workspace skill — or when a skill isn't triggering, SKILL.md is bloated past 500 words, or you're tempted to ship an untested edit. Not for hardening prose in existing docs — followable-docs."
 ---
 
 # Skill Authoring
 
-**Core principle:** An untested skill is a rumor. Ship smallest triggering core that loads cheaply and passes its evidence bar.
+**Core principle:** An untested skill is a rumor. Ship smallest core that loads cheaply, passes its evidence bar.
 
 ## Workflow
 
@@ -17,7 +17,7 @@ description: "Use when creating or editing a workspace skill — or when a skill
 ### 2. Draft: the smallest core that teaches
 
 **Use your kind's template** (`references/authoring_guide.md`). Budget by load frequency (`wc -w`): always-loaded **<150**, frequent **<200**, other (incl. this SKILL.md) **<500**; overage splits to `references/` first, remainder needs named justification or blocks ship (SkillsBench compact +18.9pp vs comprehensive +5.7pp, arXiv:2602.12670); move detail to `references/`, outputs to `assets/`, protocol/parsing to `bin/`. Link references by name; never force-load.
-*Why: loads every trigger; extra tokens compete with task.*
+*Why: extra tokens compete with task.*
 
 **Write trigger descriptions** (symptoms + capability-as-outcome). Never summarize steps.
 
@@ -28,7 +28,7 @@ description: "Use when executing implementation plans with independent tasks" # 
 
 *Why: agents followed ❌ summary, ran one review where two required.*
 
-**Delete Test:** cut paragraphs agents obey unprompted.
+**Delete Test:** cut paragraphs obeyed unprompted.
 
 ### 3. Verify: tiered evidence bar
 
