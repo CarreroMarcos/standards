@@ -9,7 +9,7 @@ Match evidence to kind; a universal RED-first law was retired — every real shi
 | Kind | Evidence |
 |---|---|
 | Discipline | RED-GREEN pressure scenario; rationalizations verbatim; delete-and-restart loophole-closing stays absolute |
-| Workflow | Dry-run/eval report before or after ship; deviations named |
+| Workflow | Dry-run/eval report before or after ship; deviations named; post-ship eval carries a named revert trigger if it fails |
 | Reference | Trigger probe only |
 
 *Why any bar: SkillsBench (arXiv:2602.12670) — self-generated skills no benefit on average, curated +16.2pp. The evidence is the curation.*

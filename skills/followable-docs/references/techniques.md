@@ -192,7 +192,7 @@ Single source for doc-hardening form; other skills (e.g. `skill-authoring`) cite
 - [ ] Bad/good pair under every load-bearing rule (T7)
 - [ ] One-line why after each rule (T8)
 - [ ] Failure-typed form: discipline → prohibition + table; shape → recipe (T1)
-- [ ] Every rule non-inferable; lint-restating rules deleted; word budget held (T19)
+- [ ] Every rule non-inferable; lint-restating rules deleted; word budget held; new rules name what they displace (T19)
 - [ ] Closes with the next action, never a summary (T10)
 
 ---
