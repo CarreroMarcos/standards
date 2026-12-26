@@ -15,9 +15,15 @@ if [ ! -d "$skills" ] || [ ! -r "$help" ]; then
   exit 2
 fi
 fail=0
+shopt -s nullglob
+skill_dirs=("$skills"/*/)
+if [ "${#skill_dirs[@]}" -eq 0 ]; then
+  echo "check-help-parity: no skill directories under $skills" >&2
+  exit 2
+fi
 # Table rows: | "trigger" | `name` |
 rows=$(sed -nE 's/^[[:space:]]*\|.*\| `([a-z0-9-]+)` \|[[:space:]]*$/\1/p' "$help" | sort)
-for d in "$skills"/*/; do
+for d in "${skill_dirs[@]}"; do
   name=$(basename "$d")
   [ "$name" = "mstack-help" ] && continue
   count=$(printf '%s\n' "$rows" | grep -cx "$name" || true)
