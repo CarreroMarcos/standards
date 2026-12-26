@@ -32,7 +32,7 @@ normalize() {
   # Declared-delta lines live in the header region; deletions are anchored
   # to the header region / exact declared lines so a body line mentioning
   # the phrases is still compared (unanchored deletion masks real drift).
-  awk 'NR<=15 && (/^Canonical copy;/ || /^Declared self-contained delta of/) {next} /^- Disposition: every finding ends/ {next} /^- Keep a trigger that takes the form of a failing test/ {next} {print}' "$1" | sed -E \
+  awk 'NR<=15 && (/^Canonical copy;/ || /^Declared self-contained delta of/) {next} NR<=30 && (/^- Disposition: every finding ends/ || /^- Keep a trigger that takes the form of a failing test/) {next} {print}' "$1" | sed -E \
     -e 's#(mstack/)?skills/(hunt-bugs|simplify)/references/#references/#g' \
     -e 's/[[:space:]]*$//' \
     -e '/^$/d'
