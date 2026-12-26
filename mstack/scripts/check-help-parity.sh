@@ -17,7 +17,7 @@ fi
 fail=0
 shopt -s nullglob
 skill_dirs=("$skills"/*/)
-if [ "${#skill_dirs[@]}" -eq 0 ]; then
+if [ "${#skill_dirs[@]}" -le 1 ]; then
   echo "check-help-parity: no skill directories under $skills" >&2
   exit 2
 fi
@@ -37,12 +37,13 @@ for d in "${skill_dirs[@]}"; do
     fail=1
     continue
   fi
-  fm_name=$(sed -nE 's/^name:[[:space:]]*//p' "$f" | head -1)
+  fm=$(awk '/^---$/{n++;next} n==1{print} n>=2{exit}' "$f")
+  fm_name=$(printf '%s\n' "$fm" | sed -nE 's/^name:[[:space:]]*//p' | head -1)
   if [ "$fm_name" != "$name" ]; then
     echo "check-help-parity: skill $name frontmatter name is '$fm_name'"
     fail=1
   fi
-  if ! grep -qE '^description:[[:space:]]*[^[:space:]]' "$f"; then
+  if ! printf '%s\n' "$fm" | grep -qE '^description:[[:space:]]*[^[:space:]]'; then
     echo "check-help-parity: skill $name has no description trigger"
     fail=1
   fi
