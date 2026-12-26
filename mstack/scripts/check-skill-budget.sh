@@ -20,7 +20,9 @@ fail=0
 for f in "${files[@]}"; do
   name=$(basename "$(dirname "$f")")
   [ "$name" = "mstack-help" ] && continue
-  words=$(wc -w < "$f")
+  # LC_ALL=C pinned: wc -w counts differ by locale (UTF-8 splits on
+  # em-dashes etc.), so CI (C.UTF-8) and local (POSIX) disagreed by ~16.
+  words=$(LC_ALL=C wc -w < "$f")
   if [ "$words" -gt 500 ]; then
     echo "check-skill-budget: ${f#"$root"/} is $words words (budget 500; move detail to references/)"
     fail=1
