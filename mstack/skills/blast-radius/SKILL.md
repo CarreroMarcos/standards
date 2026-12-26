@@ -5,13 +5,10 @@ description: Use when "blast radius of X" or "what could this break" needs a rea
 
 ## When to use
 
-A change is about to ship and you need to know what it breaks
-somewhere else. Reach for `blast-radius` for "blast radius of X",
-"what could this break", or a diff that looks small but doesn't smell
-right. It works alongside `how` and `why`: `how` reads the behavior,
-`why` digs up the reasoning, blast radius hunts the breakage elsewhere
-when the code moves. Listing callers is not the job — grep handles
-that. The job is the damage grep can't see.
+A diff that looks small but doesn't smell right, or a change about to
+ship whose breakage would land elsewhere. `how` reads the behavior,
+`why` digs up the reasoning; this hunts the damage grep can't see —
+listing callers is not the job.
 
 ## Procedure
 

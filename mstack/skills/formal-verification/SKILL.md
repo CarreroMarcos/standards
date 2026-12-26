@@ -7,32 +7,40 @@ description: "Use when the risk is ordering — races, retries, duplicate delive
 
 ## When to use
 
-A promise depends on the order things happen in, or on every input in a class, and the failing case is one nobody thought to write a test for: two writers racing, a retry landing after a newer update, a redelivery overwriting fresher state, a state machine reaching a state its design forbids. This is an optional tier above tests, not a replacement for them — reach for it when the cost of the missed interleaving is real and the surface is small enough to model honestly. Behavior a user can drive belongs to `verify-app`; a single known bug belongs to `tdd`.
+A promise depends on ordering or every input in a class, and the failing
+case is one nobody thought to test. Optional tier above tests when the
+missed interleaving's cost is real and the surface models honestly.
+User-drivable behavior: `verify-app`; single known bug: `tdd`.
 
 ## Procedure
 
 ### Create the check
 
-1. **Pick the target by harm times reach.** Scan the code for the promise whose break hurts most and whose breaking case tests reach least — ordering, idempotency, and interleaving guarantees are the usual candidates. If the operator named an area, start there; otherwise choose the strongest target, not the easiest one to model. One property per check.
-2. **State the property in one sentence**, in the code's own nouns, plus one sentence naming the harm when it breaks. If the property needs a paragraph, the target is too big — cut it down until it fits. A reader who never learns the tool must still be able to judge whether the property is the right one.
-3. **Let the question pick the mechanism.** Bad ordering usually wants a small model of the design explored exhaustively (a model checker; TLA+ is the default for that shape). A claim about the code itself for every input wants a verifier that runs on the code, or generated-input testing against the real code when no verifier fits the language — in Python that fallback is Hypothesis, driving the actual functions, never a hand-built copy of them. Prefer what the repo's developers can install and rerun; say why this mechanism and not the next one down.
-4. **Keep the model honest to the code.** Every modeled step points at code a reviewer can open, names come from the repo, and what the model treats as one indivisible step is indivisible in the code — splitting or merging steps to make the check pass is falsifying the evidence. State the bounds and assumptions next to the result: a pass covers the model within its bounds, not the whole system.
+1. **Pick the target by harm times reach** — promise whose break hurts most, breaking case tests reach least. Operator-named area first; else strongest, not easiest. One property per check.
+2. **State the property in one sentence** (code's own nouns) plus one harm sentence. Needs a paragraph = target too big; cut it.
+3. **Let the question pick the mechanism** (detail:
+   `references/mechanisms.md`): ordering → exhaustive model (TLA+
+   default); every-input claim → verifier on the code, or generated-input
+   testing on the real code (Python: Hypothesis). Say why this mechanism.
+4. **Keep the model honest to the code.** Modeled steps point at openable
+   code, names from the repo, indivisible steps indivisible in code;
+   bounds + assumptions stated beside the result.
 5. **Prove the check can fail.** Before trusting a pass, break the guarded behavior on purpose — remove the guard, reorder the steps, drop the deduplication — and watch the check catch it. Then restore and confirm it returns to its prior verdict. A check never seen failing is decoration (`falsifiable-tests`).
 6. **Findings stay findings.** When current code breaks the property, report the counterexample as a short sequence of steps in the code's words, with the harm sentence. Never weaken the property or shrink the model until it passes, and never fix product code inside this skill — the fix is its own change with its own authorization.
-7. **Leave a rerunnable record in the target repo.** One command reruns the check. The record names the property, the harm, the mechanism and why, the bounds and assumptions, the exact files and functions covered, and the sync commit — the commit at which the check was last confirmed to describe the covered code. Ship it where the code lives, never to mstack/.
+7. **Leave a rerunnable record in the target repo** — one rerun command; property, harm, mechanism + why, bounds, covered files/functions, sync commit. Never in mstack/.
 
 ### Maintain the check
 
-A check proves a property of what it describes. Code that moved while the check stood still leaves a pass describing code that no longer exists — the most dangerous verdict in this skill, because it wears the shape of proof. Maintenance is the loop that catches it, mirroring `verify-app` Phase B: one outcome per check, edit scope confined to the verification, product gaps reported never papered. Outcomes: **in-sync** (nothing since the sync commit alters what the check describes, and it passes), **updated** (the description now matches the code again, and it passes), **bug** (the description matches the code and the property fails — a finding about the code, never drift), **blocked** (the check could not run or could not be brought back in line, with the exact reason). Updated-and-bug is a real combination: the update restores the description, then the property fails on it. Edit only the verification — model, harness, property record; never product code inside this skill, and never weaken a property or shrink a model to turn a failure green. Verification updates land as their own change, separate from any product fix.
-
-8. **Find the checks, run each as it stands, then diff from the sync commit.** Checks carry no fixed name: collect every property, coverage, and sync record guarding the code in scope before judging any of them. A check with no recorded sync commit falls back to the last commit touching its verification files — and the report says that is a fallback, not a sync record. Before changing anything, run the check once and record the result: a pass proves only that the old description still holds, never that the current code is correct, and a failure is unclassified until step 10 judges it. When covered code changed since the sync commit — including renames, splits, moves, and new code writing the same guarded state — the old pass proves nothing about the new code. Read every such change and classify it: no effect on what the check describes; the description is now stale (a step split, a branch added, a new path to the guarded state); the promise changed on purpose, with evidence in the change itself; or the promise may be broken, with no such evidence.
-9. **Update from the code, not from the result.** Rewrite the model or harness to describe the code as it now is, before rerunning — never shape the update by what makes it pass. Change the property itself only for a promise changed on purpose, recording the old wording, the new wording, and the evidence. If a bound must shrink, say so in the report.
-10. **Judge drift versus bug.** Rerun. On a pass, re-prove the check can still fail against the new code (step 5) before trusting it. On a failure, replay the counterexample against the real code step by step: a step that cannot happen means the description drifted — fix the description and say what was wrong; every step possible means the code broke the property — that is a bug finding, named with the commit that introduced it, never absorbed by editing the check. Advance the sync commit only after the check again describes the code at that commit; a blocked check keeps its old sync commit and says why. A check that passed as-found and fails after updating gets named outright: the old pass was on a stale description. Close by following the record once as the next agent would — the one rerun command, cold — so the handoff still executes.
+Mirrors `verify-app` Phase B — one outcome per check (**in-sync** /
+**updated** / **bug** / **blocked**; updated-and-bug is real), edit scope
+confined to the verification, product gaps reported never papered,
+never weaken a property to turn failure green. Full loop (sync-commit
+diff, update-from-code, drift-versus-bug): `references/maintenance.md`.
 
 ## Output
 
 - **Property and harm** — one sentence each.
 - **Mechanism** — what runs the check, why it fits the question, and its bounds and assumptions.
-- **Verdict** — holds / broken on creation; in-sync / updated / bug / blocked on maintenance, each with the evidence behind it and the commits read; a counterexample is told as steps in the code's words with the introducing commit named; the broken-variant run that proved the check can fail is always named; drift-versus-bug is stated outright for every failure.
+- **Verdict** — holds/broken; in-sync/updated/bug/blocked; evidence + commits read; counterexample as steps with introducing commit; broken-variant run named; drift-vs-bug stated outright.
 - **Record** — where the check and its coverage/sync record live in the target repo, and the one command that reruns it.
 - **Not covered** — what the check does not reach, including new code that should be covered and is not.

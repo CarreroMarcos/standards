@@ -1,0 +1,32 @@
+# architect — the eight tripwires
+
+Screen each candidate shape against all eight before any synthesis.
+
+- **Shallow module.** A big interface with thin behavior behind it —
+  callers stitching several calls to do one thing. Depth is capability
+  per unit of surface, not call-chain length.
+- **Information leakage.** One decision living in two places — a
+  format, a policy, a protocol detail. Parse external shapes into
+  domain types at the boundary; nothing internal crosses it.
+- **Temporal decomposition.** Modules named after pipeline stages
+  instead of owned knowledge. Guard the same decisions in one place,
+  whenever they run.
+- **Pass-through method.** A layer that forwards without deciding.
+  Either it adds policy or it goes.
+- **Split ownership.** Two writers on one state, or two copies drifting
+  apart. One owner; everyone else reads or requests.
+- **Two ways to do one task.** Duplicate paths multiply callers. Keep
+  one; migrate the rest and delete them together. The license covers the duplicate paths this pass migrates and deletes together; anything wider gets destructive-scope confirmation — state the exact scope and wait for the human.
+- **Importable internals.** Anything reachable gets imported and
+  becomes interface. Unreachable-by-construction is the only guarantee
+  that holds.
+- **Hand-synced list.** Parallel lists edited in lockstep. One source
+  of truth; the rest derived, or the build fails when they disagree.
+
+## Judging candidates
+
+Judge each candidate from the next contributor's chair: an agent that opens a few files, copies the nearest example, and ships the first thing that compiles. The winning shape is the one where that workflow still lands in the right place. For policy-level designs the screen adapts: split-ownership and two-ways-to-do-one-task carry the weight while the code-shape tripwires go quiet; with more than two candidates, screen each on one uniform shape — mechanism, trade-offs, when-wrong — so the comparison stays honest.
+
+## Killing a bad sketch
+
+5. **Kill a bad sketch.** Friction the sketch cannot absorb, repeating across the implementation, means the design is wrong — not the code. Read the pattern across instances: recurring workaround shapes, edge cases multiplying special branches, types that only compile with escape hatches, callers forced to learn internals. Isolated rough edges do not count; data may be complex while the design stays simple. To restart: re-run `how` on what exists, treat the new constraints as day-one knowledge, shrink before growing — the replacement starts smaller than what it replaces — and sketch again from step 2. The replacement's license covers the implementation it restarts; anything wider gets destructive-scope confirmation.

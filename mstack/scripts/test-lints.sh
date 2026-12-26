@@ -404,6 +404,17 @@ for pair in \
   set -- $pair
   expect 0 "copy parity $1" copy_parity "$dir/../../$1" "$dir/../../$2"
 done
+DP="$dir/check-declared-delta-parity.sh"
+expect 0 "declared-delta parity real tree" bash "$DP"
+expect 0 "declared-delta parity clean fixture" bash "$DP" "$FX/check-declared-delta-parity/clean"
+expect 1 "declared-delta parity drift fixture" bash "$DP" "$FX/check-declared-delta-parity/drift"
+expect_output "declared-delta parity names drifted file" "drift outside declared deltas" bash "$DP" "$FX/check-declared-delta-parity/drift"
+expect 2 "declared-delta parity missing root exit 2" bash "$DP" "$FX/check-declared-delta-parity/no-such"
+expect 1 "declared-delta parity file-set drift fixture" bash "$DP" "$FX/check-declared-delta-parity/extra-file"
+expect_output "declared-delta parity names extra file" "file sets differ" bash "$DP" "$FX/check-declared-delta-parity/extra-file"
+expect 2 "declared-delta parity usage error exit 2" bash "$DP" arg1 arg2
+expect 1 "declared-delta parity body disposition line not masked" bash "$DP" "$FX/check-declared-delta-parity/reworded-delta"
+expect 2 "declared-delta parity missing skill tree exit 2" bash "$DP" "$FX/check-declared-delta-parity/missing-tree"
 
 # AGENTS twin parity: root AGENTS.md / AGENTS-PUBLIC.md must not drift.
 AP="$dir/check-agents-parity.sh"
@@ -415,6 +426,19 @@ expect 0 "agents parity repo-specific content ignored" bash "$AP" "$FX/agents-pa
 expect 0 "agents parity end-of-line pointer normalized" bash "$AP" "$FX/agents-parity/eol-pointer-a.md" "$FX/agents-parity/eol-pointer-b.md"
 expect 0 "agents parity multi-section pointer normalized" bash "$AP" "$FX/agents-parity/multi-section-a.md" "$FX/agents-parity/multi-section-b.md"
 expect 2 "agents parity missing inputs exit 2" bash "$AP" "$FX/agents-parity/no-such-a.md" "$FX/agents-parity/no-such-b.md"
+
+HP="$dir/check-help-parity.sh"
+expect 0 "help parity clean fixture" bash "$HP" "$FX/check-help-parity/clean/skills"
+expect 1 "help parity missing row flagged" bash "$HP" "$FX/check-help-parity/missing-row/skills"
+expect 1 "help parity extra row flagged" bash "$HP" "$FX/check-help-parity/extra-row/skills"
+expect 1 "help parity duplicate row flagged" bash "$HP" "$FX/check-help-parity/duplicate-row/skills"
+expect 1 "help parity bad frontmatter flagged" bash "$HP" "$FX/check-help-parity/bad-frontmatter/skills"
+expect_output "help parity names unrouted skill" "beta has 0 routing rows" bash "$HP" "$FX/check-help-parity/missing-row/skills"
+expect 2 "help parity missing dir exit 2" bash "$HP" "$FX/check-help-parity/no-such/skills"
+expect 1 "help parity missing SKILL.md flagged" bash "$HP" "$FX/check-help-parity/missing-skillmd/skills"
+expect 1 "help parity empty description flagged" bash "$HP" "$FX/check-help-parity/empty-description/skills"
+expect 2 "help parity empty skills dir exit 2" bash "$HP" "$FX/check-help-parity/empty/skills"
+expect 0 "help parity clean on shipped tree" bash "$HP"
 expect 0 "agents parity clean on root pair" bash "$AP"
 
 # Wiring guards (check-wiring.sh): derived routing/contract consistency.

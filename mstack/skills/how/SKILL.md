@@ -22,7 +22,8 @@ does.
    (`loop-before-theory`): no explanation may rest on code nobody
    opened.
 2. **Split complex groundings into distinct angles.** A subsystem
-   question gets 2 to 4 parallel explorers, each handed one distinct
+   question gets a small set of parallel explorers (per
+   values.md#how.explorers), each handed one distinct
    slice — runtime flow, data shapes, call graph, configuration surface.
    Never two explorers asking the same question: overlapping angles
    produce overlapping answers and teach nothing twice. Explorers are
