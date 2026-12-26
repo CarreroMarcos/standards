@@ -7,10 +7,6 @@ description: "Use when writing, auditing, or optimizing agent-facing docs (AGENT
 
 **Core principle:** Frontier agents obey lean contracts — not bloated manuals or shouting. Every line earns tokens by changing behavior.
 
-## Purpose
-
-Author, audit, and optimize agent docs for Dec 2026 models against rot and rationalization.
-
 ## Workflow
 
 ### 1. Audit length and architecture
@@ -22,7 +18,6 @@ Author, audit, and optimize agent docs for Dec 2026 models against rot and ratio
 *Why: tools enforce mechanics without attention tax.*
 
 **Use Hybrid SSoT & scoping.** One canonical file per topic; thin-pointer `CLAUDE.md` (`@AGENTS.md`). Inline 1-line safety guardrails (survive `/compact`); move domain rules to `.claude/rules/` or conditional pointers; nested `AGENTS.md` = deltas only (`references/architecture.md`).
-*Why: pure SSoT risks retrieval failure; duplication drifts.*
 
 ### 2. Diagnose failure modes
 
@@ -32,6 +27,7 @@ Classify each broken rule before editing:
 - **Omission** (drops part) → template slot.
 - **Overtriggering** (loops) → strip `CRITICAL`/ALL-CAPS; calm imperatives + *why*.
 - **Conditional** → own rule on observable predicate.
+- **Should not exist** (inferable/lint-enforced) → delete (T19). Discipline bans don't backfire (0/2,100, Nov 2026); shaping prohibitions do — scope in T1.
 
 ```markdown
 # ❌ Shouting / negative shaping
@@ -47,14 +43,14 @@ CRITICAL: You MUST NOT write rambling summaries!
 *Why: agents follow summaries instead of reading.*
 
 **Sandwich long docs and isolate data.** Static rules/thesis top, verifiable stop condition bottom, untrusted data in XML tags, explicit precedence (`references/architecture.md`).
-*Why: top/bottom anchors beat rot and warm caches.*
 
 ### 4. Harden rule by rule
 
-Apply `references/techniques.md` in order: T5 → T9 → T6 → T2 → T7 → T8 → T3 → T12 → T13 → T10. Worked pairs: `references/appendix.md`.
+Apply `references/techniques.md` harden checklist; order: T5 → T9 → T6 → T2 → T7 → T8 → T3 → T12 → T13 → T10. Worked pairs: `references/appendix.md`.
 
 ### 5. Verify
 
+- **Density (T19):** every rule non-inferable; lint-restating deleted.
 - **Budget & freshness:** `wc -l`/`wc -w` in limit; linked paths/scripts exist.
 - **Bold skeleton:** Bold text alone carries the argument.
 - **Hedge grep:** Zero hits for `rg -i '\b(should|generally|consider|try to|where possible|unless)\b'` on rules (outside code/quotes).

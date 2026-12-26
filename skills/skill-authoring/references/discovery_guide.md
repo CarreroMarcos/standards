@@ -37,11 +37,12 @@ Targets — verify with `wc -w`:
 | Other skills | ≤ 500 words |
 
 Techniques: move flag-level detail to tool `--help`; cross-reference instead of repeating (never force-load a reference — link it by name); compress examples to the smallest runnable form; delete anything obvious from the command itself or covered by a referenced skill.
-*Why: this SKILL.md loads on every trigger. Every token competes with the conversation.*
+**Overage gate:** split into `references/` first; remaining overage needs a named justification or blocks the ship.
+*Why: SkillsBench (arXiv:2602.12670) compact +18.9pp vs comprehensive +5.7pp — compactness pays as a gradient, not a cliff; the gate forces split-or-justify instead of silent bloat.*
 
 ## Cross-referencing
 
 Reference other skills by name with an explicit requirement marker: `**REQUIRED BACKGROUND:** you must understand <skill-name>`. Never a bare path (unclear whether it's required), never a force-load import (burns context before it's needed).
 *Why: the reader decides what to load and when. Your links are suggestions with a priority label, not a preload list.*
 
-**Next step:** Probe the drafted description with 3–5 fresh-context trigger tests (`references/testing_method.md`) before finalizing the body.
+**Next step:** Probe the drafted description (positive + negative neighbor queries) (`references/testing_method.md`) before finalizing the body.

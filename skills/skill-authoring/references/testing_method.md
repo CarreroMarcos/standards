@@ -2,14 +2,18 @@
 
 Detail for the Verify and Harden steps. Skill creation is TDD applied to process documentation. Adapted from superpowers' `writing-skills`.
 
-## The Iron Law
+## Tiered evidence bar
 
-```
-NO SKILL WITHOUT A FAILING TEST FIRST
-```
+Match evidence to kind; a universal RED-first law was retired — every real ship violated it, and a bar every ship violates trains silent non-compliance instead of catching gaps.
 
-New skills AND behavioral/trigger edits. Write the skill before testing? Delete it. Start over. Behavioral edit without testing? Same violation. Delete means delete.
-- **Exempt only when** the diff changes spelling inside one existing prose word or corrects one path string to an existing path — exactly one word or one path string changes, no other characters, and no line-count change; no frontmatter, identifier, command, or number changes. Any diff containing a non-exempt change voids the exemption for the whole diff; test-first applies.
+| Kind | Evidence |
+|---|---|
+| Discipline | RED-GREEN pressure scenario; rationalizations verbatim; delete-and-restart loophole-closing stays absolute |
+| Workflow | Dry-run/eval report before or after ship; deviations named |
+| Reference | Trigger probe only |
+
+*Why any bar: SkillsBench (arXiv:2602.12670) — self-generated skills no benefit on average, curated +16.2pp. The evidence is the curation.*
+- **Exempt only when** the diff changes spelling inside one existing prose word or corrects one path string to an existing path — exactly one word or one path string, no other characters, no line-count change; no frontmatter, identifier, command, or number changes. Any non-exempt change voids the exemption for the whole diff.
 
 | TDD concept | Skill equivalent |
 |---|---|
@@ -18,8 +22,7 @@ New skills AND behavioral/trigger edits. Write the skill before testing? Delete 
 | GREEN (passes) | Agent complies with the skill present |
 | REFACTOR | New rationalization found → add explicit counter → re-verify |
 
-*Core principle: "If you didn't watch an agent fail without the skill, you don't know if the skill teaches the right thing."*
-*Why the Iron Law: your draft reveals what YOU think needs preventing. The baseline reveals what ACTUALLY needs preventing. They're never the same on the first try.*
+Test on the weakest model tier the skill will run on.
 
 ## Micro-test wording first
 
@@ -35,14 +38,9 @@ Micro-tests verify wording. They don't replace pressure scenarios for discipline
 
 ## Trigger probes (test discovery)
 
-The description is untested until an agent reaches for the skill on its own.
+Default probe: skill-search positive queries (expect this skill first/near-first) **plus negative neighbor queries** (expect the neighbor to win). Record rankings; fix interference in the description, not the body. Fresh-context agent probe (descriptions only, 3–5 should/shouldn't tasks) is the escalation for collisions or ambiguity.
 
-1. Collect 3–5 realistic task descriptions: some that SHOULD trigger this skill, some nearby ones that should NOT.
-2. Present each to a fresh-context agent alongside 2–3 other skill descriptions (descriptions only, no body text).
-3. Record which skill it reaches for — or none.
-
-Pass: loads this skill on should-trigger tasks, doesn't on shouldn't-trigger ones. Fail → fix the description (keywords, triggers), not the body. → `discovery_guide.md`
-*Why: the body gets tested constantly and the description never — yet discovery is the first gate. A skill nobody loads doesn't exist.*
+*Why negative queries: positive-only probes miss interference — a query can surface a neighbor skill first, a failure no positive query shows. Why probe at all: the body gets tested constantly and the description never — yet discovery is the first gate.*
 
 ## Pressure scenarios (discipline-enforcing skills)
 
