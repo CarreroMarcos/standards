@@ -4,6 +4,10 @@ Read the scope once per class. A class you don't read is a class you
 report as "not examined" — only classes you actually read can be
 declared clean. Say which in the report.
 
+Examples are Python-flavored; the classes are language-agnostic —
+translate the idiom, hunt the same shape in whatever language the scope
+is written in.
+
 ## Boundaries
 Off-by-one in loops, slices, and ranges. Empty input, single element,
 maximum size. Integer division and rounding at the edges. Fencepost in
@@ -23,6 +27,14 @@ behavior: works if called in one order, breaks in another.
 ## Concurrency
 Unprotected shared mutable state across threads/tasks. Check-then-act
 races. Deadlock from lock ordering. Assumptions about scheduling order.
+
+## Cancellation & timeouts
+Cancellation converted into a timeout — or swallowed — by code that
+didn't cause it: a caller who cancels must see cancellation, not
+`TimeoutError`. Timeout scope wider or narrower than the operation it
+guards. Retry backoff that never saturates (unbounded delay growth) or
+has no jitter (synchronized retry storms). Cleanup skipped when
+cancellation lands mid-operation.
 
 ## Resources
 Unclosed files, connections, or handles on any path. Unbounded growth:

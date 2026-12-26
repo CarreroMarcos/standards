@@ -1,11 +1,11 @@
 ---
 name: reflect
-description: Use when a session, runbook run, or long loop ends — and its lesson must be captured before the next session pays for the same failure again.
+description: Use when a session, runbook run, or long loop ends and its lesson must be captured. Not for a repeated failure class needing a structural fix — that is `correct`; reflect captures the lesson, correct prevents the recurrence.
 ---
 
 ## When to use
 
-When the work is over and the lesson is still warm: a mistake repeated, a pattern that worked and deserves repeating on purpose, or a surprise that overturned an assumption. Skip it for trivial or off-topic work — one-offs are not learnings.
+When the lesson is still warm: a pattern worth repeating on purpose, or a surprise that overturned an assumption. Skip trivial or off-topic work.
 
 ## Procedure
 

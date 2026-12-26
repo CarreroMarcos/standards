@@ -10,7 +10,7 @@ Length budgets live in the `followable-docs` skill's architecture reference; bud
 |---|---|---|---|---|
 | `README.md` | Engineers | 30-second front door: what it is, why, quickstart, topology link, links to `docs/` | Short & scannable | SSoT for project identity & engineer quickstart |
 | `AGENTS.md` | AI coding agents (all tools) | Always-loaded exact build/test/lint commands, inline critical guardrails, quirks, doc pointers | `followable-docs` budget | Universal SSoT for repo-wide agent execution rules |
-| `CLAUDE.md` | Claude Code *(optional)* | Omit by default (native `AGENTS.md` fallback); if Claude-only overrides exist, import `@AGENTS.md` + delta | Thin wrapper | Adapter pointing to `AGENTS.md` (never a copy) |
+| `CLAUDE.md` | Claude Code *(optional)* | Omit by default, or import `@AGENTS.md` + Claude-only delta (dated claim below) | Thin wrapper | Adapter pointing to `AGENTS.md` (never a copy) |
 | `<pkg>/AGENTS.md` | AI agents (monorepos) | Package/service-specific commands, local stack quirks, subtree deltas | `followable-docs` budget | Local SSoT delta for subtree (never repeats root) |
 | `ARCHITECTURE.md` | Humans + Agents (on-demand) | System topology, component boundaries, data flow (Mermaid), ADR summary — no volatile file-by-file map | Concise, high-level | SSoT for system design & invariants |
 | `CONTRIBUTING.md` | Engineers + Agents (on-demand) | Branching, PR/MR review workflow, preflight checks, governance | Concise | SSoT for contribution & review process |
@@ -22,7 +22,11 @@ Length budgets live in the `followable-docs` skill's architecture reference; bud
 | `docs/runbooks/` | Humans + Ops agents | Step-by-step deploy, failover, incident, and recovery checklists | Actionable checklists | SSoT for operational procedures |
 | `docs/plans/` | Humans + Agents | Active multi-step rollout/migration plans; archive when done | Active only | Temporary execution plans |
 | `.agents/skills/<name>/SKILL.md` | AI coding agents | Reusable multi-step procedures loaded on demand via YAML frontmatter | `followable-docs` budget + `references/` | SSoT for conditional task workflows |
-| `llms.txt` *(docs site root)* | External AI crawlers/chatbots | Curated 10–50 link map of public `.md` docs at `https://site/llms.txt` | Concise index | External web-doc index (not a repo `AGENTS.md` substitute) |
+| `llms.txt` *(docs site root)* | External AI crawlers/chatbots | Curated link map of public `.md` docs at `https://site/llms.txt` (dated claim below) | Concise index | External web-doc index (not a repo `AGENTS.md` substitute) |
+
+**Dated claims (verified 2026-12-26; re-verify before relying — both surfaces move fast):**
+- **`CLAUDE.md` fallback:** Claude Code ≥ v2.1.277 (2026-09-18) reads `AGENTS.md` natively only when no `CLAUDE.md`/`CLAUDE.local.md` exists at or above the working directory; if both exist, `CLAUDE.md` wins and `AGENTS.md` is skipped unless imported via `@AGENTS.md` or the Project-instructions setting is changed. Older versions never read `AGENTS.md` — the `@AGENTS.md` import is the version-proof route.
+- **`llms.txt`:** a community proposal (llmstxt.org, 2024; v2.1 as of Nov 2026), not a ratified standard — no crawler is obliged to fetch it. Treat it as a curated site-root (or subpath) link index for agents pointed at it, never as guaranteed discovery or an `AGENTS.md` substitute.
 
 ## Hybrid SSoT between human docs and agent docs
 
@@ -40,7 +44,7 @@ Length budgets live in the `followable-docs` skill's architecture reference; bud
 | Root control files | `UPPERCASE.md` | `README.md`, `AGENTS.md`, `SECURITY.md` |
 | Topic guides & runbooks | Lowercase `kebab-case.md` (verb or symptom-first for runbooks) | `docs/rate-limiting.md`, `docs/runbooks/troubleshooting-5xx.md` |
 | ADRs | Zero-padded 4-digit prefix + `kebab-slug.md` (immutable; supersede, never overwrite) | `docs/adr/0014-token-bucket-limits.md` |
-| Design docs / plans | `YYYY-MM-topic-slug.md` or `RFC-NNN-slug.md` | `docs/design/2026-06-redis-cache.md` |
+| Design docs / plans | `YYYY-MM-DD-slug.md` or `RFC-NNN-slug.md` | `docs/design/2026-06-15-redis-cache.md` |
 | Optional frontmatter | `title`, `description`, `tags`, `last_updated` for fast header-only filtering | — |
 
 **Anti-patterns to eliminate:**

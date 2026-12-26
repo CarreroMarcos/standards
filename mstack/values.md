@@ -144,6 +144,12 @@ Unit: minutes
 Why: First code plus a first red test must exist soon after dispatch on a pinned, fixture-testable, reversible prototype. No code by the deadline means process has replaced progress; interrupt and build directly.
 Used-in: hub.md, runbooks/deep-work.md
 
+### how.explorers
+Value: 2-4
+Unit: parallel explorers
+Why: A subsystem question splits into distinct angles; fewer than 2 is a single read, more than 4 overlaps angles and teaches nothing twice.
+Used-in: skills/how/SKILL.md
+
 ## Allowlist
 
 Structural literals that are not magic numbers. The lint ignores these;
@@ -158,3 +164,4 @@ each carries its reason so the list stays honest.
 - "3–5" trigger-shaped prompts — skill-authoring-run's probe count; prose-governed.
 - "128 bits" — deep-work resume-token entropy floor; prose-governed.
 - "top 3–5" — verify-app's starting feature count; prose-governed.
+- "10 minutes" — hunt-bugs default per-class time-box, stated in the skill (both copies); prose-governed.
