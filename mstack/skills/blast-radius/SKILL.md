@@ -5,17 +5,16 @@ description: Use when "blast radius of X" or "what could this break" needs a rea
 
 ## When to use
 
-A small-looking diff that doesn't smell right, or a change whose breakage would land elsewhere. `how` reads the behavior,
-`why` digs up the reasoning; this hunts the damage grep can't see —
-listing callers is not the job.
+A small-looking diff that doesn't smell right, or a change whose breakage lands elsewhere. `how` reads behavior,
+`why` digs up reasoning; this hunts damage grep can't see—listing
+callers isn't the job.
 
 ## Procedure
 
-1. **Read the change.** What the diff added, altered, and removed,
-   and the behavior that differs now — including the part the diff
-   never states.
+1. **Read the change.** What the diff added/altered/removed, and
+   behavior differing now—including what the diff never states.
 2. **Find the ONE fact it's safe because of.** Risky-looking changes
-   are usually safe because of one invariant: if it holds, the risky
+   are usually safe via one invariant: if it holds, risky
    cases clear together. Put the hours into that fact, not into a pile
    of hypotheticals. **If no such fact exists, say so — that IS the
    finding.**

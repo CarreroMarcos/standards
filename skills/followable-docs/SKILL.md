@@ -5,19 +5,19 @@ description: "Use when writing, auditing, or optimizing agent-facing docs (AGENT
 
 # Followable Docs
 
-**Core principle:** Frontier agents obey lean contracts — not bloated manuals or shouting. Every line earns tokens by changing behavior.
+**Core principle:** Frontier agents obey lean contracts, not bloated manuals/shouting. Every line earns tokens by changing behavior.
 
 ## Workflow
 
 ### 1. Audit length and architecture
 
-**Enforce budgets** (`wc -l`/`wc -w`): root **≤ 150 lines**, nested **≤ 100**, `SKILL.md` **≤ 500 words**, references **≤ 800 lines** (`references/architecture.md`).
-*Why: adherence drops past ~150 rules (IFScale); bloat cuts success and raises cost (ETH Zurich 2026).*
+**Enforce budgets** (`wc -l`/`wc -w`): root **≤150 lines**, nested **≤100**, `SKILL.md` **≤500 words**, references **≤800 lines** (`references/architecture.md`).
+*Why: adherence drops past ~150 rules (IFScale); bloat cuts success, raises cost (ETH Zurich 2026).*
 
-**Run the Delete Test.** Cut lines with control-run/correction-history evidence agents obey unaided, or inferable from code; no evidence → candidate, not cut. Move lint, format, secret checks to CI/tools.
+**Run the Delete Test.** Cut lines with control-run/correction-history evidence agents obey unaided, or inferable from code; no evidence → candidate, not cut. Move lint/format/secret checks to CI/tools.
 *Why: tools enforce mechanics without attention tax.*
 
-**Use Hybrid SSoT & scoping.** One canonical file per topic; thin-pointer `CLAUDE.md` (`@AGENTS.md`). Inline 1-line safety guardrails (survive `/compact`); move domain rules to `.claude/rules/` or conditional pointers; nested `AGENTS.md` = deltas only (`references/architecture.md`).
+**Use Hybrid SSoT & scoping.** One canonical file per topic; thin-pointer `CLAUDE.md` (`@AGENTS.md`). Inline 1-line safety guardrails (survive `/compact`); move domain rules to `.claude/rules/`/conditional pointers; nested `AGENTS.md`=deltas only (`references/architecture.md`).
 
 ### 2. Diagnose failure modes
 
@@ -25,9 +25,9 @@ Classify each broken rule before editing:
 - **Discipline** (skips under pressure) → prohibition + rationalization table + red flags.
 - **Shape** (wrong form) → positive recipe (ordered).
 - **Omission** (drops part) → template slot.
-- **Overtriggering** (loops) → strip `CRITICAL`/ALL-CAPS; calm imperatives + *why*.
+- **Overtriggering** (loops) → strip `CRITICAL`/ALL-CAPS; calm imperatives+*why*.
 - **Conditional** → own rule on observable predicate.
-- **Should not exist** (inferable/lint-enforced) → delete (T19). Discipline bans don't backfire (0/2,100, Nov 2026); shaping prohibitions do — scope in T1.
+- **Should not exist** (inferable/lint-enforced) → delete (T19). Discipline bans don't backfire (0/2,100, Nov 2026); shaping prohibitions do; scope in T1.
 
 ```markdown
 # ❌ Shouting / negative shaping

@@ -39,7 +39,7 @@ diff, update-from-code, drift-versus-bug): `references/maintenance.md`.
 
 ## Output
 
-- **Property and harm** — one sentence each.
+- **Property/harm** — one sentence each.
 - **Mechanism** — what runs the check, why it fits the question, and its bounds and assumptions.
 - **Verdict** — holds/broken; in-sync/updated/bug/blocked; evidence + commits read; counterexample as steps with introducing commit; broken-variant run named; drift-vs-bug stated outright.
 - **Record** — where the check and its coverage/sync record live in the target repo, and the one command that reruns it.

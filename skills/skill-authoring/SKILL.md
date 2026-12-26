@@ -5,21 +5,21 @@ description: "Use when creating or editing a workspace skill — or when a skill
 
 # Skill Authoring
 
-**Core principle:** An untested skill is a rumor. Ship smallest core that loads cheaply, passes its evidence bar.
+**Core principle:** An untested skill is a rumor. Ship smallest core: loads cheaply, passes its evidence bar.
 
 ## Workflow
 
 ### 1. Scope: one skill, one job
 
-**Assign one job per skill** — split unrelated jobs. Name by capability, not mechanism (`skill-authoring`, not `skill-stuff`). Naming: `references/authoring_guide.md`; discovery: `references/discovery_guide.md`.
-*Why: vague or multi-job names dilute triggers.*
+**Assign one job per skill**; split unrelated jobs. Name by capability, not mechanism (`skill-authoring`, not `skill-stuff`). Naming: `references/authoring_guide.md`; discovery: `references/discovery_guide.md`.
+*Why: vague/multi-job names dilute triggers.*
 
 ### 2. Draft: the smallest core that teaches
 
-**Use your kind's template** (`references/authoring_guide.md`). Budget by load frequency (`wc -w`): always-loaded **<150**, frequent **<200**, other (incl. this SKILL.md) **<500**; overage splits to `references/` first, remainder needs named justification or blocks ship (SkillsBench compact +18.9pp vs comprehensive +5.7pp, arXiv:2602.12670); move detail to `references/`, outputs to `assets/`, protocol/parsing to `bin/`. Link references by name; never force-load.
-*Why: extra tokens compete with task.*
+**Use your kind's template** (`references/authoring_guide.md`). Budget by load frequency (`wc -w`): always-loaded **<150**, frequent **<200**, other **<500**; overage splits to `references/` first, remainder needs named justification or blocks ship (SkillsBench compact +18.9pp vs comprehensive +5.7pp, arXiv:2602.12670); move detail/outputs/protocol-parsing to `references/`/`assets/`/`bin/` respectively. Link references by name; never force-load.
+*Why: extra tokens compete.*
 
-**Write trigger descriptions** (symptoms + capability-as-outcome). Never summarize steps.
+**Write trigger descriptions** (symptoms+capability-as-outcome). Never summarize steps.
 
 ```yaml
 description: "Use when executing plans - dispatches subagents, code review between tasks" # ❌

@@ -5,12 +5,12 @@ description: Use when a session, runbook run, or long loop ends and its lesson m
 
 ## When to use
 
-When the lesson is still warm: a pattern worth repeating on purpose, or a surprise that overturned an assumption. Skip trivial or off-topic work.
+When the lesson is still warm: a pattern worth repeating deliberately, or a surprise overturning an assumption. Skip trivial/off-topic work.
 
 ## Procedure
 
 1. **Mine the session through three lenses.** Read the transcript; where the transcript is unreachable, work from a tight digest instead. One pass per lens — parallel where the harness supports subagents, sequential where it doesn't:
-   - **What worked** — patterns worth repeating on purpose, not luck.
+   - **What worked** — patterns worth repeating deliberately, not luck.
    - **What failed** — mistakes, rework, and wasted rounds, with the evidence attached.
    - **What surprised** — wrong predictions, and what the evidence actually said.
    **One-offs are not learnings**: a single anecdote with no recurring shape is noise, not a lesson.

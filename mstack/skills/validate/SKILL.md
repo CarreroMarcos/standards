@@ -5,7 +5,7 @@ description: Use when a change needs proving before it ships — a new prompt, a
 
 ## When to use
 
-Reach for `validate` when the claim is "this works better" and the
+Reach for `validate` when the claim is "this works better" and
 evidence so far is one person's read of one run. This is the
 blinded-eval step of `mstack/references/eval-protocol.md` Stage 1.
 
@@ -40,7 +40,7 @@ blinded-eval step of `mstack/references/eval-protocol.md` Stage 1.
    the candidate's self-report.
 6. **Synthesize.** Read every output end to end. Where the judge's
    verdict and your read disagree, the rubric is ambiguous or the
-   judge is biased — fix the rubric, not the scores. **No completion
+   judge is biased; fix the rubric, not scores. **No completion
    claim without this evidence** (`prove-completion`).
 
 ### Standing-corpus ablation
