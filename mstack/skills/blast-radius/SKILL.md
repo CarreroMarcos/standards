@@ -1,12 +1,12 @@
 ---
 name: blast-radius
-description: Use when "blast radius of X" or "what could this break" needs a real answer — hunt what a change breaks beyond the diff, then prove the single fact it is safe because of by running code, not by writing it up. Not for hunting latent bugs — hunt-bugs.
+description: Use when "blast radius of X" or "what could this break" needs a real answer — trace what a change breaks beyond the diff, then prove the single fact it is safe because of by running code, not by writing it up. Not for latent bugs with no symptom — hunt-bugs.
 ---
 
 ## When to use
 
-A small-looking diff that doesn't smell right, or a change whose breakage lands elsewhere. `how` reads behavior,
-`why` digs up reasoning; this hunts damage grep can't see—listing
+A small-looking diff that smells wrong, or breakage landing elsewhere. `how` reads behavior,
+`why` digs up reasoning; this traces damage grep can't see—listing
 callers isn't the job.
 
 ## Procedure

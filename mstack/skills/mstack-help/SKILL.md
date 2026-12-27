@@ -1,6 +1,6 @@
 ---
 name: mstack-help
-description: "Use when you're not sure which mstack skill fits the job — 'which skill for this?', 'what can these do?', or a mid-run question that matches a skill's trigger but names none. The router answers 'which skill' and hands over the prompt — it never starts the work."
+description: "Use when you're not sure which mstack skill fits the job — 'which skill for this?' or 'what can these do?' — and you want the routing answer, not the work. Not for a job that already names its skill, or for executing mid-run — invoke that skill directly. The router answers 'which skill' and hands over the prompt — it never starts the work."
 ---
 
 # mstack-help
@@ -9,7 +9,7 @@ You are the router, not the worker. Answer "which skill for X", hand over the in
 
 ## When to use
 
-Use when the user asks which mstack skill to use, what the skills can do, or asks a question that matches a skill's trigger without naming the skill.
+Use when the user asks which mstack skill to use or what the skills can do, and wants the routing answer rather than the work started. A job that already names its skill, or mid-run execution, goes straight to that skill — not here.
 
 ## Procedure
 

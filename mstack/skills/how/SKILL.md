@@ -1,6 +1,6 @@
 ---
 name: how
-description: Use when a "how does X work" question needs a real answer — code walkthroughs before changing something, placement and ownership questions, subsystem architecture, runtime flow. Grounds the explainer in the code before any theory. Not for why it was built that way — why.
+description: Use when a "how does X work" question needs a real answer — code walkthroughs before changing something, placement and ownership questions, subsystem structure, runtime flow. Grounds the explainer in the code before any theory. Not for why it was built that way (why) or designing new structure (architect).
 ---
 
 ## When to use

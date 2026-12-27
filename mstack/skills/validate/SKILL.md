@@ -1,12 +1,12 @@
 ---
 name: validate
-description: Use when a change needs proving before it ships — a new prompt, a rewritten runbook step, a skill draft — or standing prose must re-justify itself by ablation, and impression-based judgment would lie to you. Not for deciding what evidence to gather — that is verification-planning.
+description: Use when a change needs proving before it ships — a new prompt, a rewritten runbook step, a skill draft — or standing prose must re-justify itself by ablation, and impression-based judgment would lie to you. Not for deciding what evidence to gather (verification-planning) or authoring/fixing a skill (skill-authoring).
 ---
 
 ## When to use
 
-Reach for `validate` when the claim is "this works better" and
-evidence so far is one person's read of one run. This is the
+Reach for `validate` when the claim is "this works better" on
+evidence of one person's read of one run. This is the
 blinded-eval step of `mstack/references/eval-protocol.md` Stage 1.
 
 ## Procedure
