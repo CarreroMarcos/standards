@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Use when non-trivial work needs a shape before code — sketching types, signatures, and module boundaries, comparing structurally distinct candidates, design ideation and brainstorming — and recording why one won. Not for stress-testing a settled design (interrogate) or explaining existing code (how).
+description: Use when non-trivial work needs a shape before code — sketching types, signatures, and module boundaries, comparing structurally distinct candidates, design ideation and brainstorming — and recording why one won. Not for stress-testing a settled design (interrogate), explaining existing code (how), or digging up why existing code is shaped as it is (why).
 ---
 
 ## When to use

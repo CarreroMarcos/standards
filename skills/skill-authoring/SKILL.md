@@ -1,6 +1,6 @@
 ---
 name: "skill-authoring"
-description: "Use when creating or editing a workspace skill — or when a skill isn't triggering, SKILL.md is bloated past 500 words, or you're tempted to ship an untested edit. Not for hardening prose in existing docs — followable-docs."
+description: "Use when creating or editing a workspace skill — or when a skill isn't triggering, SKILL.md is bloated past 500 words, or you're tempted to ship an untested edit. Not for hardening prose in existing docs (followable-docs) or blinded-eval proving a draft works (validate)."
 ---
 
 # Skill Authoring
@@ -11,12 +11,12 @@ description: "Use when creating or editing a workspace skill — or when a skill
 
 ### 1. Scope: one skill, one job
 
-**Assign one job per skill**; split unrelated jobs. Name by capability, not mechanism (`skill-authoring`, not `skill-stuff`). Naming: `references/authoring_guide.md`; discovery: `references/discovery_guide.md`.
+**One job per skill**; split unrelated jobs. Name by capability, not mechanism. Naming: `references/authoring_guide.md`; discovery: `references/discovery_guide.md`.
 *Why: vague/multi-job names dilute triggers.*
 
 ### 2. Draft: the smallest core that teaches
 
-**Use your kind's template** (`references/authoring_guide.md`). Budget by load frequency (`wc -w`): always-loaded **<150**, frequent **<200**, other **<500**; overage splits to `references/` first, remainder needs named justification or blocks ship (SkillsBench compact +18.9pp vs comprehensive +5.7pp, arXiv:2602.12670); move detail/outputs/protocol-parsing to `references/`/`assets/`/`bin/` respectively. Link references by name; never force-load.
+**Use your kind's template** (`references/authoring_guide.md`). Budget by load frequency (`wc -w`): always-loaded **<150**, frequent **<200**, other **<500**; overage splits to `references/` first; remainder needs justification or blocks ship (SkillsBench compact +18.9pp vs comprehensive +5.7pp, arXiv:2602.12670); move detail/outputs/protocol-parsing to `references/`/`assets/`/`bin/` respectively. Link references by name; never force-load.
 *Why: extra tokens compete.*
 
 **Write trigger descriptions** (symptoms+capability-as-outcome). Never summarize steps.

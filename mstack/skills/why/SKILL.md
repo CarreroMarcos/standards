@@ -1,6 +1,6 @@
 ---
 name: why
-description: Use when "why does X work this way" needs evidence, not a guess — design rationale, regressions, postmortems, data-backed thresholds. Investigates the forces behind a shape and converts them into constraints before anyone changes it. Not for how it works (how) or adversarial review (interrogate).
+description: Use when "why does X work this way" needs evidence, not a guess — design rationale, regressions, postmortems, data-backed thresholds. Investigates the forces behind a shape and converts them into constraints before anyone changes it. Not for how it works (how), adversarial review (interrogate), or shaping new work before code (architect).
 ---
 
 ## When to use

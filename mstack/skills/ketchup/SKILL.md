@@ -1,6 +1,6 @@
 ---
 name: ketchup
-description: Use when the user returns after time away, asks "where do things stand" or "what needs me", or several runs have parked waiting calls — and every call must be decidable from the reply alone. Not for starting the parked work itself.
+description: Use when the user returns after time away, asks "where do things stand" or "what needs me", or several runs have parked waiting calls — and every call must be decidable from the reply alone. Not for starting the parked work itself, or building a run's reviewable trail — show-work.
 ---
 
 ## When to use
