@@ -1,9 +1,9 @@
 ---
 title: Architecture
-version: "1.11"
+version: "1.12"
 scope: "Architecture and resilience: critical flows, state semantics, isolation, contracts, degradation"
 consult_when: "When designing a system or choosing architecture — 'we need microservices', 'just add a retry', 'which database' — or anytime the diagram is getting drawn before the failure modes."
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-28
 ---
 
 # Architecture
@@ -132,6 +132,25 @@ Concurrency is a named semantic above; these are the rules that make it concrete
 **Derived artifacts carry their source state, or refuse to serve.** An index, cache, or materialized copy records a content hash of its source manifest and config (not mtime — defeatable); a privacy- or access-bearing read that cannot match that hash refuses, other reads may flag stale — none answers as if current. A failed rebuild leaves no servable artifact: delete or quarantine the old copy rather than serving pre-failure state under a new config.
 - Why: a stale derived copy fails silently in the direction of the old state — excluded content stays findable, deleted content stays verified.
 - Boundary: a derived copy whose staleness is declared acceptable under the freshness contract above — declared by the spec/contract owner, never the builder — is exempt only with that bound and its authorizing source recorded in the artifact itself — an unrecorded declaration is self-classified escape.
+
+### 4.2. Caching & invalidation
+
+A shipped persistent cache is a feature with a correctness surface, not a performance hint. These rules assume the cache survives the process (disk pack, shared store); a per-request memo answers to CODE-QUALITY.md §10 instead.
+
+**The warm run is a no-op, and the suite proves it.** Re-run the cache-covered cases with the persistent cache on and fail on an unexpected invalidation or write on the second or third run — an entry rebuilt instead of restored is work redone on every incremental run, a defect to root-cause, never noise to silence by excluding the case from the cache suite. Diagnosis order: unregistered serializer, unserializable value reachable from the entry, restore throwing, then silence — which means the identifier isn't stable between runs or the entry reports it needs rebuilding.
+- Why: a cache that quietly misses is indistinguishable from no cache in every test that only checks output; only a warm-rerun assertion sees the miss.
+- Bad: the cache suite starts failing on a new case, so the case is filtered out of the cache suite and ships. Good: the failure names the identifier, the cause is fixed, and the case passes cold and warm.
+- Boundary: cases whose subject is the invalidation itself declare the expected write (next rule); the no-op assertion binds everything else the cache claims to cover. (webpack/webpack `docs/caching.md:5,11,18`; `AGENTS.md:338,341` @ `844dacf`)
+
+**Serializer registration follows reachability from the cached root.** Every type reachable from the serialized graph — values, dependencies, diagnostics attached to a cached entry — registers its serializer in the same change that makes it reachable; a diagnostic created after the graph is sealed and never entering the pack registers nothing. Forgetting is silent apart from the invalidation signal above, so cover a new reachable type in the warm-rerun suite.
+- Why: the obligation is a property of the graph, not the class — the same error type owes registration when attached to a cached module and owes nothing when reported after seal, and no type checker sees the difference.
+- Bad: a new warning class attached to cached entries ships unregistered; builds stay correct and silently redo work forever. Good: reachability checked at creation, registration and a warm-rerun case land together.
+- Boundary: a cache that serializes only plain data (JSON values, no typed graph) has no registry to complete — the rule fires where restore reconstructs typed objects. (webpack/webpack `docs/caching.md:13,26`; `AGENTS.md:131,339` @ `844dacf`)
+
+**An expected invalidation is justified in place, or it isn't expected.** Where a case or entry is allowed to invalidate by design, the allowance sits next to it with why it isn't a bug — "it is noise here" is not a reason. The standing example needing no justification: an entry carrying an error that is retried every run invalidates by design, because the error, not a result, is what would be cached.
+- Why: an unjustified allowance is indistinguishable from the defect the warm-rerun suite exists to catch, and each one teaches the next author that invalidation failures are ignorable.
+- Bad: expected-write patterns accumulate in test config with no reasons; a real regression hides inside the list. Good: each allowance names its mechanism, and the list stays short enough to audit.
+- Boundary: deliberate negative caching (a recorded "not found" with a TTL) is a freshness-contract decision under §4.1, declared with its bound — not an expected invalidation. (webpack/webpack `docs/caching.md:22`; `AGENTS.md:342` @ `844dacf`)
 
 ## 5. Data-Access Discipline
 
