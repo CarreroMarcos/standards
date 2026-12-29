@@ -415,6 +415,14 @@ expect_output "declared-delta parity names extra file" "file sets differ" bash "
 expect 2 "declared-delta parity usage error exit 2" bash "$DP" arg1 arg2
 expect 1 "declared-delta parity body disposition line not masked" bash "$DP" "$FX/check-declared-delta-parity/reworded-delta"
 expect 2 "declared-delta parity missing skill tree exit 2" bash "$DP" "$FX/check-declared-delta-parity/missing-tree"
+expect 1 "declared-delta parity write-handoff seams not masked in hunt-bugs" bash "$DP" "$FX/check-declared-delta-parity/seam-isolation"
+expect 0 "declared-delta parity reworded seam/header tolerated" bash "$DP" "$FX/check-declared-delta-parity/reworded-seam"
+expect 1 "declared-delta parity write-handoff body drift detected" bash "$DP" "$FX/check-declared-delta-parity/write-handoff-drift"
+expect 0 "declared-delta parity write-handoff reference prefix normalized" bash "$DP" "$FX/check-declared-delta-parity/reference-path"
+expect 1 "declared-delta parity body seam line past header not masked" bash "$DP" "$FX/check-declared-delta-parity/write-handoff-body-seam"
+# handoff.note-words SSOT vs canonical skill literal: a values edit must not
+# leave skills/write-handoff's hard-coded budget silently stale.
+expect 0 "handoff note-words value matches canonical skill literal" bash -c 'v=$(awk "/^### handoff.note-words/{f=1} f && /^Value:/{print \$2; exit}" "$1"); grep -q "Stay inside $v words" "$2"' _ "$VM" "$dir/../../skills/write-handoff/SKILL.md"
 
 # AGENTS twin parity: root AGENTS.md / AGENTS-PUBLIC.md must not drift.
 AP="$dir/check-agents-parity.sh"

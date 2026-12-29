@@ -36,6 +36,7 @@ Use when the user asks which mstack skill to use or what the skills can do, and 
    | "what could this break" — the damage beyond the diff | `blast-radius` |
    | "what did this session teach" — the lesson before the next run | `reflect` |
    | "where do things stand / what needs me" — backlog of waiting calls after time away | `ketchup` |
+   | "hand this to a fresh session" — session ends mid-task, history must cross; or a handoff note to consume and delete | `write-handoff` |
    | "write the test first" — a bug or behavior with a cheap local test path | `tdd` |
    | "how will we verify this" — a non-trivial change needing its evidence path designed before work starts | `verification-planning` |
    | "prove no ordering breaks it" — races, retries, duplicate delivery, stale writes tests can't reach | `formal-verification` |

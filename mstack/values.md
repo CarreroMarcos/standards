@@ -150,6 +150,12 @@ Unit: parallel explorers
 Why: A subsystem question splits into distinct angles; fewer than 2 is a single read, more than 4 overlaps angles and teaches nothing twice.
 Used-in: skills/how/SKILL.md
 
+### handoff.note-words
+Value: 600
+Unit: words
+Why: A delete-once handoff note is a screenful bridge, not a plan — practitioner caps run ~300 tokens to under a page, with 1,000-2,000 tokens as the dense-history ceiling. 600 words sits between: enough for decisions/dead ends/verification, small enough that bloat cannot degrade the fresh session. Over budget means living plan document.
+Used-in: skills/write-handoff/SKILL.md
+
 ## Allowlist
 
 Structural literals that are not magic numbers. The lint ignores these;
