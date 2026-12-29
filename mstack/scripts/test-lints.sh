@@ -415,6 +415,8 @@ expect_output "declared-delta parity names extra file" "file sets differ" bash "
 expect 2 "declared-delta parity usage error exit 2" bash "$DP" arg1 arg2
 expect 1 "declared-delta parity body disposition line not masked" bash "$DP" "$FX/check-declared-delta-parity/reworded-delta"
 expect 2 "declared-delta parity missing skill tree exit 2" bash "$DP" "$FX/check-declared-delta-parity/missing-tree"
+expect 1 "declared-delta parity write-handoff seams not masked in hunt-bugs" bash "$DP" "$FX/check-declared-delta-parity/seam-isolation"
+expect 0 "declared-delta parity reworded seam/header tolerated" bash "$DP" "$FX/check-declared-delta-parity/reworded-seam"
 
 # AGENTS twin parity: root AGENTS.md / AGENTS-PUBLIC.md must not drift.
 AP="$dir/check-agents-parity.sh"
