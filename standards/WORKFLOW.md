@@ -375,7 +375,7 @@ Pushing the tag is the release action — everything around it is choosing, gati
 3. Respond only: "Handoff ready at `handoff.md`. Start a new conversation."
 4. Do not continue
 
-Next session: read `handoff.md` first, then continue. Note shape, scoping, and delete-once-read protocol: the `write-handoff` skill (`mstack/skills/write-handoff/`) — the note is deleted after the fresh session restates goal/state/next step and salvages anything durable.
+Next session: read `handoff.md` first, then continue. Note shape, scoping, and delete-once-read protocol: the `write-handoff` skill (`skills/write-handoff/`) — the note is deleted after the fresh session restates goal/state/next step and salvages anything durable.
 
 Prefer a fresh session over a compacted one between interactive coding phases — context reset with a structured handoff beats compaction. For unattended long-running eval captures, the handoff unit is the evidence artifacts + resume command, and session persistence is expected. After any compaction, re-read the plan before writing code: plan drift sets in as context decays, and the plan is the anchor.
 
