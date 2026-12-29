@@ -9,9 +9,13 @@ mstack seam: runbook-owned runs park via `parked:`.
 
 ## Procedure
 5. **Stay inside `values.md#handoff.note-words` (600 words).**
-Filler body line 12.
-Filler body line 13.
-Filler body line 14.
-Filler body line 15.
-Filler body line 16.
+Shared filler 1.
+Shared filler 2.
+Shared filler 3.
+Shared filler 4.
+Shared filler 5.
+Shared filler 6.
+Shared filler 7.
+Shared filler 8.
+Shared filler 9.
 mstack seam: body line past the header region must not be masked.

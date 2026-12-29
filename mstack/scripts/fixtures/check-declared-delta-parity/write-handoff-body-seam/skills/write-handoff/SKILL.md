@@ -7,10 +7,12 @@ Canonical copy; the `mstack/skills/write-handoff/` copy is a declared self-conta
 
 ## Procedure
 5. **Stay inside 600 words.**
-Filler body line 10.
-Filler body line 11.
-Filler body line 12.
-Filler body line 13.
-Filler body line 14.
-Filler body line 15.
-Filler body line 16.
+Shared filler 1.
+Shared filler 2.
+Shared filler 3.
+Shared filler 4.
+Shared filler 5.
+Shared filler 6.
+Shared filler 7.
+Shared filler 8.
+Shared filler 9.
