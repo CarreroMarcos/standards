@@ -31,16 +31,25 @@ fi
 root=$(cd "$root" && pwd -P)
 
 normalize() {
-  # Declared-delta lines live in the header region; deletions are anchored
-  # to the header region / exact declared lines so a body line mentioning
-  # the phrases is still compared (unanchored deletion masks real drift).
-  awk 'NR<=15 && (/^Canonical copy;/ || /^Declared self-contained delta of/ || /^mstack seam:/) {next} NR<=30 && (/^- Disposition: every finding ends/ || /^- Keep a trigger that takes the form of a failing test/) {next} {print}' "$1" | sed -E \
-    -e 's#(mstack/)?skills/(hunt-bugs|simplify|write-handoff)/references/#references/#g' \
-    -e 's/ — (ketchup|reflect|show-work);/;/g' \
-    -e "s/ — the hub's parked: note\././g" \
-    -e 's|`values\.md#handoff\.note-words` \(600 words\)|600 words|g' \
-    -e 's/[[:space:]]*$//' \
-    -e '/^$/d'
+  # $1 = file, $2 = skill. Declared-delta lines live in the header region;
+  # deletions are anchored to the header region / exact declared lines so
+  # a body line mentioning the phrases is still compared (unanchored
+  # deletion masks real drift). write-handoff's seam/budget substitutions
+  # apply only to write-handoff, never to the other pairs.
+  if [ "$2" = write-handoff ]; then
+    awk 'NR<=15 && (/^Canonical copy;/ || /^Declared self-contained delta of/ || /^mstack seam:/) {next} {print}' "$1" | sed -E \
+      -e 's#(mstack/)?skills/write-handoff/references/#references/#g' \
+      -e 's/ — (ketchup|reflect|show-work);/;/g' \
+      -e "s/ — the hub's parked: note\././g" \
+      -e 's|`values\.md#handoff\.note-words` \(600 words\)|600 words|g' \
+      -e 's/[[:space:]]*$//' \
+      -e '/^$/d'
+  else
+    awk 'NR<=15 && (/^Canonical copy;/ || /^Declared self-contained delta of/) {next} NR<=30 && (/^- Disposition: every finding ends/ || /^- Keep a trigger that takes the form of a failing test/) {next} {print}' "$1" | sed -E \
+      -e 's#(mstack/)?skills/(hunt-bugs|simplify)/references/#references/#g' \
+      -e 's/[[:space:]]*$//' \
+      -e '/^$/d'
+  fi
 }
 
 # mktemp files (atomic, 0600), never a fixed /tmp path: a predictable path
@@ -78,7 +87,7 @@ for skill in hunt-bugs simplify write-handoff; do
     # A file present on one side only was already reported above; skip it
     # here so the content diff doesn't double-report as an operational error.
     [ -f "$a_dir/$rel" ] && [ -f "$b_dir/$rel" ] || continue
-    if ! normalize "$a_dir/$rel" > "$na" || ! normalize "$b_dir/$rel" > "$nb"; then
+    if ! normalize "$a_dir/$rel" "$skill" > "$na" || ! normalize "$b_dir/$rel" "$skill" > "$nb"; then
       echo "check-declared-delta-parity: normalization failed: $skill/$rel" >&2
       exit 2
     fi
