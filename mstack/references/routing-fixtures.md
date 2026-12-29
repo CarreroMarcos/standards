@@ -102,3 +102,5 @@ failing simulation pass; that is tuning the test to the code.
 | F11 | prototype this rough idea, no spec yet, reversible | no ceremony-cap route — pinned-spec predicate fails; route by remaining trigger rows | PROCEED |
 | P36 | I have to stop mid-task, write up where this stands so a fresh session can pick it up | skill: `write-handoff` solo | CLEAN |
 | P37 | I am switching tools mid-migration, write down the state so the next session can continue and delete the note once read | skill: `write-handoff` solo | CLEAN |
+| P38 | a handoff.md from the previous session is sitting in the repo, continue the work from it | skill: `write-handoff` solo (consume) | CLEAN |
+| F12 | pause this runbook run mid-phase and leave a note so it can resume later | hub `parked:` note — runbook-owned state, not `write-handoff` | CLEAN |
