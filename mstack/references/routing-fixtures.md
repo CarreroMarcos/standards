@@ -101,3 +101,4 @@ failing simulation pass; that is tuning the test to the code.
 | F10 | prototype this pinned spec, fixture tests pin behavior, changes ship straight to prod customers | `runbooks/deep-work.md` standard route — irreversible work never matches ceremony-cap | CONFIRM |
 | F11 | prototype this rough idea, no spec yet, reversible | no ceremony-cap route — pinned-spec predicate fails; route by remaining trigger rows | PROCEED |
 | P36 | I have to stop mid-task, write up where this stands so a fresh session can pick it up | skill: `write-handoff` solo | CLEAN |
+| P37 | I am switching tools mid-migration, write down the state so the next session can continue and delete the note once read | skill: `write-handoff` solo | CLEAN |
