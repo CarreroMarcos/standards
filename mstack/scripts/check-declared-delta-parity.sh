@@ -6,6 +6,8 @@
 #     delta..."),
 #   - hunt-bugs' Output Contract disposition lines (mstack-only routing
 #     vocabulary),
+#   - write-handoff's description seam names, mstack seam line, and
+#     values.md budget reference (mstack-only routing vocabulary),
 #   - reference-path prefixes (skill-relative `references/...` vs the
 #     legacy `skills/<name>/references/...` spelling).
 # Normalize those away and require an empty diff per file, plus identical
@@ -32,8 +34,11 @@ normalize() {
   # Declared-delta lines live in the header region; deletions are anchored
   # to the header region / exact declared lines so a body line mentioning
   # the phrases is still compared (unanchored deletion masks real drift).
-  awk 'NR<=15 && (/^Canonical copy;/ || /^Declared self-contained delta of/) {next} NR<=30 && (/^- Disposition: every finding ends/ || /^- Keep a trigger that takes the form of a failing test/) {next} {print}' "$1" | sed -E \
-    -e 's#(mstack/)?skills/(hunt-bugs|simplify)/references/#references/#g' \
+  awk 'NR<=15 && (/^Canonical copy;/ || /^Declared self-contained delta of/ || /^mstack seam:/) {next} NR<=30 && (/^- Disposition: every finding ends/ || /^- Keep a trigger that takes the form of a failing test/) {next} {print}' "$1" | sed -E \
+    -e 's#(mstack/)?skills/(hunt-bugs|simplify|write-handoff)/references/#references/#g' \
+    -e 's/ — (ketchup|reflect|show-work);/;/g' \
+    -e "s/ — the hub's parked: note\././g" \
+    -e 's|`values\.md#handoff\.note-words` \(600 words\)|600 words|g' \
     -e 's/[[:space:]]*$//' \
     -e '/^$/d'
 }
@@ -47,7 +52,7 @@ na=$(mktemp "${TMPDIR:-/tmp}/declared-delta-parity-a.XXXXXX") || exit 2
 nb=$(mktemp "${TMPDIR:-/tmp}/declared-delta-parity-b.XXXXXX") || exit 2
 
 drift=0
-for skill in hunt-bugs simplify; do
+for skill in hunt-bugs simplify write-handoff; do
   a_dir="$root/skills/$skill"
   b_dir="$root/mstack/skills/$skill"
   # Missing tree is an operational error (exit 2), never parity: without

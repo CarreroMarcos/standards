@@ -42,7 +42,7 @@ standing rules; open questions with owners.
 Out: transcript or play-by-play; anything the repo re-derives (code,
 diffs, plan contents — point instead); durable rules (they belong in
 standing files; a rule buried in a delete-once note is lost on read);
-lessons (that is `reflect`); secrets, tokens, credentials — name the
+lessons (capture separately; this note is state); secrets, tokens, credentials — name the
 variable only; other threads' state.
 
 Superseded decisions: mark superseded with what replaced them, or omit.
