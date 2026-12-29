@@ -419,6 +419,7 @@ expect 1 "declared-delta parity write-handoff seams not masked in hunt-bugs" bas
 expect 0 "declared-delta parity reworded seam/header tolerated" bash "$DP" "$FX/check-declared-delta-parity/reworded-seam"
 expect 1 "declared-delta parity write-handoff body drift detected" bash "$DP" "$FX/check-declared-delta-parity/write-handoff-drift"
 expect 0 "declared-delta parity write-handoff reference prefix normalized" bash "$DP" "$FX/check-declared-delta-parity/reference-path"
+expect 1 "declared-delta parity body seam line past header not masked" bash "$DP" "$FX/check-declared-delta-parity/write-handoff-body-seam"
 
 # AGENTS twin parity: root AGENTS.md / AGENTS-PUBLIC.md must not drift.
 AP="$dir/check-agents-parity.sh"
