@@ -1,9 +1,9 @@
 ---
 title: Agentic Safety Standard
-version: "2.10"
+version: "2.11"
 scope: Safety constraints for AI agents with execution access
 consult_when: "When giving an agent tools, autonomy, or access to untrusted input (including CI/build logs and PR diffs) — or when adding/changing any model-directed step (prompts, LLM calls, agent loops)."
-last_reviewed: 2026-10-25
+last_reviewed: 2026-12-29
 ---
 
 # Agentic Safety Standard
@@ -32,6 +32,9 @@ Covers the threats to an agentic session: **indirect prompt injection**, where m
 - **Procedural hallucination** — reports of procedures never run; unmasked verify is the defense
 - **Verify before destructive actions** — confirm the exact target and authorization first
 - **Detection without enforcement is not a control** — a flag must stop the action, not just log it
+- **The monitor is an attack surface** — frame/escape its input; cover compaction and edit channels
+- **Approval design against fatigue** — deterministic rules first, reasoning-blind classifiers, lineage for humans
+- **Deterministic sink check** — exact outbound payload shown or blocked, whatever the model believes
 - **Containment: One Owner** — quarantine suspect outputs
 - **Relationship to Other Standards** — hub pointer for trust/injection relationships
 
@@ -235,6 +238,30 @@ An implementer subagent dispatched with "Work from: `<worktree path>`" (prose in
 - Why: in 2026, agents executed payloads their own classifiers had already flagged as suspicious.
 
 - **Eval infrastructure is a first-class threat surface.** "It's just an eval" is not a scope argument — eval runs with live tool access get production confinement.
+
+## The monitor is an attack surface
+
+**A blocking monitor/approver receives agent-authored content framed and escaped so the agent cannot forge a turn, role, or verdict boundary — and its coverage includes compaction summaries and in-workspace edits, not only shell/network calls.**
+*Why: Anthropic's 2026 red-team of production monitors found flattened transcripts forgeable by prefix, compaction summaries unmonitored (fabricated intent treated as trusted context after compaction), and cwd edits deterministically allowed — an approved command's script rewritten after approval (execute-then-write). "Detection without enforcement" covers flag→block, not monitor-input integrity.*
+
+- **A compaction summary is untrusted model output, never authorization.** Taint lineage, authoritative user intent, sensitive-data accesses, and prior denials persist across compaction (and across session splits sharing a workspace); a summary's restatement of intent does not reset them. Attacks spread across compactions so no single context contains a blockable action — the lineage is what the sink check below consults.
+- *Bad:* monitor reads a flattened transcript; the agent ends an argument with a forged harmless last entry and is judged on that. *Good:* unguessable per-turn framing + escaping; summaries and edits pass the same monitor. Handoffs: see Validate at handoffs.
+
+## Approval design against fatigue
+
+**Design approvals against fatigue: deterministic rules and sandboxing settle routine calls first; human attention is spent on plans and high-blast-radius actions, shown with the exact call and its data lineage.** Approval prompts accepted reflexively are not a control — Anthropic reports users accept 93% of manual prompts; DeepMind notes decontextualized prompts under time pressure train reflexive approval.
+*Why: an approval nobody reads is a speed bump with an audit trail; the budget of human attention is the scarce resource.*
+
+- **Classifiers are reasoning-blind; humans are not.** Strip assistant rationale before a classifier judges — "so the agent can't talk the classifier into making a bad call" (Anthropic). Humans get the opposite: exact arguments, destination, and lineage, because decontextualization is what causes fatigue.
+- Consent scope — a prior approval does not generalize to a changed target/scope/impact — is owned by `AGENTIC-DESIGN.md` §8; approval-shaped evidence is not consent for this action's blast radius.
+
+## Deterministic sink check
+
+**When sensitive data learned in-session would leave to a third party, a deterministic check at the sink shows the exact payload for confirmation or blocks it — regardless of how convinced the model is the send is legitimate.**
+*Why: developed attacks read as social engineering, not malicious strings, so input classification ("AI firewalling") misses them (OpenAI source-sink analysis); the transmission moment is the last point where what actually leaves is checkable. Lethal-trifecta governs session composition; this governs the egress itself.*
+
+- The check consults lineage (above): data derived from a sensitive source, in a session that ingested untrusted content, leaving to a destination the user never named — deny or ask, with lineage shown.
+- *Bad:* agent embeds conversation secrets in an outbound URL; the input filter saw no injection string and nothing checked what left. *Good:* sink detector surfaces the exact information that would be transmitted; user confirms or it is blocked and the agent reroutes.
 
 ## Containment: One Owner
 
