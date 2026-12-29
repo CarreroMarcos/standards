@@ -3,3 +3,4 @@
 ketchup session-resume question skill; fires on operator return, not mid-run
 why rationale question skill; answers shape/history, no runbook step owns it
 mstack-help the router itself; hub-required, anti-loop by design
+write-handoff session-boundary skill; fires on session end/restart, not mid-run
