@@ -1,14 +1,14 @@
 ---
 name: manual-reflect
-description: "Use when the operator invokes a manual reflect run on accumulated correction evidence, or replies with dated letters approving its proposals. Not for single-lesson capture, one-off repeated-failure fixes, handoff, consolidation, or retrospectives."
+description: "Use when the operator invokes a manual reflect run, or replies with letters approving its proposals. Not for single-lesson capture, one-off fixes, handoff, consolidation, or retrospectives."
 ---
 
 # Manual reflect
 
 ## Purpose
 
-Improve this project's agent system from operator evidence: corrections,
-retrieval failures, wins. Proposals only; approval by letter.
+Improve this project's agent system from operator evidence.
+Proposals only; approval by letter.
 *Why: external signal works; introspection degrades.*
 
 ## Phase order — reply first, then one run
@@ -58,8 +58,7 @@ retrieval failures, wins. Proposals only; approval by letter.
    candidate. *Why: proposer-as-judge is worst-verified.*
 7. **Never self-apply semantic change.** Auto-repair stale-path/typo
    only, capped, logged, never in this skill's directory. `.reflect/`
-   bookkeeping are the only other pre-approval
-   writes. *Why: the proposer never grades its own homework.*
+   bookkeeping is the only other pre-approval write. *Why: the proposer never grades its own homework.*
 8. **Never amend manual-reflect itself.** Thresholds, metrics, kill
    criteria change only on operator ruling. *Why: a loop editing its
    own gate has no gate.*
