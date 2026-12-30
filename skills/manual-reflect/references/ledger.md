@@ -39,15 +39,20 @@ destroys the evidence the loop exists to keep.*
 
 ## Signal entry schema
 
-One JSON object per line, append-only:
+One JSON object per line, append-only. Schema (one valid literal
+per field shown; enum choices follow the block):
 
 ```json
 {"id":"2026-12-30-01","date":"2026-12-30","captured_date":"2026-12-30",
- "type":"correction","explicit_ruling":false,"severity":"normal|high",
+ "type":"correction","explicit_ruling":false,"severity":"normal",
  "quote":"<operator's words, verbatim>","context":"<one line: task/surface>",
  "pattern":"<short kebab slug naming the recurring class>",
- "source":"session|operator-pointed|operator-ruling"}
+ "source":"session"}
 ```
+
+Enums: `type` = correction | retrieval-failure | win; `severity`
+= normal | high; `source` = session | operator-pointed |
+operator-ruling.
 
 - `date` is the **observation date** (when the operator said it, in
   the operator's local timezone); `captured_date` is when the entry

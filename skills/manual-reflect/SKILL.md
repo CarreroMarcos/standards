@@ -13,10 +13,12 @@ retrieval failures, wins. Proposals only; approval by letter.
 
 ## Phase order — reply first, then one run
 
-0. **Route the invocation.** A dated-letter reply is the apply step only
-   (`references/promote.md`): no capture, expiry, run stamp, or count.
-   Anything else is a run, steps 1–4. *Why: a reply starting a run
-   expires the proposals it approves.*
+0. **Route the invocation.** Any lettered apply/skip reply, dated or
+   undated, is the apply step only (`references/promote.md`): no
+   capture, expiry, run stamp, or count; undated or ambiguous replies
+   ask and apply nothing. Only a non-reply invocation is a run,
+   steps 1–4. *Why: a reply starting a run expires the proposals it
+   approves.*
 1. **Open with state.** Resolve the project root (`references/ledger.md`),
    read `.reflect/` there, state the root. Missing state: seed it with
    its internal `.gitignore`, say so. Stale stamp: first line.

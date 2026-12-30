@@ -9,15 +9,23 @@ no run can quietly rewrite the past.*
 
 ## Entry schema
 
+Schema (one valid literal per field shown; enum choices follow):
+
 ```json
 {"id":"2026-12-30-A","date":"2026-12-30","letter":"A",
- "classification":"mechanism|agent-file|skill-edit|new-skill|demotion|route-out|open-question|auto-repair|none",
+ "classification":"mechanism",
  "what":"<change + target path>","pattern":"<ledger slug>",
  "evidence":["<signal entry ids>"],"quotes":["<verbatim provenance>"],
  "budget_net_words":0,"prediction":"pattern <slug> recurs on 0 distinct dates within <weeks> after application",
- "review_date":null,"cost_tokens":null,"kill_lane_mode":"fresh-context|self-check",
- "state":"proposed","reason":""}
+ "review_date":null,"cost_tokens":null,"kill_lane_mode":"fresh-context",
+ "kill_stage":null,"state":"proposed","reason":""}
 ```
+
+Enums: `classification` = mechanism | agent-file | skill-edit |
+new-skill | demotion | route-out | open-question | auto-repair |
+none; `kill_lane_mode` = fresh-context | self-check | null;
+`kill_stage` = classification | kill-lane | replay | null (null
+until a `killed` line sets it to the stage that killed it).
 
 - `kill_lane_mode` is recorded on every candidate that reaches
   the kill-lane — lettered survivors and kill-lane `killed`
@@ -73,7 +81,12 @@ no run can quietly rewrite the past.*
   appends `expired`. Default-reject made visible. An apply reply
   never expires anything.
 - `killed` — died in kill-lane, replay, or classification `none`;
-  `reason` is the kill argument; mode lives in `kill_lane_mode`.
+  `reason` is the kill argument; `kill_stage` names the stage,
+  mode lives in `kill_lane_mode`.
+- `route-failed` — an approved route-out whose destination write
+  failed; `reason` records destination, failure, and date. The
+  next run re-lists it for retry from this recorded state,
+  distinct from a crashed apply (`accepted` with no later line).
 - `routed` — terminal state of an approved route-out: written to
   the named destination only in the apply step, after dated-letter
   approval; `reason` quotes the written line. Never written at

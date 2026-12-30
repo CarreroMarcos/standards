@@ -42,7 +42,7 @@ restate them.
    extends and why extension fails, or it dies here. `none`
    candidates log as `killed`, reason `classification none`,
    `kill_lane_mode: null` (never reached the kill-lane).
-6. **Kill-lane every candidate.** Where the harness supports a
+6. **Kill-lane every candidate surviving classification.** Where the harness supports a
    fresh subagent or fresh session, spawn one (different model
    family when available). It receives only: the proposal text,
    evidence quotes with dates, and the target file excerpt. It
@@ -180,8 +180,9 @@ it is only proposed and logged `proposed`; the write happens
 solely in the apply step after dated-letter approval, never
 auto-appended. Verify the written line is present afterward, then
 log `routed` quoting it. Destination missing or moved: the write
-fails loud as a deviation, the entry stays `accepted` (approved,
-not landed), and the next run re-lists it for retry reusing its
+fails loud as a deviation: append a `route-failed` line for the
+same id recording destination, failure, and date (`log.md`), and
+the next run re-lists it for retry from that line, reusing its
 original delivery date, consuming no new cap slot — never
 announce a route-out that did not land, never write to a guessed
 destination. *Why: announced-and-evaporated queues teach the
@@ -231,10 +232,11 @@ the same run. Hit-rate counts only reviewed predictions.
   `proposals_trend_window_runs` runs ≥ mean over the first
   `proposals_trend_window_runs` runs (runs 1..window).
 - **Verifier kill rate, by mode:** for each `kill_lane_mode`
-  value, killed entries in that mode ÷ (killed + lettered
-  survivors in that mode), derived from `kill_lane_mode` on every
-  candidate log entry (`log.md`); the two modes' rates are never
-  pooled into one number.
+  value, entries with `kill_stage:"kill-lane"` in that mode ÷
+  (those + lettered survivors in that mode), derived from
+  `kill_stage` + `kill_lane_mode` on candidate log entries
+  (`log.md`); replay and classification deaths never enter the
+  numerator, and the two modes' rates are never pooled.
 - **Cost per surviving rule:** sum of non-null `cost_tokens` on
   `applied` entries ÷ applied rules still live at review; `n/a`
   until cost data exists, never an invented number.
