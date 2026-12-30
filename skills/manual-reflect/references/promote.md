@@ -151,7 +151,7 @@ a run — no capture, no expiry of any proposal, no run stamp, no
    `escalated` (an `accepted` id without `applied` is a crashed
    apply: resume it, verifying per class before re-applying).
    Undated letters: ask, apply nothing. Past-expiry letters
-   (reply date later than delivery date + `proposal_expiry_days`,
+   (reply date on or after delivery date + `proposal_expiry_days`,
    `escalated` exempt): apply nothing and say so, even when no
    run has recorded the `expired` line yet — default-reject
    binds by date, not by run.
@@ -181,7 +181,8 @@ solely in the apply step after dated-letter approval, never
 auto-appended. Verify the written line is present afterward, then
 log `routed` quoting it. Destination missing or moved: the write
 fails loud as a deviation, the entry stays `accepted` (approved,
-not landed), and the next run re-lists it for retry — never
+not landed), and the next run re-lists it for retry reusing its
+original delivery date, consuming no new cap slot — never
 announce a route-out that did not land, never write to a guessed
 destination. *Why: announced-and-evaporated queues teach the
 operator that approval is theater.*
@@ -224,9 +225,11 @@ the same run. Hit-rate counts only reviewed predictions.
   (zero-net mechanisms neither), plus reconciled words each way.
 - **Proposals per run:** `lettered_count` per run from
   `state.json` run history (quiet runs recorded 0, so the series
-  has no gaps). Not-declining trigger, judged once run count
-  reaches `judge_after_runs`: mean `lettered_count` over the last
-  `proposals_trend_window_runs` runs ≥ mean over the first window.
+  has no gaps). Not-declining trigger, judged at the run where
+  run count reaches `judge_after_runs` and re-judged every run
+  after: mean `lettered_count` over the last
+  `proposals_trend_window_runs` runs ≥ mean over the first
+  `proposals_trend_window_runs` runs (runs 1..window).
 - **Verifier kill rate, by mode:** for each `kill_lane_mode`
   value, killed entries in that mode ÷ (killed + lettered
   survivors in that mode), derived from `kill_lane_mode` on every
