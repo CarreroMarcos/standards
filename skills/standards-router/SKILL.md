@@ -1,6 +1,6 @@
 ---
 name: "standards-router"
-description: "Use when a non-trivial task needs the governing engineering standard before acting — writing or changing code, tests, debugging, reviewing, designing architecture, handling secrets, or giving agents tools — routes to the standards index only."
+description: "Use when a non-trivial task needs the governing engineering standard before acting — writing or changing code, tests, debugging, reviewing, designing architecture, handling secrets, or giving agents tools — routes to the standards index only. Not for trivial lookups with no governing standard."
 ---
 
 # Standards Router
