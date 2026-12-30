@@ -238,7 +238,8 @@ the same run. Hit-rate counts only reviewed predictions.
   `proposals_trend_window_runs` runs (runs 1..window).
 - **Verifier kill rate, by mode:** for each `kill_lane_mode`
   value, entries with `kill_stage:"kill-lane"` in that mode ÷
-  (those + lettered survivors in that mode), derived from
+  (those + survivors, lettered or `queued`, in that mode,
+  each pattern counted once by its latest line), derived from
   `kill_stage` + `kill_lane_mode` on candidate log entries
   (`log.md`); replay and classification deaths never enter the
   numerator, and the two modes' rates are never pooled.

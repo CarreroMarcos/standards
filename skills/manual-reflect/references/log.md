@@ -28,10 +28,10 @@ none; `kill_lane_mode` = fresh-context | self-check | null;
 until a `killed` line sets it to the stage that killed it).
 
 - `kill_lane_mode` is recorded on every candidate that reaches
-  the kill-lane — lettered survivors and kill-lane `killed`
-  alike — so kill rate by mode derives from the log alone
-  (denominator per mode = kill-lane killed + lettered in that
-  mode). Classification-`none` kills die before the kill-lane
+  the kill-lane — survivors (lettered or `queued`) and kill-lane
+  `killed` alike — so kill rate by mode derives from the log
+  alone (denominator per mode = kill-lane killed + survivors in
+  that mode, each pattern counted once by its latest line). Classification-`none` kills die before the kill-lane
   and carry `null`, excluded from every mode denominator;
   `auto-repair` entries were never candidates and carry `null`.
 - Lettered entries (proposals, route-outs, open questions,
@@ -40,13 +40,14 @@ until a `killed` line sets it to the stage that killed it).
   the date or id (`promote.md`). Two runs on one date: the second
   run's letters continue after the first run's highest letter, so
   ids stay unique.
-- `letter` is `null` for `auto-repair` and killed/`none`
-  candidates that never reached the operator; their `id` is
+- `letter` is `null` for `auto-repair`, killed/`none`, and
+  `queued` candidates that never reached the operator; their `id` is
   `<run-date>-X<seq>`, seq = max existing X-seq for that date + 1,
   allocated under `.reflect/.lock` after re-reading the log inside
   the lock (multi-writer safe; letters likewise).
   `prediction`/`review_date` are `null` for `auto-repair`,
-  killed/`none`, `route-out`, and `open-question` entries.
+  killed/`none`, `queued`, `route-out`, and `open-question`
+  entries (a queued pattern's prediction is written at delivery).
 - `prediction` is written at proposal time in the recurrence
   template above (weeks from `numbers.md`); `review_date` is set
   on the `applied` line to apply-date + that many weeks.
