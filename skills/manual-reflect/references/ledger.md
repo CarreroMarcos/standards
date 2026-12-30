@@ -140,9 +140,10 @@ patterns and never builds the case for removal.*
 - **Ordinary:** eligible at `ordinary_distinct_dates` distinct
   observation dates within `ordinary_window_days` before the run
   date (numbers in `numbers.md`).
-- **Identity/prompt-level change:** eligible at observations on
-  distinct dates in `identity_distinct_weeks` separate calendar
-  weeks, regardless of class.
+- **Identity/prompt-level change:** a candidate whose target is
+  identity/persona text or always-loaded prompt text (any class)
+  is eligible at observations on distinct dates in
+  `identity_distinct_weeks` separate calendar weeks.
 - **Demotion:** eligible at `demotion_downvotes` downvotes, or a
   failed prediction review (see `promote.md`), or
   `demotion_zero_observation_days` with zero observations of a

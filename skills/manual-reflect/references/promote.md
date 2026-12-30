@@ -9,7 +9,8 @@ restate them.
 ## Workflow (phase 2 of a manual run)
 
 1. **State first.** Resolve the project root (`ledger.md`), take
-   `.reflect/.lock` per `log.md` (held lock stops the run), report
+   `.reflect/.lock` for the whole run per `log.md` (held lock
+   stops the run; release at run finish, success or failure), report
    root and last-run stamp; stale (older than
    `stale_last_run_days`), `never`, stuck `running`, corrupt state,
    or git-tracked `.reflect/` with `state_committed:false` is the
@@ -59,7 +60,8 @@ restate them.
    Run each scenario twice, with and without the proposed text, in
    fresh context where available, blind to which is which; pass =
    with-change matches `expected` and without-change does not.
-   Both pass means the change is unnecessary: kill or shrink.
+   If without-change also matches `expected`, the change is
+   unnecessary: kill or shrink.
    Record per-scenario results and the context used in the log
    `reason`.
 8. **Rank survivors, apply the cap from `numbers.md`.** Ranking,
@@ -121,6 +123,7 @@ A. [<id>] [mechanism] <change + target> — evidence: "<verbatim
    prediction: <recurrence template>, review <weeks>w;
    cost of doing: <attention/maintenance tax>;
    cost of not doing: <recurring failure>.
+B. [<id>] [demotion] <rule to remove/demote> — budget net <±n>.
 C. [<id>] [route-out] <pattern> → <destination> on approval.
 D. [<id>] [open-question] <question> (counts toward cap)
 Killed: <candidate> — <kill reason>.

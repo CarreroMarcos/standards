@@ -12,7 +12,7 @@ proposal_expiry_days: 7          # unanswered lettered items expire after this m
 auto_repair_cap_per_run: 2
 ordinary_distinct_dates: 3       # ordinary pattern eligibility
 ordinary_window_days: 90         # window anchored at the run date
-identity_distinct_weeks: 3       # identity/prompt-level change eligibility
+identity_distinct_weeks: 3       # identity/persona or always-loaded prompt target eligibility (ledger.md)
 demotion_downvotes: 3
 demotion_zero_observation_days: 90
 escalate_at_unresolved_proposals: 3

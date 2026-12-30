@@ -136,7 +136,9 @@ Exact bootstrap seed: `{"last_run_started":null,"last_run":null,
   `.reflect/`; default `false`, with `.reflect/.gitignore` (`*`)
   written at bootstrap (`ledger.md`).
 - One run at a time: a run holds `.reflect/.lock` exclusively for
-  its state-writing steps and id allocation; finding the lock held
-  stops the run with a first-line finding, never a parallel write.
-  A stale `running` stamp with no lock held is reported and the
-  run proceeds. Apply replies take the same lock for log appends.
+  the entire run, from state-first step to finish stamp; finding
+  the lock held stops the run with a first-line finding, never a
+  parallel write. A stale `running` stamp with no lock held is
+  reported and the run proceeds. An apply reply takes the same
+  lock for its log appends; if a run holds it, the apply stops
+  and the operator re-sends the reply after the run finishes.

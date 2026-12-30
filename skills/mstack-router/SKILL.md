@@ -1,6 +1,6 @@
 ---
 name: "mstack-router"
-description: "Use when a goal needs a full loop run with a checkable finish condition, a task must be matched to a runbook, or substantial multi-step work needs rigor end to end — routes to the mstack hub and does no work itself."
+description: "Use when a goal needs a full loop run with a checkable finish condition, a task must be matched to a runbook, or substantial multi-step work needs rigor end to end — routes to the mstack hub and does no work itself. Not for single-step tasks, or for doing the routed work."
 ---
 
 # Mstack Router
