@@ -1,9 +1,9 @@
 ---
 title: Code Quality
-version: "2.19"
+version: "2.20"
 scope: "Code quality rules: comments, dead code, testing, verification"
 consult_when: "When about to write or change code and tempted to skip the small stuff — 'it's just a quick fix', 'the diff is obvious', 'tests would take longer than the change' — or when a review came back with nits to preempt."
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-30
 ---
 
 # Code Quality
@@ -645,6 +645,27 @@ remember to call `refresh()`.
 sync.
 Boundary: caching is not sync — a derived value with a documented invalidation
 rule is a performance decision, not a second source of truth.
+
+**Rebind traversal context through a scope guard, never manual save/restore.**
+Preference order: pass context down immutably or derive it (above); only when
+ambient mutable state is unavoidable — a framework-owned state object threaded
+through a recursive walk — rebind per-node fields (current field name,
+include/exclude filter, path) through a scope guard or context manager that
+restores the previous value on every exit, including error and continue paths.
+*Why: manual save/set/recurse/restore leaks context into every following
+sibling exactly on the error/continue paths tests rarely cover, corrupting
+error attribution and filtering downstream of the leak.*
+*Bad:* `state.field = name; encode(v); state.field = old` — restore skipped
+when `encode` raises.
+*Good:* `with scoped(state, "field", name): encode(v)` — restoration lives in
+the guard's exit, so there is no restore call to forget.
+Boundary: a drop/finally guard restores correctly only for synchronous,
+single-threaded traversal; across awaits or threads the context must be
+task-local (contextvars or equivalent) or siblings interleave into each
+other's context. (pydantic/pydantic-core `src/serializers/extra.rs:116-142,
+:551-558`, call sites `src/serializers/fields.rs:195, :197, :280, :284, :411,
+:464` @ `383eb95`; translation: Rust `Drop` guard → context manager /
+`try/finally`)
 
 ## 9. Rules Bow to Context
 

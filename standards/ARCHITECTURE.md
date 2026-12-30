@@ -1,9 +1,9 @@
 ---
 title: Architecture
-version: "1.12"
+version: "1.13"
 scope: "Architecture and resilience: critical flows, state semantics, isolation, contracts, degradation"
 consult_when: "When designing a system or choosing architecture — 'we need microservices', 'just add a retry', 'which database' — or anytime the diagram is getting drawn before the failure modes."
-last_reviewed: 2026-12-28
+last_reviewed: 2026-12-30
 ---
 
 # Architecture
@@ -257,6 +257,16 @@ Return errors in a consistent machine-readable format so clients can distinguish
 - Why: a slot promised centrally and missing locally fails silently at the seam — the reader trusts the hub, the implementer never wrote the field, and nothing errors.
 - Bad: a router promises an assumptions field; three of ten handlers omit it. Good: the promise is scoped, or every handler emits it and a check enumerates handlers against the slot list.
 - Boundary: optional slots declare themselves optional; parity binds promised slots, not every field anyone emits.
+
+**Declare the unknown-field disposition per container — preserve, drop, or error — and hold it in every encoder.** What happens to fields the schema doesn't know is a property of the container definition, decided once, not a behavior each encoder (dict form, JSON form, wire form) falls into. Strict/probe checking promotes drop to error in every encoder, not just the one that implemented the check. Unknown discriminator values get the same declared disposition; preserve-verbatim only on pass-through surfaces.
+- Why: unknown-field handling is the schema-evolution decision. Accidental dropping is silent data loss when a newer producer adds a field; accidental preserving re-emits data nobody vetted. When disposition falls out of encoder shape instead of a declaration, the two encoders diverge and neither behavior was chosen.
+- Bad: the JSON encoder drops unknown keys, the dict encoder keeps them, strict mode errors in one and not the other — nobody chose any of it. Good: `extra: "preserve" | "drop" | "error"` on the container definition; both encoders read the same declaration.
+- Boundary: preserve is only for round-trip/forward-compat surfaces where extras are re-emitted as data, never re-trusted, and preserved extras still pass include/exclude filtering. Security- or redaction-bearing containers default drop-or-error (§11's fail-closed direction). Slot parity above governs promised slots; this governs unpromised input. (pydantic/pydantic-core `src/serializers/fields.rs:110-117, :210-228, :295-302` @ `383eb95`; corrective rule — the source's own serde path silently drops where its python path errors under strict checking, which is the divergence this rule prevents)
+
+**Collect serialization mismatches and surface them once; probing converts mismatch to error.** A value that doesn't match its declared type may fall back leniently, but the mismatch is recorded with field context and all mismatches surface together at the end — warn or error at caller-chosen severity, with ignore decided up front, not after the fact. While probing a union branch, the same mismatch is an error that rejects the branch, never a recorded warning.
+- Why: fail-on-first mismatch lets one bad field kill a whole payload; silent fallback hides schema drift forever. Deferred aggregation gives the full drift list in one signal. This is §14's observable degradation applied to serializers: lenient only where the fallback value is a safe basis for the caller's next decision — where it isn't, mismatch is an error regardless of mode, and uncertainty never converts into apparent success.
+- Bad: a warning inside the field loop (spam, no field path), or a silent `str(value)` fallback. Good: `mismatches.append((field_path, declared, actual))`; after encoding, one signal listing all of them.
+- Boundary: cap and dedupe the collection, and redact values at sensitive boundaries — an unbounded accumulator that formats each value's repr is a memory and secret-echo vector. A `None` where a value was expected is the common default case, not drift; carve it out explicitly rather than warning on it. (pydantic/pydantic-core `src/serializers/extra.rs:221-228, :400-404, :452-456, :465-475, :488-500, :512-530` @ `383eb95`)
 
 **Publishing a contract is a commitment.** Once another team or independently deployed component depends on it, changing it is a compatibility event (ENGINEERING_PRINCIPLES.md §6), not an internal refactor.
 
