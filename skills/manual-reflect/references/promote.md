@@ -6,7 +6,7 @@ Signal/thresholds live in `ledger.md`; states/last-run stamp in
 `log.md`; all numbers live in `numbers.md` — cite them, never
 restate them.
 
-## Workflow (phase 2 of a manual run)
+## Workflow (run step 3)
 
 1. **State first.** Resolve the project root (`ledger.md`), take
    `.reflect/.lock` for the whole run per `log.md` (held lock
@@ -25,7 +25,9 @@ restate them.
 3. **Read the log.** Drop patterns rejected/expired without new
    evidence since; drop `applied` patterns without recurrence. A
    pattern reaching `escalate_at_unresolved_proposals` unresolved
-   proposals becomes `escalated`: lettered direct-decision item,
+   proposals (unresolved = entries still `proposed` with no dated
+   reply; `accepted` awaiting apply does not count) becomes
+   `escalated`: lettered direct-decision item,
    cap-counted, approvable through the apply procedure below.
 4. **Cluster eligible patterns** by typed thresholds. Dedupe
    against the live system as found in this project: agent files
@@ -38,7 +40,8 @@ restate them.
    deletion, route-out, or none. Modify beats create; none beats
    create. A new-skill candidate names the existing skill it
    extends and why extension fails, or it dies here. `none`
-   candidates log as `killed`, reason `classification none`.
+   candidates log as `killed`, reason `classification none`,
+   `kill_lane_mode: null` (never reached the kill-lane).
 6. **Kill-lane every candidate.** Where the harness supports a
    fresh subagent or fresh session, spawn one (different model
    family when available). It receives only: the proposal text,
@@ -147,7 +150,11 @@ a run — no capture, no expiry of any proposal, no run stamp, no
 1. Parse dated letters; verify each id is currently `proposed` or
    `escalated` (an `accepted` id without `applied` is a crashed
    apply: resume it, verifying per class before re-applying).
-   Undated or expired letters: ask, apply nothing.
+   Undated letters: ask, apply nothing. Past-expiry letters
+   (reply date later than delivery date + `proposal_expiry_days`,
+   `escalated` exempt): apply nothing and say so, even when no
+   run has recorded the `expired` line yet — default-reject
+   binds by date, not by run.
 2. Append `accepted` per approved id, quoting the reply verbatim;
    `rejected` for explicitly skipped letters.
 3. Apply each change, then verify per class before logging

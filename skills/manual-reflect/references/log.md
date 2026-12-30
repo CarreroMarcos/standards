@@ -19,11 +19,13 @@ no run can quietly rewrite the past.*
  "state":"proposed","reason":""}
 ```
 
-- `kill_lane_mode` is recorded on **every** candidate entry —
-  lettered survivors and `killed`/`none` alike — so kill rate by
-  mode derives from the log alone (denominator per mode =
-  killed + lettered in that mode). `auto-repair` entries were
-  never candidates and carry `null`.
+- `kill_lane_mode` is recorded on every candidate that reaches
+  the kill-lane — lettered survivors and kill-lane `killed`
+  alike — so kill rate by mode derives from the log alone
+  (denominator per mode = kill-lane killed + lettered in that
+  mode). Classification-`none` kills die before the kill-lane
+  and carry `null`, excluded from every mode denominator;
+  `auto-repair` entries were never candidates and carry `null`.
 - Lettered entries (proposals, route-outs, open questions,
   escalated items) take `id` = `<run-date>-<letter>`; letters
   recycle every run, ids never do. Approval replies must quote

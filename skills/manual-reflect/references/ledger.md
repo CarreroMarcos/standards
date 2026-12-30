@@ -85,7 +85,7 @@ degrades the loop it feeds.*
 - ❌ `{"type":"correction","quote":"agent felt response was too long"}`
 - ✅ `{"type":"correction","quote":"too long, cut it in half","pattern":"response-length"}`
 
-## Capture procedure (phase 1 of a manual run)
+## Capture procedure (run step 2)
 
 1. Mine the current session first — it is the freshest signal and
    the reason the operator invoked the run.
