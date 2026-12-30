@@ -77,7 +77,10 @@ restate them.
    consume slots; only the remaining allowance is delivered now.
    Open questions, route-outs, and escalated items count.
    Everything past the allowance waits in the vote ledger, still
-   accruing. List every entry captured this run (slug, type,
+   accruing, and logs as `queued` (X-id, `kill_lane_mode`
+   recorded, `kill_stage:null`) so the kill-rate denominator
+   includes it; a queued pattern delivered later takes a lettered
+   id then, and its `queued` line is superseded, never recounted. List every entry captured this run (slug, type,
    flags) in the report, so capture omission and inflation are
    visible beside the proposals.
 9. **Deliver lettered proposals in-session** in the format below,
@@ -147,8 +150,10 @@ a run — no capture, no expiry of any proposal, no run stamp, no
 `run_count` increment, no cap-window consumption. Take
 `.reflect/.lock` for log appends (`log.md`).
 
-1. Parse dated letters; verify each id is currently `proposed` or
-   `escalated` (an `accepted` id without `applied` is a crashed
+1. Parse dated letters; verify each id is currently `proposed`,
+   `escalated`, or `route-failed` (retry: the original dated
+   approval carries, no new reply needed — a dated reply naming
+   it also works; an `accepted` id without `applied` is a crashed
    apply: resume it, verifying per class before re-applying).
    Undated letters: ask, apply nothing. Past-expiry letters
    (reply date on or after delivery date + `proposal_expiry_days`,

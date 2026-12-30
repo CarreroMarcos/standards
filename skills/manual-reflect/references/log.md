@@ -83,6 +83,9 @@ until a `killed` line sets it to the stage that killed it).
 - `killed` — died in kill-lane, replay, or classification `none`;
   `reason` is the kill argument; `kill_stage` names the stage,
   mode lives in `kill_lane_mode`.
+- `queued` — kill-lane survivor past the rolling cap, waiting in
+  the vote ledger; X-id, mode recorded. Delivery later supersedes
+  it with a lettered `proposed` line for the same pattern.
 - `route-failed` — an approved route-out whose destination write
   failed; `reason` records destination, failure, and date. The
   next run re-lists it for retry from this recorded state,

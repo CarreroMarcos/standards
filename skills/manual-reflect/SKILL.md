@@ -1,6 +1,6 @@
 ---
 name: manual-reflect
-description: "Use when the operator invokes a manual reflect run, or replies with letters approving its proposals. Not for single-lesson capture, one-off fixes, handoff, consolidation, or retrospectives."
+description: "Use when the operator invokes a manual reflect run, or replies with any lettered apply/skip reply, dated or undated. Not for single-lesson capture, one-off fixes, handoff, consolidation, or retrospectives."
 ---
 
 # Manual reflect
@@ -53,9 +53,9 @@ Proposals only; approval by letter.
 5. **Respect the hard budget.** Always-loaded additions displace, merge,
    demote, or justify overage inside the lettered item. *Why: rule stock
    degrades following by silent omission.*
-6. **Kill-lane every candidate, honestly labeled.** Fresh context where
-   supported, else self-check labeled weaker; record mode on every
-   candidate. *Why: proposer-as-judge is worst-verified.*
+6. **Kill-lane every candidate surviving classification, honestly
+   labeled.** Fresh context where supported, else self-check labeled
+   weaker; record mode. *Why: proposer-as-judge is worst-verified.*
 7. **Never self-apply semantic change.** Auto-repair stale-path/typo
    only, capped, logged, never in this skill's directory. `.reflect/`
    bookkeeping is the only other pre-approval write. *Why: the proposer never grades its own homework.*

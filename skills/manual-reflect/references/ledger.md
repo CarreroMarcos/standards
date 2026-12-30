@@ -15,8 +15,10 @@ directory. State the resolved root in every report. *Why: varying
 working directories fragment the ledger, and each fragment looks
 like a first run.*
 
-`.reflect/` missing at the resolved root means first run. Seed
-empty `ledger.jsonl`, `votes.jsonl`, `proposals.jsonl`, and
+`.reflect/` missing at the resolved root means first run: create
+`.reflect/` and `.reflect/.lock` first, acquire the lock, then
+seed under it (a second first run finds the lock held and stops).
+Seed empty `ledger.jsonl`, `votes.jsonl`, `proposals.jsonl`, and
 `state.json` (exact seed object in `log.md`), and write
 `.reflect/.gitignore` containing exactly `*` as part of seeding —
 bookkeeping, stated in the report, never a proposal awaiting
@@ -111,13 +113,19 @@ uncomputable threshold is a threshold that never fires.*
 
 One operation per line, append-only:
 
+Schema (one valid literal shown; `op` = add | upvote | downvote
+| edit):
+
 ```json
-{"date":"2026-12-30","op":"add|upvote|downvote|edit","pattern":"<slug>",
+{"date":"2026-12-30","op":"upvote","pattern":"<slug>",
  "entry":"<signal entry id>","note":"<one line>"}
 ```
 
-- Vote dedupe key: (`op`, `pattern`, `entry`) is unique; check
-  before appending, so a re-run never double-upvotes.
+- Vote dedupe key: (`op`, `pattern`, `entry`) is unique for
+  add/upvote/downvote; check before appending, so a re-run never
+  double-upvotes. `edit` lines carry `entry:null`; their dedupe
+  key is (`edit`, `pattern`, `note`), so distinct renames/splits
+  never collide.
 - `add` — first observation of a pattern.
 - `upvote` — a later observation of the same pattern, or a `win`
   endorsing the behavior a live rule produces.
