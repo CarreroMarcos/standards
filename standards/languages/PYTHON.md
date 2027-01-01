@@ -1,9 +1,9 @@
 ---
 title: Python Standard
-version: "1.23"
+version: "1.24"
 scope: "Python-specific coding rules for agents: tooling, style, readability, typing, async, errors, architecture, packaging, testing, runtimes, performance"
 consult_when: "When writing Python and reaching for the old habits — bare `except`, mutable defaults, sync calls in async code, 'just pip install it' — or when the code runs but a Python review would flag it."
-last_reviewed: 2026-12-23
+last_reviewed: 2027-01-01
 ---
 
 # Python Standard
@@ -325,7 +325,13 @@ cursor.execute("SELECT * FROM orders WHERE id = %s", (user_id,))
 
 **`lru_cache` on methods.** `self` becomes part of the cache key, so instances are never garbage-collected — the canonical slow leak. Cache the underlying function, or use a module-level cache keyed on the real arguments. Always set `maxsize`; an unbounded cache is a memory leak with a decorator.
 
-**Naive datetimes.** `datetime.now()` without a timezone is a bug waiting for a second timezone. Use `datetime.now(UTC)` — `utcnow()` is deprecated since 3.12. Compare aware with aware, always; mixing aware and naive raises, which is the *good* outcome — the bad one is silent wrong arithmetic.
+**Naive datetimes.** `datetime.now()` without a timezone is a bug waiting for a second timezone. Use `datetime.now(UTC)` — `utcnow()` is deprecated since 3.12. Compare aware with aware, always; mixing aware and naive raises, which is the *good* outcome — the bad one is silent wrong arithmetic. Aware is not enough: name the zone explicitly and derive "today" in it, never from the host's local zone or a helper's default — an aware-but-wrong-zone value raises nothing and flips date boundaries by deployment environment.
+
+**Nonexistent and ambiguous wall times get an explicit disposition.** Constructing a datetime from local components in a named zone can land in a spring-forward gap (02:30 that never occurs) or a fall-back fold (02:30 that occurs twice); libraries silently normalize to a neighboring instant unless told otherwise. Choose the disposition in code — error by default at user-input boundaries, a named pre/post-transition policy elsewhere — never inherit the silent guess. The call site looks identical for valid and invalid wall times, so nothing downstream shows a decision was made. (python-pendulum/pendulum `docs/docs/timezones.md:20-28,43-48` @ `74e7b19`)
+
+**Calendar arithmetic is not elapsed arithmetic — and recurring dates anchor, never chain.** Name which one an addition means: "tomorrow 09:00 local" (calendar: same wall reading, 23h or 25h elapsed across a transition) or "+24h" (elapsed: fixed duration, wall reading shifts). They agree ~363 days a year, which is why the wrong one passes ordinary-date tests. Month-end clamping is lossy and non-invertible — Jan 31 +1mo = Feb 28, and chaining from the clamped result drifts a monthly schedule to the 28th permanently — so generate recurring dates from the original anchor, not from the previous result. (python-pendulum/pendulum `docs/docs/addition_subtraction.md:26-29`, `docs/docs/interval.md:35-37` @ `74e7b19`)
+
+**Never read signed meaning out of `timedelta.days`/`.seconds`.** Normalization is floor-plus-remainder: a −3h delta has `days == -1` and `seconds == 75600`, so sign checks and `f"{d.days}d {d.seconds // 3600}h"` formatting silently misreport exactly on the overdue/negative branch. Derive sign and magnitude from `total_seconds()` — or an explicit sign split for very large spans, where the float loses precision. The decomposition is fine when floor-plus-remainder is what you mean; it is never a signed reading. (python-pendulum/pendulum `docs/docs/duration.md:8-22` @ `74e7b19`)
 
 **`open()` without `encoding`.** The default encoding is platform-dependent. `open(path, encoding="utf-8")`, or the file reads differently on different machines.
 

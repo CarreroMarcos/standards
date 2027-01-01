@@ -1,9 +1,9 @@
 ---
 title: Architecture
-version: "1.13"
+version: "1.14"
 scope: "Architecture and resilience: critical flows, state semantics, isolation, contracts, degradation"
 consult_when: "When designing a system or choosing architecture — 'we need microservices', 'just add a retry', 'which database' — or anytime the diagram is getting drawn before the failure modes."
-last_reviewed: 2026-12-30
+last_reviewed: 2027-01-01
 ---
 
 # Architecture
@@ -104,6 +104,8 @@ Choose a database, queue, cache, event stream, object store, or workflow engine 
 Prefer one authoritative owner for a fact. Replicas, caches, indexes, read models, recommendations, and derived views must be distinguishable from the authoritative value when the difference affects a decision.
 
 **The common failure:** selecting a datastore because it is already available, then discovering during implementation that the system needed ordering, deduplication, atomicity, stronger consistency, or a single writer that the chosen design does not naturally provide.
+
+**A future wall-clock intention is stored as components plus zone name, never as a frozen instant.** "09:00 daily in Europe/Paris" is an intention about a wall reading, and the offset that reading carries changes across transitions — the same local time is +01:00 before spring-forward and +02:00 after. Persist the wall-clock components, the IANA zone name, and the gap/fold disposition (PYTHON.md §6), and resolve to an instant at fire time; deriving future occurrences from a fixed offset captured today — or reusing one frozen instant as the template for later occurrences — encodes today's DST state, so the job fires an hour off after the next transition while the stored value looks perfectly valid. A one-off event is the other semantic: once its wall time is resolved for its specific date, the UTC instant is exact and is the right thing to store, as it is for any past event. Intent and instant are different state semantics; the schema must say which one it holds. (python-pendulum/pendulum `docs/docs/instantiation.md:31-32`, `docs/docs/timezones.md:64-68` @ `74e7b19`)
 
 ### 4.1. Race discipline for shared state
 
